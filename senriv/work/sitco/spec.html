@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec sheet — SITCO Seating</title>
+<link rel="stylesheet" href="assets/sitco.css">
+<style>
+body { background: #D9D6CF; }
+.bar { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff; }
+.bar .in { max-width: 1000px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+.bar .logo { color: #fff; font-size: 16px; }
+.bar .logo svg { width: 22px; height: 22px; }
+.bar .t { color: #A9AEAA; }
+.bar .r { margin-left: auto; display: flex; gap: 8px; }
+.bar .btn { height: 36px; font-size: 13px; padding: 0 14px; }
+.bar .btn-ghost { border-color: #3A4044; color: #fff; }
+.stage { padding: 36px 20px 30px; display: flex; justify-content: center; }
+.scaler { transform-origin: top left; }
+
+.page { width: 210mm; height: 297mm; background: #fff; color: #17191B; box-shadow: 0 30px 70px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08); position: relative; padding: 13mm 13mm 11mm; display: flex; flex-direction: column; font-size: 9.6px; line-height: 1.45; overflow: hidden; }
+.page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ph { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 5mm; border-bottom: 1.6px solid #17191B; }
+.ph .logo { font-size: 17px; }
+.ph .logo svg { width: 24px; height: 24px; }
+.ph .doc { text-align: right; font-size: 9px; color: #55595C; line-height: 1.55; }
+.ph .doc b { color: #17191B; font-size: 12.5px; font-family: var(--display); letter-spacing: -.01em; display: block; margin-bottom: 2px; }
+.ph .doc .mono { color: #17191B; }
+.titlerow { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; padding: 5mm 0 4mm; }
+.titlerow .ser { font-size: 8.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+.titlerow h1 { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: -.035em; line-height: 1; margin-top: 3px; }
+.titlerow p { font-size: 10.5px; color: #55595C; margin-top: 3px; }
+.codeblk { text-align: right; }
+.codeblk small { font-size: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #6A6D6B; }
+.codeblk .code { font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .02em; margin-top: 1px; }
+.codeblk svg { display: block; margin: 4px 0 0 auto; height: 26px; }
+
+.cols { display: grid; grid-template-columns: 74mm 1fr; gap: 6mm; }
+.render { background: #F2F0EB; border-radius: 3mm; position: relative; height: 104mm; overflow: hidden; }
+.render .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(20,23,25,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(20,23,25,.06) 1px, transparent 1px); background-size: 5mm 5mm; }
+.render .chair, .render .dims { position: absolute; left: 8mm; right: 4mm; top: 5mm; bottom: 7mm; }
+.render .chair svg, .render .dims svg { width: 100%; height: 100%; }
+.render .tag { position: absolute; left: 3mm; bottom: 2.5mm; font-size: 7.5px; color: #77796F; font-family: var(--mono); }
+.render .tag2 { position: absolute; right: 3mm; top: 2.5mm; font-size: 7.5px; color: #77796F; font-family: var(--mono); }
+.sw-row { display: flex; gap: 2mm; margin-top: 2.5mm; }
+.sw-row div { flex: 1; border: 1px solid #E2DED6; border-radius: 1.6mm; padding: 1.6mm; display: flex; gap: 1.6mm; align-items: center; font-size: 8px; line-height: 1.25; }
+.sw-row i { width: 5mm; height: 5mm; border-radius: 1mm; flex: none; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.2); }
+.sw-row b { display: block; font-size: 8.5px; }
+
+h3.sh { font-size: 8.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #17191B; padding-bottom: 1.6mm; border-bottom: 1px solid #17191B; margin-bottom: 0; display: flex; justify-content: space-between; }
+h3.sh span { letter-spacing: .02em; text-transform: none; font-weight: 600; color: #6A6D6B; }
+table.t { width: 100%; border-collapse: collapse; }
+table.t td { padding: 1.45mm 0; border-bottom: 1px solid #E8E5DF; vertical-align: top; }
+table.t td.n { width: 6mm; color: #9A9C96; font-family: var(--mono); font-size: 8.5px; }
+table.t td.k { width: 22mm; color: #55595C; font-weight: 600; }
+table.t td.v { font-weight: 700; }
+table.t td.v small { display: block; font-weight: 500; color: #6A6D6B; font-size: 8.5px; }
+table.t td.c { text-align: right; font-family: var(--mono); font-size: 8.8px; font-weight: 700; color: #2C5641; width: 14mm; }
+.logo-chip { display: inline-flex; align-items: center; gap: 2mm; }
+.logo-chip span { height: 6mm; width: 16mm; background: #3B3F43; border-radius: 1mm; display: inline-flex; align-items: center; justify-content: center; padding: .8mm; }
+.logo-chip img { max-height: 100%; max-width: 100%; }
+
+.kpi { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #17191B; border-radius: 2mm; margin-top: 5mm; }
+.kpi div { padding: 2.4mm 3mm; }
+.kpi div + div { border-left: 1px solid #D8D4CC; }
+.kpi small { display: block; font-size: 7.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6A6D6B; }
+.kpi b { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.kpi em { display: block; font-style: normal; font-size: 8px; color: #6A6D6B; }
+.kpi .hl { background: #2C5641; color: #fff; border-radius: 0 1.6mm 1.6mm 0; }
+.kpi .hl small, .kpi .hl em { color: #C9DBCF; }
+
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin-top: 5mm; }
+.tl { display: grid; gap: 0; }
+.tl div { display: grid; grid-template-columns: 3.2mm 1fr auto; gap: 1.6mm; align-items: center; padding: 1.3mm 0; border-bottom: 1px solid #E8E5DF; }
+.tl i { width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 1.2px solid #2C5641; }
+.tl div.k i { background: #2C5641; }
+.tl span { color: #55595C; }
+.tl b { font-variant-numeric: tabular-nums; }
+.warn { margin-top: 2mm; font-size: 8px; color: #7A4520; background: #FBF1E6; border-radius: 1.4mm; padding: 1.6mm 2mm; }
+.cert td.v .st { display: inline-block; font-size: 7.5px; font-weight: 800; letter-spacing: .06em; padding: .3mm 1.4mm; border-radius: 1mm; background: #DDE7DF; color: #2C5641; text-transform: uppercase; }
+.cert td.v .st.no { background: #EEEBE5; color: #8A8C86; }
+.cert td.v .st.s { background: #EFE6D6; color: #7A5B2C; }
+.small-note { font-size: 8px; color: #6A6D6B; margin-top: 1.6mm; }
+
+.foot { margin-top: auto; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6mm; padding-top: 4mm; border-top: 1px solid #17191B; }
+.foot h4 { font-size: 7.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #6A6D6B; margin-bottom: 1.4mm; }
+.foot p { font-size: 8.6px; line-height: 1.5; }
+.sig { border: 1px dashed #B9B5AC; border-radius: 1.6mm; height: 17mm; position: relative; padding: 1.6mm 2mm; font-size: 7.5px; color: #8A8C86; }
+.sig .line { position: absolute; left: 2mm; right: 2mm; bottom: 4.5mm; border-bottom: 1px solid #B9B5AC; }
+.sig .d { position: absolute; left: 2mm; bottom: 1mm; }
+.stamp { position: absolute; right: 3mm; top: 2mm; width: 14mm; height: 14mm; border-radius: 50%; border: 1.2px solid rgba(44,86,65,.55); color: rgba(44,86,65,.7); font-size: 5.6px; font-weight: 800; letter-spacing: .08em; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; transform: rotate(-12deg); }
+.terms { font-size: 7.4px; color: #8A8C86; margin-top: 3mm; line-height: 1.45; }
+.concept-p { position: absolute; left: 0; right: 0; bottom: 3.5mm; text-align: center; font-size: 7px; color: #A3A59F; }
+.sample-tag { position: absolute; top: 13mm; left: 50%; transform: translateX(-50%); font-size: 7.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #A4501F; border: 1px solid #E5C9AE; background: #FBF1E6; padding: .6mm 2mm; border-radius: 1mm; display: none; }
+.demo .sample-tag { display: block; }
+
+.below { max-width: 794px; margin: 0 auto 40px; text-align: center; font-size: 12.5px; color: #6A6D6B; padding: 0 20px; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .bar, .below { display: none; }
+  .stage { padding: 0; display: block; }
+  .scaler { transform: none !important; height: auto !important; width: auto !important; }
+  .page { box-shadow: none; }
+}
+@media (max-width: 640px) {
+  .bar .t, .bar .btn-ghost { display: none; }
+  .stage { padding: 14px 12px 20px; justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#2C5641"/><path d="M8.2 6.2v13.2h12" stroke="#fff" stroke-width="3.2" fill="none"/><rect x="14.6" y="6.2" width="5.6" height="5.6" fill="#fff"/></svg>SITCO</a>
+  <span class="t">Spec sheet · A4 · ready to print or save as PDF</span>
+  <div class="r"><a class="btn btn-ghost" id="edit" href="configurator.html">Edit configuration</a><button class="btn btn-primary" onclick="print()">Print / Save PDF</button></div>
+</div></div>
+
+<div class="stage"><div class="scaler" id="scaler">
+<article class="page" id="page">
+  <span class="sample-tag">Sample document</span>
+  <header class="ph">
+    <div>
+      <div class="logo"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#2C5641"/><path d="M8.2 6.2v13.2h12" stroke="#fff" stroke-width="3.2" fill="none"/><rect x="14.6" y="6.2" width="5.6" height="5.6" fill="#fff"/></svg>SITCO</div>
+      <div style="font-size:8.5px;color:#6A6D6B;margin-top:2mm;line-height:1.5">Zhejiang Anji Zuobiao Furniture Co., Ltd.<br>OEM / ODM office seating · since 2009</div>
+    </div>
+    <div class="doc"><b>Product Specification Sheet</b>Doc no. <span class="mono" id="ref"></span><br>Issued <span id="issued"></span> · Rev. A · Page 1 / 1<br>Prepared for <b style="display:inline;font-family:var(--body);font-size:9px" id="for"></b></div>
+  </header>
+
+  <section class="titlerow">
+    <div><div class="ser" id="ser"></div><h1 id="name"></h1><p id="tag"></p></div>
+    <div class="codeblk"><small>Spec code</small><div class="code" id="code"></div><svg id="barcode" viewBox="0 0 200 26" preserveAspectRatio="none"></svg></div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <div class="render"><div class="grid"></div><div class="chair" id="chair"></div><div class="dims" id="dims"></div><span class="tag" id="rtag"></span><span class="tag2">FRONT VIEW · NTS</span></div>
+      <div class="sw-row" id="sw"></div>
+    </div>
+    <div>
+      <h3 class="sh">Configuration <span>Code per component</span></h3>
+      <table class="t" id="cfg"></table>
+    </div>
+  </section>
+
+  <div class="kpi" id="kpi"></div>
+
+  <section class="grid3">
+    <div><h3 class="sh">Lead time</h3><div class="tl" id="tl"></div><div id="warn"></div></div>
+    <div><h3 class="sh">Technical data</h3><table class="t" id="tech"></table></div>
+    <div class="cert"><h3 class="sh">Compliance</h3><table class="t" id="certs"></table><p class="small-note">Test reports available on request. Report numbers are listed on the formal quotation.</p></div>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <h4>Buyer brief</h4>
+      <p id="buyer"></p>
+    </div>
+    <div>
+      <h4>SITCO contact</h4>
+      <p><b>Export Desk</b> · [Account manager]<br>sales@sitcoseating.com<br>+86 572 000 0000 (WhatsApp / WeChat)<br>Anji Economic Development Zone, Huzhou, Zhejiang 313300, China</p>
+    </div>
+    <div>
+      <h4>Approval</h4>
+      <div class="sig">Buyer signature<span class="line"></span><span class="d">Name / date</span><span class="stamp">SITCO<br>EXPORT<br>DESK</span></div>
+    </div>
+    <p class="terms" style="grid-column:1 / -1">Indicative pricing is for planning only and valid 30 days; the formal quotation prevails. Lead times start from written sample approval and deposit receipt (30% deposit, 70% against copy of B/L). Dates exclude customs clearance at destination. Colours may vary slightly between dye lots; a golden sample is sealed for every approved spec.</p>
+  </footer>
+  <p class="concept-p">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</p>
+</article>
+</div></div>
+<p class="below">This is the spec sheet the configurator emails automatically after an inquiry. Use your browser's print dialog to save it as a PDF.</p>
+
+<script src="assets/sitco.js"></script>
+<script>
+(function () {
+  const S = window.SITCO, $ = s => document.querySelector(s);
+  const h = S.decode(location.hash);
+  let rec = null;
+  try { rec = JSON.parse(localStorage.getItem('sitco-spec') || 'null'); } catch (e) {}
+  let cfg, form, ref, demo = false;
+  const base = { logo: null, logoPos: 'back', logoMethod: 'P', logoTone: 'orig', qty: 300, port: 'RTM', inc: 'FOB' };
+  if (h.model && S.MODELS[h.model]) {
+    cfg = Object.assign({}, base, S.MODELS[h.model].d, h); cfg.qty = +cfg.qty || 300; cfg.logo = null; ref = h.ref;
+    if (rec && rec.ref === h.ref) { cfg.logo = rec.cfg.logo; form = rec.form; }
+    else if (h.logoName === 'ostra-wordmark.svg') cfg.logo = S.SAMPLE_LOGO;
+  } else if (rec) {
+    cfg = rec.cfg; form = rec.form; ref = rec.ref;
+  } else {
+    demo = true;
+    cfg = Object.assign({}, base, S.MODELS.E7.d, { model: 'E7', mesh: 'M02', qty: 520, port: 'RTM', logo: S.SAMPLE_LOGO, logoName: 'ostra-wordmark.svg', logoTone: 'white' });
+    form = { name: 'Anna de Vries', company: 'Ostra Office BV (sample)', email: 'anna@example.com', type: 'Distributor / dealer', price: '92', date: '2027-04-15', certs: ['BIFMA X5.1', 'EN 1335'], notes: 'Two colourways planned for phase 2.' };
+  }
+  if (demo) $('#page').classList.add('demo');
+  form = form || {};
+  ref = ref || 'SC' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-0001';
+  const m = S.MODELS[cfg.model], c = S.calc(cfg), code = S.code(cfg);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  $('#edit').href = 'configurator.html#' + S.encode(cfg);
+  document.title = 'Spec sheet ' + code + ' — SITCO';
+
+  $('#ref').textContent = ref;
+  $('#issued').textContent = S.fmtDate(new Date());
+  $('#for').textContent = form.company || '[Buyer company]';
+  $('#ser').textContent = m.series + ' series';
+  $('#name').textContent = m.name;
+  $('#tag').textContent = m.tag + ' · ' + m.mech;
+  $('#code').textContent = code;
+
+  /* barcode (decorative Code-128 style) */
+  let x = 0, bars = '';
+  const bits = code.split('').map(ch => ch.charCodeAt(0).toString(2).padStart(7, '0')).join('') ;
+  const seq = '11010010000' + bits.replace(/0/g, '01').replace(/1/g, '110') + '1100011101011';
+  const unit = 200 / seq.length;
+  for (let i = 0; i < seq.length; i++) { if (seq[i] === '1') bars += `<rect x="${(i * unit).toFixed(2)}" y="0" width="${(unit + 0.05).toFixed(2)}" height="26" fill="#17191B"/>`; }
+  $('#barcode').innerHTML = bars;
+
+  /* render + dimensions */
+  $('#chair').innerHTML = S.svg(cfg);
+  const top = { E7: 58, T3: 184, C5: 198, G2: 62 }[cfg.model], floor = cfg.caster === 'C4' ? 694 : 702;
+  const H = m.dims.match(/H ([\d–]+)/)[1];
+  $('#dims').innerHTML = `<svg viewBox="0 30 600 690" preserveAspectRatio="xMidYMid meet"><g stroke="#2C5641" stroke-width="1.6" fill="none">
+    <path d="M70 ${top} H130 M70 ${floor} H120 M80 ${top} V${floor}"/><path d="M74 ${top + 10} L80 ${top} L86 ${top + 10} M74 ${floor - 10} L80 ${floor} L86 ${floor - 10}"/>
+    <path d="M128 ${floor + 4} V${floor + 14} M472 ${floor + 4} V${floor + 14} M128 ${floor + 10} H472"/></g>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#2C5641" font-weight="700">
+    <text x="60" y="${(top + floor) / 2}" transform="rotate(-90 60 ${(top + floor) / 2})" text-anchor="middle">H ${H} mm</text>
+    <text x="300" y="${floor + 6}" text-anchor="middle" dy="-6" style="paint-order:stroke" stroke="#F2F0EB" stroke-width="6">Ø 700 mm</text></g></svg>`;
+  $('#rtag').textContent = code;
+
+  const col = id => S.color(id);
+  const fid = cfg.seat.replace('M', 'F');
+  $('#sw').innerHTML = [[col(cfg.mesh).hex, (m.back === 'mesh' ? 'Mesh ' : 'Fabric ') + cfg.mesh, col(cfg.mesh).name], [col(cfg.seat).hex, 'Seat ' + fid, col(cfg.seat).name], [S.FRAMES[cfg.frame].hex, 'Frame ' + cfg.frame, S.FRAMES[cfg.frame].name]]
+    .map(s => `<div><i style="background:${s[0]}"></i><span><b>${s[1]}</b>${s[2]}</span></div>`).join('');
+
+  const place = { back: m.back === 'mesh' ? 'lumbar pad' : 'back panel', head: 'headrest', carton: 'carton & manual only' }[cfg.logoPos];
+  const logoRow = cfg.logo
+    ? `<span class="logo-chip"><span><img src="${cfg.logo}" alt=""></span>${S.LOGO_METHODS[cfg.logoMethod].name}</span><small>Placement: ${place}${cfg.logoMethod === 'P' ? ' · colour: ' + ({ orig: 'as supplied', white: 'white', black: 'black' })[cfg.logoTone || 'orig'] : ''} · artwork file to be confirmed</small>`
+    : 'No logo<small>Unbranded chair; neutral carton</small>';
+  const rows = [
+    ['Model', m.name + '<small>' + m.series + ' · ' + m.tag + '</small>', cfg.model],
+    ['Back', col(cfg.mesh).name + (m.back === 'mesh' ? ' elastomeric mesh' : ' woven fabric') + '<small>' + (col(cfg.mesh).stock ? 'Stock colour' : 'Made to order · MOQ 300') + '</small>', cfg.mesh],
+    ['Seat', col(cfg.seat).name + ' fabric, moulded foam<small>' + (col(cfg.seat).stock ? 'Stock colour' : 'Made to order · MOQ 300') + '</small>', fid],
+    ['Frame', S.FRAMES[cfg.frame].name + ' PA frame & shell', cfg.frame],
+    ['Armrests', S.ARMS[cfg.arm].name + '<small>' + S.ARMS[cfg.arm].sub + '</small>', cfg.arm],
+    ['Base', S.BASES[cfg.base].name + '<small>' + S.BASES[cfg.base].sub + '</small>', cfg.base],
+    [cfg.caster === 'C4' ? 'Glides' : 'Casters', S.CASTERS[cfg.caster].name + '<small>' + S.CASTERS[cfg.caster].sub + '</small>', cfg.caster],
+    ['Gas lift', 'Class 4, black / chrome cover', '—'],
+    ['Branding', logoRow, code.split('-').pop()],
+    ['Packaging', 'Knocked down, 1 pc / 5-ply carton<small>Carton ' + m.carton + ' · ' + m.kg + ' kg net</small>', 'KD']
+  ];
+  $('#cfg').innerHTML = rows.map((r, i) => `<tr><td class="n">${String(i + 1).padStart(2, '0')}</td><td class="k">${r[0]}</td><td class="v">${r[1]}</td><td class="c">${r[2]}</td></tr>`).join('');
+
+  const qty = +cfg.qty;
+  $('#kpi').innerHTML = `
+    <div><small>Quantity</small><b>${qty.toLocaleString('en-US')}</b><em>${c.container}</em></div>
+    <div><small>MOQ</small><b>${c.moq}</b><em>${c.notes[0] || 'Per model & colourway'}</em></div>
+    <div><small>Bulk lead time</small><b>${c.lead[0]}–${c.lead[1]} days</b><em>Samples in 7 days</em></div>
+    <div class="hl"><small>Indicative ${cfg.inc || 'FOB'} / chair</small><b>${money(c.price[0])}–${c.price[1]}</b><em>≈ ${money(c.price[0] * qty)}–${money(c.price[1] * qty).slice(1)} total</em></div>`;
+
+  $('#tl').innerHTML = [
+    ['Samples ship', S.fmtDate(c.sample)], ['Bulk starts', S.fmtDate(c.bulkStart)], ['Bulk complete', S.fmtDate(c.bulkEnd)], ['ETD Ningbo', S.fmtDate(c.etd)], ['ETA ' + c.port.name.split(' (')[0].split(' /')[0], S.fmtDate(c.eta)]
+  ].map((r, i, a) => `<div class="${i === a.length - 1 ? 'k' : ''}"><i></i><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('#warn').innerHTML = c.holiday ? '<div class="warn">Includes Spring Festival shutdown, 30 Jan – 20 Feb 2027.</div>' : '';
+
+  $('#tech').innerHTML = [['Dimensions', m.dims], ['Seat height', m.seatH], ['Mechanism', m.mech], ['Rated load', m.load + ' (tested)'], ['Net weight', m.kg + ' kg'], ['Loading', m.per40 + ' pcs / 40HQ'], ['Warranty', m.warranty + ' structural']]
+    .map(r => `<tr><td class="k" style="width:19mm">${r[0]}</td><td class="v">${r[1]}</td></tr>`).join('');
+
+  const tests = S.TESTS[cfg.model];
+  const want = form.certs || [];
+  const certRows = [
+    ['BIFMA X5.1', tests.includes('BIFMA X5.1') ? '<span class="st">Tested</span> 3rd-party lab' : '<span class="st no">Not tested</span>'],
+    ['EN 1335-1/2/3', tests.includes('EN 1335') ? '<span class="st">Tested</span> 3rd-party lab' : '<span class="st no">On request</span> testing 3 wks'],
+    ['ISO 9001:2015', '<span class="st s">Certified</span> whole factory'],
+    ['FSC CoC', '<span class="st s">Certified</span> wood parts only']
+  ];
+  $('#certs').innerHTML = certRows.map(r => `<tr><td class="k" style="width:21mm">${r[0]}${want.some(w => r[0].indexOf(w.split(' ')[0]) === 0) ? ' <span style="color:#2C5641">●</span>' : ''}</td><td class="v">${r[1]}</td></tr>`).join('');
+
+  const B = v => v ? v : '<span style="color:#A3A59F">[—]</span>';
+  $('#buyer').innerHTML = `<b>${B(form.company)}</b><br>${B(form.name)} · ${B(form.email)}<br>${B(form.type)} · Target ${form.price ? '$' + form.price.replace(/^\$/, '') + ' / chair' : B('')}<br>Needed by ${form.date ? S.fmtDate(new Date(form.date)) : B('')} · Port ${c.port.name}${want.length ? '<br>Documents requested: ' + want.join(', ') : ''}`;
+
+  /* fit page on small screens */
+  function fit() {
+    const sc = Math.min(1, (innerWidth - 24) / 794);
+    const el = $('#scaler');
+    el.style.transform = sc < 1 ? `scale(${sc})` : '';
+    el.style.width = sc < 1 ? '794px' : '';
+    el.parentElement.style.height = sc < 1 ? (1123 * sc + 34) + 'px' : '';
+  }
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

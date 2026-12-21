@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岩隼智能 Talonix · A 轮融资路演（精选 6 页）</title>
+<style>
+@font-face { font-family: "TX Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
+:root {
+  --carbon: #08090B; --graphite: #0F1114; --panel: #15181D; --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+  --steel: #8A929D; --fog: #BFC5CD; --white: #F3F4F1; --signal: #FFC20E; --signal-ink: #1A1400; --alert: #FF5B1F; --ok: #36D49A; --cyan: #5BC8FF;
+  --font: "TX Grotesk", -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #030304; color: var(--white); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; }
+.viewer { position: fixed; inset: 0 0 64px 0; }
+.deck { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: center center; translate: -50% -50%; }
+.slide { position: absolute; inset: 0; background: var(--carbon); overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; border-radius: 6px; box-shadow: 0 30px 120px rgba(0,0,0,.7); }
+.slide.on { opacity: 1; visibility: visible; }
+.slide .in > * { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.slide:not(.on) .in > * { opacity: 0; transform: translateY(14px); }
+.slide.on .in > *:nth-child(2) { transition-delay: .08s; } .slide.on .in > *:nth-child(3) { transition-delay: .16s; } .slide.on .in > *:nth-child(4) { transition-delay: .24s; } .slide.on .in > *:nth-child(5) { transition-delay: .32s; }
+.in { position: absolute; inset: 0; padding: 100px 80px 0; }
+.chrome { position: absolute; left: 80px; right: 80px; top: 34px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--steel); text-transform: uppercase; z-index: 5; }
+.chrome .lg { display: flex; align-items: center; gap: 10px; color: var(--white); font-family: var(--font); font-weight: 700; letter-spacing: .1em; font-size: 15px; }
+.chrome .lg svg { width: 22px; height: 22px; }
+.chrome .sec b { color: var(--signal); font-weight: 600; margin-right: 10px; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 30px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: #5D636B; letter-spacing: .08em; z-index: 5; }
+.kicker { font-family: var(--mono); font-size: 14px; letter-spacing: .16em; color: var(--signal); text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+.kicker::before { content: ""; width: 22px; height: 2px; background: var(--signal); }
+.title { font-size: 54px; line-height: 1.18; font-weight: 700; letter-spacing: -.01em; margin-top: 18px; max-width: 1200px; }
+.title em { font-style: normal; color: var(--signal); }
+.mono { font-family: var(--mono); }
+.src { font-family: var(--mono); font-size: 12px; color: #6A7079; letter-spacing: .04em; }
+
+/* 1 cover */
+.s1 .bg { position: absolute; inset: 0; background: url(img/hero.jpg) 80% 50% / cover; }
+.s1 .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #08090B 0%, rgba(8,9,11,.92) 34%, rgba(8,9,11,.2) 66%, rgba(8,9,11,.05) 100%), linear-gradient(0deg, rgba(8,9,11,.95), transparent 30%); }
+.s1 .in { padding-top: 190px; }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.why div { background: var(--graphite); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+.why b { font-size: 17px; font-weight: 600; display: block; }
+.why span { font-size: 13.5px; color: var(--steel); display: block; margin-top: 6px; line-height: 1.5; }
+.mix { margin-top: 22px; border: 1px solid var(--line); border-radius: 6px; padding: 18px 24px 20px; }
+.mix-h { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--steel); }
+.mix-r { display: grid; grid-template-columns: 110px 1fr 52px; align-items: center; gap: 14px; margin-top: 12px; font-size: 14px; color: var(--fog); }
+.mix-r .b { height: 16px; display: flex; border-radius: 2px; overflow: hidden; background: rgba(255,255,255,.06); }
+.mix-r .b i { display: block; height: 100%; }
+.mix-r b { font-family: var(--mono); font-size: 13px; text-align: right; color: var(--signal); }
+.s1 .round { display: inline-flex; gap: 12px; align-items: center; font-family: var(--mono); font-size: 14px; letter-spacing: .14em; border: 1px solid rgba(255,194,14,.5); color: var(--signal); padding: 8px 14px; border-radius: 3px; }
+.s1 h1 { font-size: 104px; line-height: 1.04; font-weight: 700; letter-spacing: -.01em; margin-top: 32px; }
+.s1 h1 span { color: var(--signal); }
+.s1 .en { font-size: 26px; color: var(--fog); margin-top: 22px; letter-spacing: -.01em; }
+.s1 .what { font-size: 22px; color: var(--steel); margin-top: 10px; }
+.s1 .bar { position: absolute; left: 80px; right: 80px; bottom: 90px; display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 0; border-top: 1px solid var(--line-2); padding-top: 22px; }
+.s1 .bar div { padding-right: 56px; }
+.s1 .bar b { font-size: 34px; font-weight: 600; letter-spacing: -.02em; display: block; }
+.s1 .bar span { font-size: 15px; color: var(--steel); }
+.s1 .bar .conf { text-align: right; padding-right: 0; align-self: end; font-family: var(--mono); font-size: 12px; color: #6A7079; letter-spacing: .1em; }
+
+/* 2 problem */
+.s2 .grid { display: grid; grid-template-columns: 520px 1fr; gap: 72px; margin-top: 40px; }
+.s2 .big { border-left: 3px solid var(--signal); padding-left: 28px; }
+.s2 .big .n { font-size: 128px; font-weight: 600; line-height: .9; letter-spacing: -.045em; color: var(--signal); }
+.s2 .big .u { font-size: 24px; margin-top: 16px; font-weight: 600; }
+.s2 .big p { font-size: 18px; color: var(--fog); line-height: 1.7; margin-top: 14px; }
+.s2 .pains { margin-top: 30px; display: flex; flex-direction: column; border-top: 1px solid var(--line-2); }
+.s2 .pains div { display: grid; grid-template-columns: 110px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 18px; gap: 10px; }
+.s2 .pains b { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; color: var(--steel); font-weight: 500; padding-top: 4px; }
+.s2 .pains span { color: var(--fog); line-height: 1.55; }
+.s2 .pains span strong { color: var(--white); font-weight: 600; }
+.mx { position: relative; height: 560px; }
+.mx-h { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--steel); }
+.mx-box { position: absolute; left: 60px; right: 0; top: 36px; bottom: 50px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; border: 1px solid var(--line-2); }
+.mx-box > div { border: 1px solid var(--line); padding: 22px 24px; position: relative; }
+.mx-box h4 { font-size: 22px; font-weight: 600; }
+.mx-box p { font-size: 15.5px; color: var(--steel); margin-top: 8px; line-height: 1.55; }
+.mx-box .x { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; margin-top: 14px; display: inline-block; padding: 4px 8px; border-radius: 2px; border: 1px solid var(--line-2); color: var(--fog); }
+.mx-box .x.bad { border-color: rgba(255,91,31,.5); color: #FF8C61; }
+.mx-box .win { background: rgba(255,194,14,.09); box-shadow: inset 0 0 0 2px var(--signal); }
+.mx-box .win h4 { color: var(--signal); font-size: 26px; }
+.mx-box .win .x { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); font-weight: 700; }
+.mx-box .win .gap { position: absolute; right: 18px; top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--signal); }
+.mx .ay { position: absolute; left: 0; top: 36px; bottom: 50px; width: 40px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--steel); }
+.mx .ay span:nth-child(2) { writing-mode: vertical-rl; letter-spacing: .3em; color: var(--fog); font-size: 13px; }
+.mx .ax { position: absolute; left: 60px; right: 0; bottom: 10px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--steel); }
+.mx .ax span:nth-child(2) { color: var(--fog); letter-spacing: .14em; }
+
+/* 3 solution */
+.s3 .grid { display: grid; grid-template-columns: 1fr 470px; gap: 56px; margin-top: 40px; }
+.s3 .prod { position: relative; height: 520px; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; background: #0c0d0f; }
+.s3 .prod img { position: absolute; left: 50%; top: 48%; width: 112%; transform: translate(-50%, -50%); }
+.s3 .tag { position: absolute; background: rgba(8,9,11,.82); border: 1px solid var(--line-2); padding: 12px 14px; border-radius: 4px; width: 210px; }
+.s3 .tag b { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; }
+.s3 .tag b i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--signal); letter-spacing: .1em; font-weight: 500; }
+.s3 .tag span { font-size: 13.5px; color: var(--steel); display: block; margin-top: 4px; line-height: 1.45; }
+.s3 .spec { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line-2); background: rgba(8,9,11,.85); }
+.s3 .spec div { padding: 14px 18px; border-left: 1px solid var(--line); }
+.s3 .spec div:first-child { border-left: 0; }
+.s3 .spec b { font-size: 22px; font-weight: 600; display: block; letter-spacing: -.01em; }
+.s3 .spec span { font-size: 12.5px; color: var(--steel); }
+.s3 .cloud h3 { font-size: 26px; font-weight: 600; margin-top: 4px; }
+.s3 .cloud > p { color: var(--fog); font-size: 16.5px; line-height: 1.65; margin-top: 10px; }
+.flow { margin-top: 26px; display: flex; flex-direction: column; gap: 0; }
+.flow > div { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); position: relative; }
+.flow > div:last-child { border-bottom: 1px solid var(--line); }
+.flow i { font-style: normal; width: 52px; height: 52px; border: 1px solid var(--line-2); border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 14px; color: var(--signal); }
+.flow b { font-size: 19px; font-weight: 600; display: block; margin-top: 2px; }
+.flow span { font-size: 14.5px; color: var(--steel); line-height: 1.5; display: block; margin-top: 3px; }
+.s3 .value { margin-top: 24px; background: var(--signal); color: var(--signal-ink); padding: 18px 20px; border-radius: 4px; font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+/* 4 traction */
+.s4 .top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 44px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.s4 .top div { padding: 24px 28px 24px 0; border-right: 1px solid var(--line); }
+.s4 .top div + div { padding-left: 28px; }
+.s4 .top div:last-child { border-right: 0; }
+.s4 .top b { font-size: 62px; font-weight: 600; letter-spacing: -.035em; line-height: 1; display: block; }
+.s4 .top b small { font-size: 24px; color: var(--steel); font-weight: 500; letter-spacing: 0; margin-left: 4px; }
+.s4 .top b.y { color: var(--signal); }
+.s4 .top span { display: block; font-size: 16px; color: var(--fog); margin-top: 12px; line-height: 1.45; }
+.s4 .bot { display: grid; grid-template-columns: 1fr 420px; gap: 64px; margin-top: 36px; }
+.tl { position: relative; }
+.tl-h { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--steel); letter-spacing: .1em; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.tl-rows { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+.tl-r { display: grid; grid-template-columns: 210px 1fr; align-items: center; font-size: 14.5px; gap: 14px; }
+.tl-r .nm { color: var(--fog); white-space: nowrap; }
+.tl-r .nm em { font-style: normal; color: var(--steel); font-size: 13px; }
+.tl-r .tr { position: relative; height: 18px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 12.5%); }
+.tl-r .tr i { position: absolute; top: 3px; bottom: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,194,14,.35), var(--signal)); }
+.tl-r .tr i.p { background: linear-gradient(90deg, rgba(91,200,255,.3), var(--cyan)); }
+.tl-r .tr i.f { background: repeating-linear-gradient(-45deg, var(--signal) 0 6px, #6b5200 6px 12px); }
+.tl-r .tr i::after { content: attr(data-u); position: absolute; right: 6px; top: -1px; font-family: var(--mono); font-size: 10.5px; color: var(--signal-ink); font-weight: 700; }
+.tl-ax { display: grid; grid-template-columns: 210px 1fr; gap: 14px; margin-top: 8px; }
+.tl-ax div { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--steel); }
+.tl-lg { display: flex; gap: 18px; margin-top: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--steel); }
+.tl-lg i { display: inline-block; width: 14px; height: 8px; margin-right: 6px; border-radius: 1px; vertical-align: 0; }
+.qt { border: 1px solid var(--line-2); border-radius: 6px; padding: 28px 28px 24px; background: var(--graphite); }
+.qt p { font-size: 22px; line-height: 1.55; font-weight: 500; }
+.qt p::before { content: "“"; display: block; font-size: 60px; color: var(--signal); line-height: .5; margin-bottom: 14px; }
+.qt .by { margin-top: 18px; font-size: 14px; color: var(--steel); }
+.qt .rev { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+.qt .rev b { font-size: 40px; font-weight: 600; letter-spacing: -.02em; color: var(--signal); }
+.qt .rev span { font-size: 14px; color: var(--fog); text-align: right; line-height: 1.5; }
+
+/* 5 business */
+.s5 .grid { display: grid; grid-template-columns: 1fr 560px; gap: 72px; margin-top: 44px; }
+.models { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.model { border: 1px solid var(--line-2); border-radius: 6px; padding: 24px 24px 22px; background: var(--graphite); }
+.model.alt { border-color: rgba(255,194,14,.5); background: linear-gradient(180deg, rgba(255,194,14,.07), transparent 60%), var(--graphite); }
+.model .k { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--steel); }
+.model.alt .k { color: var(--signal); }
+.model h4 { font-size: 24px; font-weight: 600; margin-top: 8px; }
+.model .price { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.model .price div { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line-2); padding-bottom: 10px; }
+.model .price span { font-size: 15px; color: var(--fog); }
+.model .price b { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+.model .price b small { font-size: 14px; color: var(--steel); font-weight: 500; }
+.model p { font-size: 14.5px; color: var(--steel); margin-top: 14px; line-height: 1.55; }
+.unit { margin-top: 22px; border: 1px solid var(--line); border-radius: 6px; padding: 20px 24px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+.unit .eq { font-family: var(--mono); font-size: 15px; color: var(--fog); line-height: 1.9; }
+.unit .eq b { color: var(--white); font-weight: 600; }
+.unit .eq .r { color: var(--signal); font-size: 17px; font-weight: 700; }
+.unit .lb { font-size: 14px; color: var(--steel); line-height: 1.6; border-left: 1px solid var(--line); padding-left: 22px; }
+.mkt { position: relative; height: 560px; }
+.mkt svg { width: 100%; height: 100%; }
+
+/* 6 raise */
+.s6 .grid { display: grid; grid-template-columns: 440px 1fr; gap: 72px; margin-top: 44px; }
+.raise .n { font-size: 132px; font-weight: 600; letter-spacing: -.045em; line-height: .9; }
+.raise .n small { font-size: 40px; letter-spacing: 0; font-weight: 600; margin-left: 6px; }
+.raise .n span { color: var(--signal); }
+.raise .sub { font-size: 20px; color: var(--fog); margin-top: 16px; }
+.raise .hist { margin-top: 36px; border-top: 1px solid var(--line-2); }
+.raise .hist div { display: grid; grid-template-columns: 90px 1fr auto; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; align-items: baseline; }
+.raise .hist .y { font-family: var(--mono); font-size: 13px; color: var(--steel); }
+.raise .hist b { font-weight: 600; }
+.raise .hist .now { color: var(--signal); }
+.use h4, .ms h4 { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--steel); font-weight: 500; text-transform: uppercase; }
+.ubar { display: flex; height: 64px; margin-top: 16px; border-radius: 4px; overflow: hidden; gap: 3px; }
+.ubar div { display: flex; flex-direction: column; justify-content: center; padding: 0 16px; font-weight: 700; font-size: 22px; color: var(--signal-ink); }
+.ubar div small { font-size: 12px; font-weight: 600; opacity: .75; }
+.ulg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+.ulg div { border-top: 2px solid; padding-top: 10px; }
+.ulg b { font-size: 16px; font-weight: 600; display: block; }
+.ulg span { font-size: 13.5px; color: var(--steel); line-height: 1.5; display: block; margin-top: 4px; }
+.ms { margin-top: 40px; }
+.ms-line { position: relative; margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.ms-line::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: linear-gradient(90deg, var(--signal), rgba(255,194,14,.2)); }
+.ms-line div { position: relative; padding-top: 34px; padding-right: 22px; }
+.ms-line div::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--carbon); border: 2px solid var(--signal); }
+.ms-line div:first-child::before { background: var(--signal); }
+.ms-line .q { font-family: var(--mono); font-size: 13px; color: var(--signal); letter-spacing: .08em; }
+.ms-line b { display: block; font-size: 18px; font-weight: 600; margin-top: 6px; line-height: 1.35; }
+.ms-line span { display: block; font-size: 14px; color: var(--steel); margin-top: 6px; line-height: 1.5; }
+.s6 .contact { position: absolute; left: 80px; right: 80px; bottom: 74px; display: flex; justify-content: space-between; align-items: center; padding-top: 18px; border-top: 1px solid var(--line-2); }
+.s6 .contact .one { font-size: 22px; font-weight: 600; }
+.s6 .contact .one span { color: var(--signal); }
+.s6 .contact .who { font-size: 15px; color: var(--fog); text-align: right; }
+
+/* controls */
+.ctrl { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: center; gap: 18px; background: #030304; border-top: 1px solid rgba(255,255,255,.06); z-index: 10; padding: 0 16px; }
+.ctrl .nb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: none; cursor: pointer; display: grid; place-items: center; transition: border-color .2s, background .2s; }
+.ctrl .nb:hover { border-color: var(--signal); background: rgba(255,194,14,.08); }
+.ctrl .nb svg { width: 14px; height: 14px; }
+.dots { display: flex; gap: 6px; }
+.dots button { border: 0; background: none; cursor: pointer; padding: 8px 2px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.dots button i { display: block; width: 64px; height: 3px; background: rgba(255,255,255,.15); border-radius: 2px; overflow: hidden; }
+.dots button.on i { background: var(--signal); }
+.dots button span { font-size: 11px; color: var(--steel); font-family: var(--mono); letter-spacing: .04em; white-space: nowrap; }
+.dots button.on span { color: var(--white); }
+.ctrl .cnt { font-family: var(--mono); font-size: 13px; color: var(--steel); min-width: 54px; text-align: center; }
+.ctrl .tb { height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,.18); background: none; cursor: pointer; font-size: 12.5px; color: var(--fog); }
+.ctrl .tb:hover { border-color: var(--white); color: var(--white); }
+.hint { position: fixed; right: 18px; bottom: 76px; font-family: var(--mono); font-size: 11px; color: #4c5158; z-index: 10; }
+.concept { position: fixed; left: 18px; bottom: 76px; font-size: 11px; color: #4c5158; z-index: 10; }
+.clickzone { position: absolute; top: 0; bottom: 0; width: 22%; z-index: 6; cursor: pointer; }
+.clickzone.l { left: 0; cursor: w-resize; } .clickzone.r { right: 0; cursor: e-resize; }
+
+/* overview */
+body.ov .viewer { inset: 0 0 64px 0; overflow: auto; display: block; padding: 40px; }
+body.ov .deck { transform: none !important; translate: none; position: relative; left: auto; top: auto; width: 100%; height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1500px; margin: 0 auto; }
+body.ov .slide { position: relative; opacity: 1; visibility: visible; aspect-ratio: 16/9; cursor: pointer; }
+body.ov .slide .in > * { opacity: 1 !important; transform: none !important; }
+body.ov .slide .scaler { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
+body.ov .slide:hover { outline: 2px solid var(--signal); }
+body.ov .clickzone { display: none; }
+.scaler { position: absolute; inset: 0; }
+.rot { display: none; }
+@media (max-width: 760px) {
+  .dots button span { display: none; } .dots button i { width: 14px; }
+  .ctrl { gap: 8px; } .hint { display: none; } #fsBtn { display: none; }
+  .ctrl .nb { width: 34px; height: 34px; } .ctrl .tb { padding: 0 10px; } .ctrl .cnt { min-width: 0; font-size: 12px; }
+  .rot { display: block; position: fixed; left: 0; right: 0; bottom: 96px; text-align: center; font-size: 12px; color: #6A7079; z-index: 10; }
+  body.ov .rot { display: none; }
+  .concept { bottom: 72px; left: 0; right: 0; text-align: center; }
+  body.ov .deck { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tx-mark" viewBox="0 0 40 40"><path d="M9 0H40L31 40H0Z" fill="#FFC20E"/><g transform="skewX(-12.7) translate(4.4 0)" fill="#08090B"><rect x="10" y="8.5" width="22" height="6"/><path d="M17.8 14.5H24.6V23.2C24.6 29.6 20.6 33 13 33.2C16.4 30.4 17.8 27.4 17.8 23Z"/></g></symbol>
+</svg>
+
+<div class="viewer" id="viewer">
+<div class="deck" id="deck">
+
+<!-- 01 COVER -->
+<section class="slide s1" data-t="封面">
+ <div class="scaler">
+  <div class="bg"></div>
+  <div class="chrome"><span class="lg"><svg><use href="#tx-mark"/></svg>TALONIX 岩隼智能</span><span>Series A · 2027</span></div>
+  <div class="in">
+    <span class="round">A 轮融资 · 目标 3 亿元人民币</span>
+    <h1>危险区域，<br><span>让机器人先去。</span></h1>
+    <p class="en">Into the hazard zone, so people don't have to.</p>
+    <p class="what">防爆巡检四足机器人 TX-4 + Talon Cloud 巡检平台</p>
+  </div>
+  <div class="bar">
+    <div><b>Ex d IIB T4</b><span>隔爆认证，可进 1 区</span></div>
+    <div><b>IP67</b><span>防尘防水</span></div>
+    <div><b>3.5 h</b><span>单次续航</span></div>
+    <div><b>6 + 2</b><span>化工园区 + 电厂试点</span></div>
+    <div class="conf">机密 · 仅供投资人阅读</div>
+  </div>
+ </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide s2" data-t="问题">
+ <div class="scaler">
+  <div class="chrome"><span class="lg"><svg><use href="#tx-mark"/></svg>TALONIX</span><span class="sec"><b>02</b>问题</span></div>
+  <div class="in">
+    <span class="kicker">Problem</span>
+    <h2 class="title">化工园区最危险的巡检，<em>今天仍然靠人走进去。</em></h2>
+    <div class="grid">
+      <div>
+        <div class="big"><div class="n">≈3,000</div><div class="u">人次高危作业 / 园区 / 年</div><p>储罐区、管廊、泵房每班 4 轮人工巡检，夜间、有毒气体区域同样要进。</p></div>
+        <div class="pains">
+          <div><b>人</b><span><strong>高危暴露：</strong>手持四合一检测仪 + 作业票，人先到、数据后到。</span></div>
+          <div><b>现有机器人</b><span><strong>两头不靠：</strong>四足不防爆进不了 1 区；轮式防爆上不了格栅楼梯。</span></div>
+          <div><b>数据</b><span><strong>不可追溯：</strong>纸质点检表，异常靠经验，事后难复盘。</span></div>
+        </div>
+        <p class="src" style="margin-top:16px">人次数据为试点客户测算口径，随园区规模与巡检频次变化。</p>
+      </div>
+      <div class="mx">
+        <div class="mx-h">市场空位 · 谁能在 1 区里走完一整条巡检路线？</div>
+        <div class="ay"><span>强</span><span>地形通过性</span><span>弱</span></div>
+        <div class="mx-box">
+          <div><h4>工业 / 消费级四足</h4><p>能爬楼梯、过管墩，但没有防爆认证。</p><span class="x bad">不得进入 1 区、2 区</span></div>
+          <div class="win"><span class="gap">岩隼的位置</span><h4>TX-4 防爆四足</h4><p>Ex d IIB T4 隔爆 + 35° 坡、20 cm 台阶、格栅楼梯。</p><span class="x">1 区 · 全路线</span></div>
+          <div><h4>平地轮式巡检机器人</h4><p>变电站里很成熟，但既不防爆，也上不了楼梯。</p><span class="x bad">不得进入 1 区 · 只走平地</span></div>
+          <div><h4>轮式 / 挂轨防爆机器人</h4><p>有防爆认证，但依赖平地或轨道。</p><span class="x bad">上不了楼梯与格栅</span></div>
+        </div>
+        <div class="ax"><span>非防爆</span><span>防爆能力 →</span><span>1 区认证</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Talonix · A 轮 · 2027</span><span>02 / 06</span></div>
+ </div>
+</section>
+
+<!-- 03 SOLUTION -->
+<section class="slide s3" data-t="方案">
+ <div class="scaler">
+  <div class="chrome"><span class="lg"><svg><use href="#tx-mark"/></svg>TALONIX</span><span class="sec"><b>03</b>方案</span></div>
+  <div class="in">
+    <span class="kicker">Solution</span>
+    <h2 class="title">TX-4 替人进去，<em>Talon Cloud 把数据带回来。</em></h2>
+    <div class="grid">
+      <div class="prod">
+        <img src="img/tx4-studio.jpg" alt="TX-4">
+        <div class="tag" style="left:20px;top:20px"><b>热成像 <i>储罐区</i></b><span>640×512，罐壁、密封圈、法兰温升</span></div>
+        <div class="tag" style="right:20px;top:20px"><b>气体检测 <i>管廊</i></b><span>LEL / H₂S / CO / O₂，超声定位泄漏</span></div>
+        <div class="tag" style="left:20px;top:236px"><b>声纹识别 <i>泵房</i></b><span>机泵轴承、气蚀、密封异响</span></div>
+        <div class="tag" style="right:20px;top:236px"><b>表计读数 <i>装卸区</i></b><span>指针表 ±1.5% FS，带照片存档</span></div>
+        <div class="spec"><div><b>Ex d IIB T4</b><span>隔爆认证</span></div><div><b>IP67</b><span>防护等级</span></div><div><b>3.5 h</b><span>单次续航</span></div><div><b>35°</b><span>爬坡</span></div><div><b>20 cm</b><span>越障台阶</span></div></div>
+      </div>
+      <div class="cloud">
+        <span class="kicker" style="font-size:12px">Talon Cloud</span>
+        <h3>不只是一台机器，是一套巡检流程</h3>
+        <p>机器人负责"进去"，平台负责"闭环"：从排班到告警到报告，替代纸质点检表。</p>
+        <div class="flow">
+          <div><i>01</i><div><b>任务编排</b><span>在园区地图上画一次路线，按班次、天气或告警自动派发。</span></div></div>
+          <div><i>02</i><div><b>分级告警</b><span>与每台设备自己的基线对比，带照片和读数推送给值班工程师。</span></div></div>
+          <div><i>03</i><div><b>报告自动生成</b><span>每班 06:00 生成可签字的巡检报告，对接企业 EHS 系统。</span></div></div>
+        </div>
+        <div class="value">客户买的不是一台"机器狗"，而是每年少 3,000 人次的高危作业。</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Talonix · A 轮 · 2027</span><span>03 / 06</span></div>
+ </div>
+</section>
+
+<!-- 04 TRACTION -->
+<section class="slide s4" data-t="试点与客户">
+ <div class="scaler">
+  <div class="chrome"><span class="lg"><svg><use href="#tx-mark"/></svg>TALONIX</span><span class="sec"><b>04</b>试点与客户</span></div>
+  <div class="in">
+    <span class="kicker">Traction</span>
+    <h2 class="title">已在 8 个高危现场真实巡检，<em>不是实验室演示。</em></h2>
+    <div class="top">
+      <div><b class="y">6<small>+</small>2</b><span>化工园区 + 电厂试点<br>覆盖川渝、华东、华南、西北</span></div>
+      <div><b>1</b><span>省级能源集团框架协议<br>首批 20 台，2027 年交付</span></div>
+      <div><b>14<small>台</small></b><span>TX-4 在现场运行<br>累计自主巡检 21,000+ 小时</span></div>
+      <div><b>3,600<small>万元</small></b><span>2026 年签约额<br>含框架协议首批订单</span></div>
+    </div>
+    <div class="bot">
+      <div class="tl">
+        <div class="tl-h"><span>试点进程 · 2024 Q3 — 2027 Q2</span><span>台数</span></div>
+        <div class="tl-rows">
+          <div class="tl-r"><span class="nm">化工园区 A <em>· 四川</em></span><div class="tr"><i style="left:0%;width:100%" data-u="3"></i></div></div>
+          <div class="tl-r"><span class="nm">化工园区 B <em>· 重庆</em></span><div class="tr"><i style="left:12.5%;width:87.5%" data-u="2"></i></div></div>
+          <div class="tl-r"><span class="nm">火电厂 G <em>· 四川</em></span><div class="tr"><i class="p" style="left:25%;width:75%" data-u="2"></i></div></div>
+          <div class="tl-r"><span class="nm">化工园区 C <em>· 山东</em></span><div class="tr"><i style="left:37.5%;width:62.5%" data-u="2"></i></div></div>
+          <div class="tl-r"><span class="nm">化工园区 D <em>· 江苏</em></span><div class="tr"><i style="left:50%;width:50%" data-u="1"></i></div></div>
+          <div class="tl-r"><span class="nm">燃机电厂 H <em>· 广东</em></span><div class="tr"><i class="p" style="left:50%;width:50%" data-u="1"></i></div></div>
+          <div class="tl-r"><span class="nm">化工园区 E <em>· 浙江</em></span><div class="tr"><i style="left:62.5%;width:37.5%" data-u="2"></i></div></div>
+          <div class="tl-r"><span class="nm">化工园区 F <em>· 宁夏</em></span><div class="tr"><i style="left:75%;width:25%" data-u="1"></i></div></div>
+          <div class="tl-r"><span class="nm">省级能源集团 <em>· 框架</em></span><div class="tr"><i class="f" style="left:81%;width:19%" data-u="20"></i></div></div>
+        </div>
+        <div class="tl-ax"><span></span><div><span>24Q3</span><span>24Q4</span><span>25Q1</span><span>25Q2</span><span>25Q3</span><span>25Q4</span><span>26Q1</span><span>26Q2</span><span>27Q2</span></div></div>
+        <div class="tl-lg"><span><i style="background:var(--signal)"></i>化工园区</span><span><i style="background:var(--cyan)"></i>电厂</span><span><i style="background:repeating-linear-gradient(-45deg,var(--signal) 0 3px,#6b5200 3px 6px)"></i>框架协议（交付中）</span></div>
+      </div>
+      <div class="qt">
+        <p>以前夜里进硫化氢区域巡检，要两个人加一张作业票。现在作业票是给机器人开的。</p>
+        <div class="by">—— 安环部经理，化工园区 A 试点客户（应客户要求隐去姓名）</div>
+        <div class="rev"><b>≈3,000</b><span>人次高危作业 / 园区 / 年<br>可交给 TX-4（客户测算）</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Talonix · A 轮 · 2027 · 经营数据为公司口径，未经审计</span><span>04 / 06</span></div>
+ </div>
+</section>
+
+<!-- 05 BUSINESS -->
+<section class="slide s5" data-t="商业模式与市场">
+ <div class="scaler">
+  <div class="chrome"><span class="lg"><svg><use href="#tx-mark"/></svg>TALONIX</span><span class="sec"><b>05</b>商业模式与市场</span></div>
+  <div class="in">
+    <span class="kicker">Business model &amp; market</span>
+    <h2 class="title">硬件打开现场，<em>平台年费和租赁带来复购。</em></h2>
+    <div class="grid">
+      <div>
+        <div class="models">
+          <div class="model">
+            <span class="k">模式 A · 销售</span><h4>整机 + 平台年费</h4>
+            <div class="price"><div><span>TX-4 整机</span><b>68<small> 万元/台</small></b></div><div><span>Talon Cloud</span><b>6<small> 万元/台/年</small></b></div></div>
+            <p>适合有固定资产预算的大型化工企业与电厂。</p>
+          </div>
+          <div class="model alt">
+            <span class="k">模式 B · 机器人即服务</span><h4>按年租赁</h4>
+            <div class="price"><div><span>整机 + 平台 + 维保</span><b>24<small> 万元/台/年</small></b></div><div><span>起租期</span><b>3<small> 年</small></b></div></div>
+            <p>走运营预算，园区试点转正式采购的主要路径。</p>
+          </div>
+        </div>
+        <div class="unit">
+          <div class="eq">单园区典型部署 <b>4 台</b><br>首年 <b>4 × 68 + 4 × 6</b> = <span class="r">296 万元</span><br>此后每年平台费 <b>24 万元</b></div>
+          <div class="lb">从 1 个试点区域开始，按储罐区 → 管廊 → 泵房 → 装卸区逐步扩到全园区。</div>
+        </div>
+        <div class="mix">
+          <div class="mix-h"><span>收入结构 · 平台年费 + 租赁占比</span><span>■ 整机销售　<span style="color:var(--signal)">■</span> 平台 + 租赁</span></div>
+          <div class="mix-r"><span>2026 实际</span><div class="b"><i style="width:82%;background:#5E6670"></i><i style="width:18%;background:#FFC20E"></i></div><b>18%</b></div>
+          <div class="mix-r"><span>2028 目标</span><div class="b"><i style="width:60%;background:#5E6670"></i><i style="width:40%;background:#FFC20E"></i></div><b>40%</b></div>
+        </div>
+      </div>
+      <div class="mkt">
+        <svg viewBox="0 0 560 560">
+          <defs><pattern id="h5" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="rgba(255,194,14,.12)"/></pattern></defs>
+          <circle cx="280" cy="300" r="250" fill="#0F1114" stroke="rgba(255,255,255,.16)"/>
+          <circle cx="280" cy="370" r="180" fill="url(#h5)" stroke="rgba(255,194,14,.45)"/>
+          <circle cx="280" cy="440" r="110" fill="#FFC20E"/>
+          <text x="280" y="92" text-anchor="middle" fill="#F3F4F1" font-size="40" font-weight="600" font-family="TX Grotesk, sans-serif">¥460 亿</text>
+          <text x="280" y="120" text-anchor="middle" fill="#8A929D" font-size="15" font-family="TX Grotesk, sans-serif">+ 海外化工与能源（ATEX / IECEx 后）</text>
+          <text x="280" y="244" text-anchor="middle" fill="#FFC20E" font-size="38" font-weight="600" font-family="TX Grotesk, sans-serif">¥160 亿</text>
+          <text x="280" y="272" text-anchor="middle" fill="#BFC5CD" font-size="15" font-family="TX Grotesk, sans-serif">+ 电厂、管廊隧道、油气库</text>
+          <text x="280" y="430" text-anchor="middle" fill="#1A1400" font-size="40" font-weight="700" font-family="TX Grotesk, sans-serif">¥40 亿</text>
+          <text x="280" y="458" text-anchor="middle" fill="#1A1400" font-size="15" font-weight="600" font-family="TX Grotesk, sans-serif">国内化工园区 600+ 个</text>
+          <text x="280" y="478" text-anchor="middle" fill="#1A1400" font-size="12.5" font-family="TX Grotesk, sans-serif">起点市场</text>
+        </svg>
+        <p class="src" style="position:absolute;left:0;right:0;bottom:-8px;text-align:center">公司测算 · 硬件 + 平台 · 2030 年口径</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Talonix · A 轮 · 2027</span><span>05 / 06</span></div>
+ </div>
+</section>
+
+<!-- 06 RAISE -->
+<section class="slide s6" data-t="融资计划">
+ <div class="scaler">
+  <div class="chrome"><span class="lg"><svg><use href="#tx-mark"/></svg>TALONIX</span><span class="sec"><b>06</b>融资计划</span></div>
+  <div class="in">
+    <span class="kicker">The raise</span>
+    <h2 class="title">A 轮 3 亿元：<em>拿下认证、产能和第一批海外客户。</em></h2>
+    <div class="grid">
+      <div class="raise">
+        <div class="n"><span>3</span><small>亿元</small></div>
+        <div class="sub">A 轮 · 人民币 · 支撑 24 个月</div>
+        <div class="hist">
+          <div><span class="y">2022</span><b>公司成立 · 成都</b><span class="mono" style="color:var(--steel);font-size:13px">天使轮</span></div>
+          <div><span class="y">2024</span><b>Pre-A 轮</b><span class="mono">1.2 亿元</span></div>
+          <div><span class="y now">2027</span><b class="now">A 轮</b><span class="mono now">3 亿元</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="use">
+          <h4>资金用途</h4>
+          <div class="ubar">
+            <div style="width:35%;background:#FFC20E">35%<small>产品与认证</small></div>
+            <div style="width:30%;background:#E0A800">30%<small>交付与产能</small></div>
+            <div style="width:20%;background:#B98B00">20%<small>市场与海外</small></div>
+            <div style="width:15%;background:#5E6670;color:#F3F4F1">15%<small>运营资金</small></div>
+          </div>
+          <div class="ulg">
+            <div style="border-color:#FFC20E"><b>1.05 亿</b><span>TX-5 研发；ATEX / IECEx 认证</span></div>
+            <div style="border-color:#E0A800"><b>0.9 亿</b><span>年产能 500 台；全国 6 个服务站</span></div>
+            <div style="border-color:#B98B00"><b>0.6 亿</b><span>汉诺威首发；欧洲、中东试点</span></div>
+            <div style="border-color:#5E6670"><b>0.45 亿</b><span>RaaS 租赁资产与周转</span></div>
+          </div>
+        </div>
+        <div class="ms">
+          <h4>24 个月里程碑（目标）</h4>
+          <div class="ms-line">
+            <div><span class="q">2027 Q2</span><b>汉诺威工博会首发</b><span>英文官网、展台、海外渠道启动</span></div>
+            <div><span class="q">2027 Q4</span><b>ATEX / IECEx 认证</b><span>进入欧盟与国际市场的门票</span></div>
+            <div><span class="q">2028 Q2</span><b>年产能 500 台</b><span>框架协议全部交付</span></div>
+            <div><span class="q">2028 Q4</span><b>200 台 · 30 个园区</b><span>含 3 个海外试点</span></div>
+          </div>
+        </div>
+        <div class="why">
+          <div><b>认证是门槛</b><span>Ex d 整机认证周期 12–18 个月，后来者至少晚一年半。</span></div>
+          <div><b>客户已在排队</b><span>8 个试点中 5 个已进入采购或扩容评估。</span></div>
+          <div><b>海外窗口</b><span>2027 年汉诺威首发，欧洲化工巡检仍以人工为主。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact"><span class="one">危险区域，<span>让机器人先去。</span></span><span class="who">沈博 · 创始人 &amp; CEO　|　ir@talonix.tech</span></div>
+  <div class="foot"><span>Talonix · A 轮 · 2027</span><span>06 / 06</span></div>
+ </div>
+</section>
+
+<div class="clickzone l" id="czl" title="上一页"></div><div class="clickzone r" id="czr" title="下一页"></div>
+</div>
+</div>
+
+<div class="concept">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</div>
+<div class="rot">横屏观看效果更佳 · 左右滑动翻页</div>
+<div class="hint">← → 翻页 · G 总览 · F 全屏</div>
+<div class="ctrl">
+  <button class="nb" id="prev" aria-label="上一页"><svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button class="nb" id="next" aria-label="下一页"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <span class="cnt" id="cnt">01 / 06</span>
+  <button class="tb" id="ovBtn">总览</button>
+  <button class="tb" id="fsBtn">全屏</button>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')], deck = document.getElementById('deck'), viewer = document.getElementById('viewer');
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+const dots = document.getElementById('dots');
+slides.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<i></i><span>${String(k + 1).padStart(2, '0')} ${s.dataset.t}</span>`; b.onclick = () => go(k); dots.appendChild(b); });
+function go(k) {
+  i = Math.max(0, Math.min(slides.length - 1, k));
+  slides.forEach((s, n) => s.classList.toggle('on', n === i));
+  [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+  document.getElementById('cnt').textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+function fit() {
+  if (document.body.classList.contains('ov')) {
+    slides.forEach(s => { const sc = s.querySelector('.scaler'); sc.style.transform = `scale(${s.clientWidth / 1600})`; });
+    return;
+  }
+  slides.forEach(s => s.querySelector('.scaler').style.transform = '');
+  const pad = innerWidth < 760 ? 12 : 48;
+  const sc = Math.min((viewer.clientWidth - pad * 2) / 1600, (viewer.clientHeight - pad * 2) / 900);
+  deck.style.transform = `scale(${sc})`;
+}
+function toggleOv(force) {
+  const on = force ?? !document.body.classList.contains('ov');
+  document.body.classList.toggle('ov', on);
+  document.getElementById('ovBtn').textContent = on ? '返回放映' : '总览';
+  fit();
+}
+slides.forEach((s, k) => s.addEventListener('click', () => { if (document.body.classList.contains('ov')) { toggleOv(false); go(k); } }));
+document.getElementById('prev').onclick = () => go(i - 1);
+document.getElementById('next').onclick = () => go(i + 1);
+document.getElementById('czl').onclick = () => go(i - 1);
+document.getElementById('czr').onclick = () => go(i + 1);
+document.getElementById('ovBtn').onclick = () => toggleOv();
+document.getElementById('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key.toLowerCase() === 'g') toggleOv();
+  else if (e.key.toLowerCase() === 'f') document.getElementById('fsBtn').click();
+  else if (e.key === 'Escape' && document.body.classList.contains('ov')) toggleOv(false);
+});
+let tx = null;
+viewer.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+viewer.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); tx = null; });
+addEventListener('resize', fit);
+go(i); fit();
+</script>
+</body>
+</html>

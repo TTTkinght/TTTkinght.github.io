@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收益计算器 · 衡峰能源 Kestrel ESS</title>
+<link rel="stylesheet" href="assets/kestrel.css">
+<style>
+body { background: var(--paper); }
+.phead { padding: 44px 0 30px; }
+.phead .crumb { font-size: 13px; color: var(--muted); }
+.phead .crumb a:hover { color: var(--text); }
+.phead h1 { font-size: 42px; line-height: 1.2; font-weight: 700; margin-top: 12px; letter-spacing: -.01em; }
+.phead h1 em { font-style: normal; color: var(--amber-d); }
+.phead p { color: var(--muted); margin-top: 10px; font-size: 16px; }
+.phead .trust { display: flex; gap: 22px; margin-top: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.phead .trust span::before { content: "✓"; color: var(--amber-d); margin-right: 6px; font-family: var(--fd); }
+
+.calc { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 24px; align-items: start; padding-bottom: 80px; }
+.panel { background: var(--card); border-radius: 20px; padding: 6px 26px 26px; position: sticky; top: 84px; box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 20px 50px -30px rgba(20,18,12,.25); }
+.step { padding-top: 22px; }
+.step + .step { border-top: 1px solid var(--line); margin-top: 22px; }
+.step .sh { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.step .sh i { font-style: normal; font-family: var(--fd); font-size: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.step .sh small { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: auto; }
+.regions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+.rg { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 8px 7px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.rg b { display: block; font-size: 14px; }
+.rg span em { font-style: normal; }
+.rg span { display: block; white-space: nowrap; font-size: 10.5px; color: var(--muted); font-family: var(--fd); }
+.rg:hover { border-color: #9a9890; }
+.rg.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.rg.on span { color: rgba(255,255,255,.6); }
+.tou { margin-top: 14px; background: #F3F2EE; border-radius: 12px; padding: 12px 12px 10px; }
+.tou .strip { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+.tou .strip i { height: 22px; border-radius: 3px; }
+.tou .ax { display: flex; justify-content: space-between; font-family: var(--fd); font-size: 10px; color: var(--muted); margin-top: 4px; }
+.tou .prices { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; }
+.tou .prices span { display: inline-flex; align-items: center; gap: 5px; }
+.tou .prices i { width: 8px; height: 8px; border-radius: 2px; }
+.tou .prices b { font-family: var(--fd); font-weight: 600; }
+.tou .note { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); margin-top: 16px; }
+.numin { display: inline-flex; align-items: baseline; gap: 4px; }
+.numin input { width: 76px; text-align: right; border: 0; border-bottom: 1px dashed #b9b6ae; background: transparent; font-family: var(--fd); font-size: 22px; font-weight: 600; color: var(--text); outline: none; padding: 0 2px; }
+.numin input:focus { border-bottom-color: var(--amber-d); }
+.numin span { font-size: 13px; color: var(--muted); }
+.rng { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; cursor: pointer; }
+.rng::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--p, 40%), #D9D6CE var(--p, 40%)); }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); margin-top: -9px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.rng::-moz-range-track { height: 4px; background: #D9D6CE; border-radius: 4px; }
+.rng::-moz-range-progress { height: 4px; background: var(--ink); }
+.rng::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+.ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-family: var(--fd); margin-top: -4px; }
+.sel { width: 100%; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; padding: 0 12px; margin-top: 8px; outline: none; font-family: var(--fd); }
+.sel:focus { border-color: var(--ink); }
+.subhint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.subhint.warn { color: var(--amber-d); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.seg button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 6px 8px; cursor: pointer; text-align: center; }
+.seg button b { display: block; font-size: 14.5px; }
+.seg button span { display: block; font-size: 11px; color: var(--muted); font-family: var(--fd); }
+.seg button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fff; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.md { border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 11px; cursor: pointer; background: #fff; text-align: left; position: relative; }
+.md b { display: block; font-size: 15px; }
+.md span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.md::after { content: ""; position: absolute; right: 12px; top: 13px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #bdbab2; }
+.md.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.md.on::after { border: 4.5px solid var(--ink); }
+.share { display: none; margin-top: 12px; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.share.show { display: flex; }
+.share .pills { display: flex; gap: 4px; margin-left: auto; }
+.share .pills button { height: 30px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: var(--fd); font-size: 13px; }
+.share .pills button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* results */
+.res { display: grid; gap: 18px; }
+.hero-r { background: var(--ink); color: #fff; border-radius: 22px; padding: 28px 30px 26px; position: relative; overflow: hidden; }
+.hero-r::before { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,154,31,.18), transparent); }
+.cfg { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; position: relative; }
+.cfg .k { font-size: 12.5px; color: rgba(255,255,255,.55); }
+.cfg .what { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.cfg .what .num { font-size: 22px; }
+.cfg .what small { font-size: 14px; color: rgba(255,255,255,.6); font-weight: 400; margin-left: 8px; }
+.cfg .tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.stepper { display: flex; align-items: center; background: var(--ink-3); border-radius: 10px; border: 1px solid var(--ink-line); }
+.stepper button { width: 36px; height: 36px; background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; font-family: var(--fd); }
+.stepper button:hover { color: var(--amber); }
+.stepper span { min-width: 34px; text-align: center; font-family: var(--fd); font-weight: 600; }
+.mtog { display: flex; background: var(--ink-3); border: 1px solid var(--ink-line); border-radius: 10px; padding: 3px; }
+.mtog button { height: 30px; padding: 0 10px; border: 0; background: none; color: rgba(255,255,255,.6); border-radius: 7px; cursor: pointer; font-family: var(--fd); font-size: 13px; }
+.mtog button.on { background: #fff; color: var(--ink); font-weight: 600; }
+.reset { font-size: 12.5px; color: var(--amber); cursor: pointer; background: none; border: 0; display: none; }
+.reset.show { display: inline; }
+.kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; margin-top: 24px; border-top: 1px solid rgba(255,255,255,.1); position: relative; }
+.kpis > div { padding: 20px 0 0 22px; border-left: 1px solid rgba(255,255,255,.1); }
+.kpis > div:first-child { padding-left: 0; border-left: 0; }
+.kpis .k { font-size: 12.5px; color: rgba(255,255,255,.55); }
+.kpis .v { font-family: var(--fd); font-size: 34px; font-weight: 600; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpis .v small { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.65); margin-left: 3px; font-family: var(--fb); }
+.kpis .big .v { font-size: 64px; color: var(--amber); line-height: 1; margin-top: 8px; letter-spacing: -.02em; }
+.kpis .big .v small { font-size: 18px; color: var(--amber); }
+.kpis .s { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 6px; }
+.alt { margin-top: 22px; display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: rgba(255,255,255,.65); background: rgba(255,255,255,.05); border-radius: 12px; padding: 10px 14px; position: relative; flex-wrap: wrap; }
+.alt b { color: #fff; font-family: var(--fd); font-weight: 600; }
+.alt button { margin-left: auto; background: none; border: 0; color: var(--amber); cursor: pointer; font-size: 13px; }
+.warnbox { display: none; margin-top: 14px; font-size: 13px; color: #FFD39A; background: rgba(255,154,31,.1); border-radius: 10px; padding: 9px 12px; position: relative; }
+.warnbox.show { display: block; }
+
+.card { background: var(--card); border-radius: 20px; padding: 24px 26px; box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 20px 50px -34px rgba(20,18,12,.25); }
+.card .ct { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.card .ct h3 { font-size: 18px; }
+.card .ct span { font-size: 12.5px; color: var(--muted); }
+.lg { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+.lg i { display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.lg i.ln { height: 2px; vertical-align: 3px; }
+.lg i.dash { height: 0; border-top: 2px dashed #A9A69E; vertical-align: 3px; }
+#cash { margin-top: 10px; }
+#cash .ln { transition: none; }
+.disp { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 10px; align-items: center; }
+.disp ol { list-style: none; display: grid; gap: 10px; }
+.disp li { font-size: 13.5px; padding: 10px 12px; border-radius: 10px; background: #F4F3EF; }
+.disp li b { display: block; font-size: 13px; }
+.disp li .m { font-family: var(--fd); color: var(--amber-d); font-weight: 600; }
+.disp li.off { opacity: .55; }
+
+.report { position: relative; overflow: hidden; }
+.report .lockwrap { filter: blur(6px); pointer-events: none; user-select: none; opacity: .65; max-height: 420px; overflow: hidden; }
+.report.unlocked .lockwrap { filter: none; pointer-events: auto; user-select: auto; opacity: 1; max-height: none; }
+.gate { position: absolute; inset: 64px 0 0; display: grid; place-items: center; background: linear-gradient(180deg, rgba(251,250,247,.2), rgba(251,250,247,.9) 30%); padding: 20px; }
+.report.unlocked .gate { display: none; }
+.gate form { width: 100%; max-width: 560px; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.35); border: 1px solid var(--line); }
+.gate h4 { font-size: 18px; }
+.gate p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.gate .fs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.gate .fs .full { grid-column: 1 / -1; }
+.gate .perks { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 12px; }
+.gate .perks span::before { content: "✓ "; color: var(--amber-d); }
+table.yt { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 14px; }
+.yt th { text-align: right; font-weight: 500; color: var(--muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.yt td { text-align: right; padding: 9px 10px; border-bottom: 1px solid #ECEAE4; font-family: var(--fd); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yt th:first-child, .yt td:first-child { text-align: left; }
+.yt tr.pb td { background: var(--amber-soft); }
+.yt td.neg { color: var(--bad); }
+.tblw { overflow-x: auto; }
+.sens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.sens .box { background: #F4F3EF; border-radius: 14px; padding: 16px 16px 10px; }
+.sens h5 { font-size: 14px; }
+.sens .row { display: grid; grid-template-columns: 70px 1fr 64px; gap: 10px; align-items: center; font-size: 13px; padding: 7px 0; }
+.sens .bar { height: 8px; border-radius: 4px; background: #E2DFD8; overflow: hidden; }
+.sens .bar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
+.sens .row.cur .bar i { background: var(--amber); }
+.sens .row b { font-family: var(--fd); text-align: right; }
+.unlock-ok { display: none; align-items: center; gap: 10px; font-size: 13px; color: var(--ok); }
+.report.unlocked .unlock-ok { display: inline-flex; }
+
+.actbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.actbar .sp { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+
+details.how { background: var(--card); border-radius: 20px; padding: 0 26px; }
+details.how summary { list-style: none; cursor: pointer; padding: 20px 0; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+details.how summary::-webkit-details-marker { display: none; }
+details.how summary::after { content: "+"; margin-left: auto; font-family: var(--fd); font-size: 22px; font-weight: 400; color: var(--muted); }
+details.how[open] summary::after { content: "−"; }
+.howc { padding-bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 13.5px; }
+.howc h5 { font-size: 13.5px; margin-bottom: 8px; }
+.howc ul { padding-left: 1.1em; color: #3c3e42; display: grid; gap: 5px; }
+.howc code { font-family: var(--fd); font-size: 12.5px; background: #F1EFEA; padding: 1px 6px; border-radius: 5px; }
+.howc .f { background: #F4F3EF; border-radius: 12px; padding: 14px 16px; font-family: var(--fd); font-size: 12.5px; line-height: 1.9; color: #2b2d31; }
+
+/* mobile sticky */
+.mbar { display: none; }
+
+/* PDF modal */
+.pdfm { position: fixed; inset: 0; z-index: 100; background: rgba(14,17,21,.72); backdrop-filter: blur(6px); display: none; flex-direction: column; }
+.pdfm.show { display: flex; }
+.pdfm .tb { height: 60px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: var(--ink); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pdfm .tb b { font-size: 15px; font-weight: 600; }
+.pdfm .tb span { font-size: 12.5px; color: rgba(255,255,255,.5); font-family: var(--fd); }
+.pdfm .tb .r { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.pdfm .tb .x { width: 36px; height: 36px; border-radius: 9px; border: 0; background: var(--ink-3); color: #fff; font-size: 18px; cursor: pointer; }
+.pdfm .stage { flex: 1; overflow: auto; padding: 32px 24px 48px; }
+.pages { display: flex; gap: 28px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.pg { width: 595px; height: 842px; background: #fff; color: #15181C; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); position: relative; overflow: hidden; flex: none; font-size: 10.5px; line-height: 1.55; }
+.pg .pad { padding: 34px 40px; }
+.pg .ph { display: flex; justify-content: space-between; align-items: center; font-size: 9px; color: #8b8d91; padding: 18px 40px 0; font-family: var(--fd); letter-spacing: .04em; }
+.pg .pf { position: absolute; left: 40px; right: 40px; bottom: 18px; display: flex; justify-content: space-between; font-size: 8.5px; color: #9a9ca0; border-top: 1px solid #ECEAE4; padding-top: 8px; }
+.pg .cover { background: var(--ink); color: #fff; padding: 34px 40px 30px; position: relative; overflow: hidden; }
+.pg .cover .wm .wt { font-size: 12px; } .pg .cover .wm .wc { font-size: 9.5px; } .pg .cover .wm svg.mk { width: 22px; height: 22px; }
+.pg .cover h2 { font-size: 30px; line-height: 1.2; margin-top: 28px; font-weight: 700; }
+.pg .cover p { color: rgba(255,255,255,.6); margin-top: 8px; font-size: 11px; }
+.pg .cover .img { height: 124px; margin: 26px -40px -30px; background: url(img/hero.jpg) 70% 62% / cover; position: relative; }
+.pg .cover .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink), rgba(14,17,21,0) 40%); }
+.pg .k4 { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #E6E3DC; border-radius: 10px; margin-top: 22px; }
+.pg .k4 > div { padding: 12px 12px 10px; }
+.pg .k4 > div + div { border-left: 1px solid #E6E3DC; }
+.pg .k4 .k { font-size: 9px; color: #7a7c80; }
+.pg .k4 .v { font-family: var(--fd); font-size: 20px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+.pg .k4 .v small { font-size: 10px; font-weight: 400; color: #7a7c80; margin-left: 2px; }
+.pg .k4 .v.a { color: var(--amber-d); }
+.pg h4 { font-size: 12px; margin-top: 20px; padding-bottom: 6px; border-bottom: 1.5px solid #15181C; display: flex; justify-content: space-between; }
+.pg h4 span { font-weight: 400; color: #8b8d91; font-size: 9px; font-family: var(--fd); }
+.pg table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 6px; }
+.pg td, .pg th { padding: 4px 6px; border-bottom: 1px solid #EEECE6; text-align: left; }
+.pg th { color: #7a7c80; font-weight: 500; font-size: 8.5px; }
+.pg td.r, .pg th.r { text-align: right; font-family: var(--fd); font-variant-numeric: tabular-nums; }
+.pg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pg .ass { font-size: 8.8px; color: #55575b; line-height: 1.6; margin-top: 6px; }
+.pg .sig { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #F4F3EF; border-radius: 8px; padding: 10px 12px; font-size: 9.5px; }
+.pg .sig b { font-size: 11px; }
+.pg .locked { position: absolute; left: 0; right: 0; top: 260px; bottom: 40px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.96) 18%); display: grid; place-items: center; text-align: center; }
+.pg .locked div { max-width: 280px; }
+.pg .locked b { font-size: 14px; display: block; }
+.pg .locked p { color: #6a6c70; margin: 6px 0 12px; }
+.pg.blur .blurme { filter: blur(3.5px); }
+.unl .pg .locked { display: none; }
+.unl .pg.blur .blurme { filter: none; }
+.pdf-lead { display: none; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body > *:not(.pdfm) { display: none !important; }
+  .pdfm { position: static; background: none; display: block !important; backdrop-filter: none; }
+  .pdfm .tb { display: none; }
+  .pdfm .stage { padding: 0; overflow: visible; }
+  .pages { display: block; }
+  .pg { box-shadow: none; width: 210mm; height: 297mm; page-break-after: always; zoom: 1.333; }
+}
+
+@media (max-width: 1100px) {
+  .calc { grid-template-columns: 1fr; }
+  .panel { position: static; }
+}
+@media (max-width: 900px) {
+  .phead { padding: 28px 0 20px; }
+  .phead h1 { font-size: 30px; }
+  .phead p { font-size: 14.5px; }
+  .panel { padding: 4px 18px 22px; }
+  .regions { grid-template-columns: repeat(4, 1fr); }
+  .rg { padding: 7px 6px; }
+  .rg b { font-size: 13px; }
+  .hero-r { padding: 22px 18px 20px; border-radius: 18px; }
+  .cfg .tools { margin-left: 0; width: 100%; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpis > div { padding: 16px 0 0 14px; }
+  .kpis > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .kpis .big { grid-column: 1 / -1; padding-left: 0; }
+  .kpis > div:nth-child(2) { border-left: 0; padding-left: 0; }
+  .kpis > div:nth-child(2), .kpis > div:nth-child(3), .kpis > div:nth-child(4) { margin-top: 10px; }
+  .kpis > div:nth-child(4) { border-left: 1px solid rgba(255,255,255,.1); }
+  .kpis > div:nth-child(2) + div { border-left: 1px solid rgba(255,255,255,.1); padding-left: 14px; }
+  .kpis > div:nth-child(4) { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+  .kpis .v { font-size: 26px; }
+  .kpis .big .v { font-size: 54px; }
+  .card { padding: 18px 16px; }
+  .disp { grid-template-columns: 1fr; }
+  .sens { grid-template-columns: 1fr; }
+  .gate .fs { grid-template-columns: 1fr; }
+  .rg span em.pv { display: none; }
+  .report:not(.unlocked) .lockwrap { max-height: 150px; }
+  .gate { position: relative; inset: auto; margin-top: -110px; padding: 0; background: none; }
+  .gate form { padding: 18px; }
+  .howc { grid-template-columns: 1fr; }
+  details.how { padding: 0 18px; }
+  .actbar .btn { flex: 1; }
+  .actbar .sp { margin-left: 0; }
+  .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 10px 10px 18px; align-items: center; gap: 12px; box-shadow: 0 20px 40px -10px rgba(0,0,0,.5); transition: transform .3s, opacity .3s; }
+  .mbar.hide { transform: translateY(120%); opacity: 0; }
+  .mbar .k { font-size: 11px; color: rgba(255,255,255,.55); }
+  .mbar .v { font-family: var(--fd); font-size: 22px; font-weight: 600; color: var(--amber); line-height: 1.1; }
+  .mbar .v small { font-size: 12px; color: rgba(255,255,255,.7); font-family: var(--fb); font-weight: 400; margin-left: 2px; }
+  .mbar .btn { margin-left: auto; height: 42px; }
+  .pdfm .stage { padding: 16px 0 40px; }
+  .pdfm .tb { padding: 0 14px; }
+  .pdfm .tb span { display: none; }
+  .pages { gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="wm" href="index.html" aria-label="衡峰能源 Kestrel">
+      <svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#20252D"/><path d="M17 15.2h9.6l-2.7-7h-4.2z" fill="#FF9A1F"/><path d="M5.4 16.8H15l-2.7 7H8.1z" fill="#5361FF"/><rect x="4" y="15.2" width="24" height="1.6" rx=".8" fill="#fff"/></svg>
+      <span class="wt">KESTREL</span><span class="wc">衡峰能源</span>
+    </a>
+    <nav class="links">
+      <a href="index.html#products">产品</a><a href="index.html#industries">行业方案</a><a href="index.html#modes">合同能源管理</a><a href="index.html#safety">认证与安全</a><a href="index.html#cases">案例</a><a href="app.html">EMS 老板端</a>
+    </nav>
+    <div class="right">
+      <span class="lang"><b>中</b> / EN</span>
+      <a class="btn amber sm" href="index.html#contact">预约勘察</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap phead">
+  <div class="crumb"><a href="index.html">首页</a> / 收益计算器</div>
+  <h1>3 步算出：你的工厂装储能，<em>几年回本</em></h1>
+  <p>改任何一个输入，结果会立刻重算。算完可以生成方案书，工程师再用你的真实电费单复核。</p>
+  <div class="trust"><span>不需要注册</span><span>逐小时模拟充放电，不是拍脑袋系数</span><span>计算假设全部公开</span></div>
+</div>
+
+<main class="wrap calc">
+  <aside class="panel" id="panel">
+    <div class="step">
+      <div class="sh"><i>1</i>工厂在哪<small>自动带出峰谷电价与时段</small></div>
+      <div class="regions" id="regions"></div>
+      <div class="tou">
+        <div class="strip" id="strip"></div>
+        <div class="ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="prices" id="prices"></div>
+        <div class="note">示例电价（工商业 1–10 kV，元/kWh），以当地实际为准</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sh"><i>2</i>用电情况<small>看电费单上的数字</small></div>
+      <div class="lbl"><span>月用电量</span><span class="numin"><input id="monthlyIn" inputmode="decimal" value="20"><span>万 kWh</span></span></div>
+      <input class="rng" id="monthly" type="range" min="0" max="1000" value="450">
+      <div class="ticks"><span>3 万</span><span>15 万</span><span>50 万</span><span>150 万</span></div>
+      <div class="lbl"><span>变压器容量（合计）</span><span id="kvaAuto" style="font-size:12px"></span></div>
+      <select class="sel" id="kva"></select>
+      <div class="subhint" id="kvaHint"></div>
+      <div class="lbl"><span>生产班次</span></div>
+      <div class="seg" id="shift">
+        <button data-v="s1"><b>单班</b><span>8:00–17:00</span></button>
+        <button data-v="s2" class="on"><b>两班</b><span>8:00–24:00</span></button>
+        <button data-v="s3"><b>三班</b><span>24 小时</span></button>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sh"><i>3</i>投资方式</div>
+      <div class="modes" id="modes">
+        <button class="md on" data-v="buy"><b>一次性购买</b><span>自己出资，收益全归工厂</span></button>
+        <button class="md" data-v="emc"><b>合同能源管理</b><span>0 投入，按月分成 10 年</span></button>
+      </div>
+      <div class="share" id="share"><span>工厂分成比例</span><div class="pills" id="sharePills"><button data-v="0.15">15%</button><button data-v="0.2" class="on">20%</button><button data-v="0.25">25%</button></div></div>
+    </div>
+  </aside>
+
+  <section class="res" id="results">
+    <div class="hero-r">
+      <div class="cfg">
+        <div>
+          <div class="k" id="cfgK">推荐配置</div>
+          <div class="what"><span class="num" id="cfgN">4</span> 台 <span id="cfgM">Kestrel C261</span><small id="cfgCap">1,044 kWh · 500 kW</small></div>
+        </div>
+        <div class="tools">
+          <button class="reset" id="reset">恢复推荐</button>
+          <div class="mtog" id="mtog"><button data-v="C215">C215</button><button data-v="C261" class="on">C261</button></div>
+          <div class="stepper"><button id="minus" aria-label="减少一台">−</button><span id="nView">4</span><button id="plus" aria-label="增加一台">+</button></div>
+        </div>
+      </div>
+      <div class="kpis" id="kpis">
+        <div class="big"><div class="k" id="k1">回本周期</div><div class="v"><span id="v1">4.1</span><small id="u1">年</small></div><div class="s" id="s1">设备投资 ¥120.1 万</div></div>
+        <div><div class="k" id="k2">首年净收益</div><div class="v">¥<span id="v2">30.1</span><small>万</small></div><div class="s" id="s2">每天约 ¥970</div></div>
+        <div><div class="k" id="k3">10 年累计净收益</div><div class="v">¥<span id="v3">180</span><small>万</small></div><div class="s" id="s3">已扣除设备投资</div></div>
+        <div><div class="k" id="k4">内部收益率 IRR</div><div class="v"><span id="v4">20.0</span><small id="u4">%</small></div><div class="s" id="s4">10 年期，不计残值</div></div>
+      </div>
+      <div class="warnbox" id="warn"></div>
+      <div class="alt" id="alt"></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><h3>10 年累计现金流</h3><span id="cashSub">一次性购买 · 含 2%/年容量衰减</span></div>
+      <div class="lg" id="cashLg"></div>
+      <div id="cash"></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><h3>储能柜每天怎么帮你省钱</h3><span id="dispSub"></span></div>
+      <div class="disp">
+        <div id="day"></div>
+        <ol id="dispList"></ol>
+      </div>
+    </div>
+
+    <div class="card report" id="report">
+      <div class="ct"><h3>详细测算报告</h3><span class="unlock-ok">✓ 已解锁 · 方案书已同步更新</span></div>
+      <div class="lockwrap">
+        <div class="tblw"><table class="yt" id="yt"></table></div>
+        <div class="sens" id="sens"></div>
+      </div>
+      <div class="gate">
+        <form id="lead" novalidate>
+          <h4>留下联系方式，解锁逐年明细与敏感性分析</h4>
+          <p>完整报告同步到方案书 PDF；华东区域工程师会在 1 个工作日内用你的真实电费单复核。</p>
+          <div class="fs">
+            <div class="field"><label>称呼</label><input name="name" placeholder="例如：王总"><span class="hint">请填写称呼</span></div>
+            <div class="field"><label>手机号</label><input name="phone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"><span class="hint">请填写正确的手机号</span></div>
+            <div class="field full"><label>公司名称</label><input name="co" placeholder="将显示在方案书封面"><span class="hint">请填写公司名称</span></div>
+          </div>
+          <button class="btn amber" type="submit" style="width:100%;margin-top:16px;height:48px">解锁详细报告</button>
+          <div class="perks"><span>逐年现金流明细</span><span>电价与班次敏感性</span><span>带公司名的方案书</span></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="actbar">
+      <button class="btn dark" id="openPdf">生成方案书 PDF</button>
+      <a class="btn line" href="index.html#contact">预约工程师上门勘察</a>
+      <span class="sp">测算编号 <span class="num" id="code">KS-261221-0418</span></span>
+    </div>
+
+    <details class="how" id="howto">
+      <summary>计算说明与假设</summary>
+      <div class="howc">
+        <div>
+          <h5>我们怎么算</h5>
+          <ul>
+            <li>按所选班次把月用电量折算成 24 小时负荷曲线（生产时段满负荷，非生产时段按 15% 基础负荷）。</li>
+            <li>按当地电价时段逐小时调度：在最便宜的时段充电、最贵的时段放电；每天一充一放或两充两放，取决于当地是否有两个高峰。</li>
+            <li>放电不超过同时段工厂负荷的 95%（不向电网反送电）；充电不超过变压器容量 × 0.9 × 85% 减去同时段负荷。</li>
+            <li>推荐容量：在 C215 / C261 和 1–40 台之间搜索，取 10 年净现值达到最优值 90% 以上的最小配置，避免"装得越多越好"。</li>
+            <li>只计峰谷套利收益，需量电费下降和备电价值未计入，作为额外空间。</li>
+          </ul>
+          <h5 style="margin-top:16px">关键参数</h5>
+          <ul>
+            <li>放电深度 DoD <code>90%</code>，系统循环效率 <code>88%</code>（含 PCS 与液冷辅助用电）</li>
+            <li>容量年衰减 <code>2%</code>，运维与保险 <code>1.2%</code> 设备投资/年</li>
+            <li>设备与安装单价：C215 <code>1.25 元/Wh</code>，C261 <code>1.15 元/Wh</code></li>
+            <li>年运行天数：单班 <code>300</code>、两班 <code>310</code>、三班 <code>330</code> 天（仅按生产日计收益），系统可用率 <code>95%</code></li>
+            <li>合同能源管理：衡峰出资并承担运维，工厂按约定比例分享节省电费，10 年期满设备无偿移交</li>
+          </ul>
+        </div>
+        <div>
+          <h5>公式</h5>
+          <div class="f">
+            单次循环收益 = Σ 放电量ₕ × 电价ₕ − Σ 充电量ₕ × 电价ₕ<br>
+            充电量 = 放电量 ÷ 88%<br>
+            可放电量 ≤ 台数 × 单台容量 × 90% × (1 − 2%)<sup>年−1</sup><br>
+            年节省电费 = 日收益 × 年运行天数 × 95% 可用率<br>
+            年净现金流 = 年节省电费 − 运维保险<br>
+            回本周期 = 累计现金流由负转正的时点（线性插值）<br>
+            IRR：使 Σ CFₜ ÷ (1+r)<sup>t</sup> = 0 的 r（t = 0…10，二分法求解）
+          </div>
+          <h5 style="margin-top:16px">请注意</h5>
+          <ul>
+            <li>页面电价为示例数据，不同电压等级、季节尖峰、两部制/单一制差异较大，以当地电网公司公布为准。</li>
+            <li>结果是初步测算，不构成报价或收益承诺；正式方案以现场勘察和 12 个月实际负荷数据为准。</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<div class="concept">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</div>
+
+<div class="mbar" id="mbar">
+  <div><div class="k" id="mbK">预计回本</div><div class="v" id="mbV">4.1<small>年</small></div></div>
+  <div style="border-left:1px solid rgba(255,255,255,.12);padding-left:12px"><div class="k">首年收益</div><div class="v" style="color:#fff;font-size:18px" id="mbY">¥30.1<small>万</small></div></div>
+  <a class="btn amber sm" href="#results">看结果</a>
+</div>
+
+<div class="pdfm" id="pdfm" aria-hidden="true">
+  <div class="tb">
+    <b>方案书预览</b><span id="pdfName">Kestrel_初步方案书_KS-261221-0418.pdf · 2 页</span>
+    <div class="r">
+      <button class="btn amber sm" id="dl">下载 PDF</button>
+      <button class="x" id="closePdf" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="stage"><div class="pages" id="pages"></div></div>
+</div>
+
+<script src="assets/kestrel.js"></script>
+<script>
+(function () {
+  const K = Kestrel, F = K.fmt;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const qs = new URLSearchParams(location.search);
+  const S = {
+    region: qs.get('r') || 'suzhou',
+    monthly: +qs.get('m') || 200000,
+    shift: qs.get('s') || 's2',
+    kva: +qs.get('k') || 0,
+    mode: qs.get('mode') || 'buy',
+    share: 0.2,
+    model: null, n: null, manual: false,
+    lead: null,
+  };
+  if (!S.kva) S.kva = K.autoKva(S.monthly, S.shift);
+  let kvaTouched = !!qs.get('k');
+
+  // 地区
+  const shortName = r => r.prov === r.city ? r.city : r.city;
+  $('#regions').innerHTML = K.REGIONS.map(r => `<button class="rg" data-v="${r.id}"><b>${shortName(r)}</b><span><em class="pv">${r.prov === r.city ? '直辖市' : r.prov} · </em>差 ${K.spread(r).toFixed(2)}</span></button>`).join('');
+  $('#regions').addEventListener('click', e => { const b = e.target.closest('.rg'); if (!b) return; S.region = b.dataset.v; S.manual = false; update(); });
+
+  // 月用电量（对数）
+  const MIN = 3e4, MAX = 1.5e6;
+  const p2m = p => Math.round(MIN * Math.pow(MAX / MIN, p / 1000) / 5000) * 5000;
+  const m2p = m => Math.round(Math.log(m / MIN) / Math.log(MAX / MIN) * 1000);
+  const rng = $('#monthly'), min = $('#monthlyIn');
+  rng.value = m2p(S.monthly);
+  rng.addEventListener('input', () => { S.monthly = p2m(+rng.value); S.manual = false; autoK(); update(); });
+  min.addEventListener('change', () => {
+    let v = parseFloat(min.value); if (!isFinite(v)) v = S.monthly / 1e4;
+    S.monthly = Math.min(MAX, Math.max(MIN, v * 1e4)); rng.value = m2p(S.monthly); S.manual = false; autoK(); update();
+  });
+
+  // 变压器
+  $('#kva').innerHTML = K.TRANSFORMERS.map(t => `<option value="${t}">${t.toLocaleString()} kVA</option>`).join('');
+  $('#kva').addEventListener('change', e => { S.kva = +e.target.value; kvaTouched = true; S.manual = false; update(); });
+  function autoK() { if (!kvaTouched) S.kva = K.autoKva(S.monthly, S.shift); }
+
+  $('#shift').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.shift = b.dataset.v; S.manual = false; autoK(); update(); });
+  $('#modes').addEventListener('click', e => { const b = e.target.closest('.md'); if (!b) return; S.mode = b.dataset.v; update(); });
+  $('#sharePills').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.share = +b.dataset.v; update(); });
+
+  // 配置调整
+  $('#minus').onclick = () => { S.n = Math.max(1, S.n - 1); S.manual = true; update(); };
+  $('#plus').onclick = () => { S.n = Math.min(40, S.n + 1); S.manual = true; update(); };
+  $('#mtog').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.v === S.model) return;
+    const kwh = S.n * K.MODELS[S.model].kwh;
+    S.model = b.dataset.v; S.n = Math.max(1, Math.round(kwh / K.MODELS[S.model].kwh)); S.manual = true; update();
+  });
+  $('#reset').onclick = () => { S.manual = false; update(); };
+
+  let last = null;
+
+  function update() {
+    const r = K.region(S.region);
+    const inp = { region: S.region, monthly: S.monthly, shift: S.shift, kva: S.kva };
+    const rec = K.recommend(inp);
+    if (!S.manual) { S.model = rec.model; S.n = rec.n; }
+    const f = K.finance(inp, S.model, S.n, S.share);
+    last = { r, inp, rec, f };
+
+    // inputs UI
+    $$('.rg').forEach(b => b.classList.toggle('on', b.dataset.v === S.region));
+    $('#strip').innerHTML = [...r.tou].map((p, h) => `<i class="pd-${p}" title="${F.hh(h)} ${K.PERIOD[p]} ${r.price[p]} 元"></i>`).join('');
+    $('#prices').innerHTML = ['s', 'p', 'f', 'v', 'd'].filter(k => r.price[k] != null).map(k => `<span><i class="pd-${k}"></i>${K.PERIOD[k]} <b>${r.price[k].toFixed(3)}</b></span>`).join('');
+    rng.style.setProperty('--p', (rng.value / 10) + '%');
+    if (document.activeElement !== min) min.value = (S.monthly / 1e4).toFixed(S.monthly < 1e5 ? 1 : 0);
+    $('#kva').value = S.kva;
+    const lp = K.loadProfile(S.monthly, S.shift);
+    $('#kvaAuto').textContent = kvaTouched ? '' : '已按负荷自动估算，可修改';
+    const loadRate = lp.L / (S.kva * 0.9);
+    const kh = $('#kvaHint');
+    kh.className = 'subhint' + (loadRate > 0.85 ? ' warn' : '');
+    kh.textContent = `生产时段平均负荷约 ${F.int(lp.L)} kW，变压器负载率约 ${Math.round(loadRate * 100)}%` + (loadRate > 0.85 ? '，容量偏紧，充电功率会受限' : '');
+    $$('#shift button').forEach(b => b.classList.toggle('on', b.dataset.v === S.shift));
+    $$('.md').forEach(b => b.classList.toggle('on', b.dataset.v === S.mode));
+    $('#share').classList.toggle('show', S.mode === 'emc');
+    $$('#sharePills button').forEach(b => b.classList.toggle('on', +b.dataset.v === S.share));
+
+    // config
+    const m = K.MODELS[S.model];
+    $('#cfgK').textContent = S.manual ? '手动调整的配置' : '推荐配置';
+    $('#cfgN').textContent = S.n;
+    $('#nView').textContent = S.n;
+    $('#cfgM').textContent = m.name;
+    $('#cfgCap').textContent = `${F.int(f.kwh)} kWh · ${F.int(f.kw)} kW`;
+    $$('#mtog button').forEach(b => b.classList.toggle('on', b.dataset.v === S.model));
+    $('#reset').classList.toggle('show', S.manual);
+
+    // KPIs
+    const buy = S.mode === 'buy';
+    const an = (id, v, fm) => K.animateNum($(id), v, { format: fm });
+    if (buy) {
+      $('#k1').textContent = '回本周期';
+      an('#v1', f.buy.payback == null ? 10 : f.buy.payback, v => f.buy.payback == null ? '>10' : v.toFixed(1));
+      $('#u1').textContent = '年';
+      $('#s1').textContent = `设备投资 ¥${F.wan(f.capex)} 万（${m.price} 元/Wh）`;
+      $('#k2').textContent = '首年净收益';
+      an('#v2', f.buy.year1 / 1e4, v => v.toFixed(1));
+      $('#s2').textContent = `生产日每天省约 ${F.yuan(f.day.rev)}`;
+      $('#k3').textContent = '10 年累计净收益';
+      an('#v3', f.buy.total / 1e4, v => v.toFixed(0));
+      $('#s3').textContent = '已扣除设备投资与运维';
+      $('#k4').textContent = '内部收益率 IRR';
+      an('#v4', f.buy.irr == null ? 0 : f.buy.irr * 100, v => f.buy.irr == null ? '—' : v.toFixed(1));
+      $('#u4').textContent = '%';
+      $('#s4').textContent = '10 年期，不计残值';
+    } else {
+      $('#k1').textContent = '前期投入';
+      an('#v1', 0, v => '0');
+      $('#u1').textContent = '元';
+      $('#s1').textContent = `衡峰出资 ¥${F.wan(f.capex)} 万 · 首月即有分成`;
+      $('#k2').textContent = `首年分成（${Math.round(S.share * 100)}%）`;
+      an('#v2', f.emc.year1 / 1e4, v => v.toFixed(1));
+      $('#s2').textContent = `节省电费 ¥${F.wan(f.years[0].gross)} 万 × ${Math.round(S.share * 100)}%`;
+      $('#k3').textContent = '10 年累计分成';
+      an('#v3', f.emc.total / 1e4, v => v.toFixed(0));
+      $('#s3').textContent = '不承担运维与保险';
+      $('#k4').textContent = '期满移交设备';
+      an('#v4', S.n, v => Math.round(v));
+      $('#u4').textContent = `台 ${S.model}`;
+      $('#s4').textContent = `剩余容量约 ${Math.round(Math.pow(1 - K.A.deg, 10) * 100)}%，可继续使用`;
+    }
+    const alt = $('#alt');
+    if (buy) {
+      alt.innerHTML = `换成合同能源管理：<b>0</b> 投入，10 年累计分成 <b>¥${F.wan(f.emc.total, 0)} 万</b><button data-m="emc">切换对比 →</button>`;
+    } else {
+      alt.innerHTML = `如果一次性购买：<b>${F.yr(f.buy.payback)} 年</b>回本，10 年累计净收益 <b>¥${F.wan(f.buy.total, 0)} 万</b><button data-m="buy">切换对比 →</button>`;
+    }
+    alt.querySelector('button').onclick = e => { S.mode = e.target.dataset.m; update(); };
+    const w = $('#warn');
+    const msgs = [];
+    if (rec.weak) msgs.push('当地峰谷价差偏小，按当前输入储能经济性一般，建议工程师结合需量电费再评估。');
+    if (f.day.eOut < f.day.usable * (r.cycles.length) * 0.6) msgs.push(`高峰时段工厂用电不足以消纳储能放电，部分容量闲置${S.shift === 's1' ? '（单班工厂晚高峰不开工）' : ''}。`);
+    w.innerHTML = msgs.join('<br>'); w.classList.toggle('show', msgs.length > 0);
+
+    drawCash(f);
+    drawDay();
+    drawReport(f);
+    const mb = $('#mbV');
+    $('#mbK').textContent = buy ? '预计回本' : '前期投入';
+    mb.innerHTML = buy ? `${F.yr(f.buy.payback)}<small>年</small>` : `0<small>元</small>`;
+    $('#mbY').innerHTML = `¥${F.wan(buy ? f.buy.year1 : f.emc.year1)}<small>万</small>`;
+    if ($('#pdfm').classList.contains('show')) renderPdf();
+  }
+
+  function drawCash(f) {
+    const buy = S.mode === 'buy';
+    const W = Math.round($('#cash').clientWidth) || 860, sm = W < 600, H = sm ? 230 : 300, pl = sm ? 40 : 54, pr = sm ? 8 : 16, pt = 22, pb = 30;
+    const main = buy ? f.buy : f.emc, ghost = buy ? f.emc : f.buy;
+    const vals = [...main.cum, ...ghost.cum, ...main.cf, 0];
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const span = hi - lo || 1; lo -= span * 0.06; hi += span * 0.1;
+    const x = i => pl + (W - pl - pr) * (i + 0.5) / 11;
+    const y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
+    const step = niceStep((hi - lo) / 5);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;font-family:var(--fd)">`;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      s += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v) < 1 ? '#15181C' : '#E7E4DD'}" stroke-width="${Math.abs(v) < 1 ? 1.2 : 1}"/>`;
+      s += `<text x="${pl - 8}" y="${y(v) + 4}" font-size="11" fill="#8a8c90" text-anchor="end">${(v / 1e4).toFixed(0)}万</text>`;
+    }
+    const bw = (W - pl - pr) / 11 * 0.42;
+    main.cf.forEach((v, i) => {
+      if (Math.abs(v) < 1) return;
+      const y0 = y(0), y1 = y(v);
+      s += `<rect x="${x(i) - bw / 2}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.abs(y1 - y0)}" rx="3" fill="${v < 0 ? '#3A3F48' : '#FFC27A'}"/>`;
+    });
+    const path = c => c.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    s += `<path d="${path(ghost.cum)}" fill="none" stroke="#A9A69E" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+    s += `<path class="ln" d="${path(main.cum)}" fill="none" stroke="${buy ? '#B95E00' : '#5361FF'}" stroke-width="2.6" stroke-linejoin="round"/>`;
+    main.cum.forEach((v, i) => { s += `<circle cx="${x(i)}" cy="${y(v)}" r="3.4" fill="#fff" stroke="${buy ? '#B95E00' : '#5361FF'}" stroke-width="2"/>`; });
+    if (buy && f.buy.payback != null) {
+      const px = x(f.buy.payback);
+      s += `<line x1="${px}" x2="${px}" y1="${pt}" y2="${H - pb}" stroke="#B95E00" stroke-dasharray="3 4"/>`;
+      s += `<rect x="${px - 50}" y="${pt - 4}" width="100" height="22" rx="11" fill="#15181C"/><text x="${px}" y="${pt + 11}" font-size="11.5" fill="#FFB54D" text-anchor="middle" font-weight="600">第 ${f.buy.payback.toFixed(1)} 年回本</text>`;
+    }
+    const endV = main.cum[10];
+    s += `<text x="${x(10) - 8}" y="${y(endV) - 12}" font-size="12.5" font-weight="600" fill="${buy ? '#B95E00' : '#3440D6'}" text-anchor="end">¥${(endV / 1e4).toFixed(0)} 万</text>`;
+    for (let i = 0; i <= 10; i++) if (!sm || i % 2 === 0) s += `<text x="${x(i)}" y="${H - 9}" font-size="11" fill="#8a8c90" text-anchor="middle">${i === 0 ? '投运' : sm ? i + '年' : '第' + i + '年'}</text>`;
+    s += '</svg>';
+    $('#cash').innerHTML = s;
+    const ln = $('#cash .ln'), L = ln.getTotalLength();
+    ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L;
+    ln.getBoundingClientRect();
+    ln.style.transition = 'stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1)'; ln.style.strokeDashoffset = 0;
+    $('#cashSub').textContent = (buy ? '一次性购买' : `合同能源管理 · 工厂分成 ${Math.round(S.share * 100)}%`) + ' · 含 2%/年容量衰减';
+    $('#cashLg').innerHTML = buy
+      ? `<span><i style="background:#3A3F48"></i>设备投资</span><span><i style="background:#FFC27A"></i>年净收益</span><span><i class="ln" style="background:#B95E00"></i>累计现金流</span><span><i class="dash"></i>合同能源管理（对比）</span>`
+      : `<span><i style="background:#FFC27A"></i>年分成收益</span><span><i class="ln" style="background:#5361FF"></i>累计分成</span><span><i class="dash"></i>一次性购买（对比）</span>`;
+  }
+  function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
+
+  function runs(hours) {
+    const set = new Set(hours), out = [];
+    for (let h = 0; h < 24; h++) if (set.has(h) && !set.has(h - 1)) { let e = h; while (set.has(e + 1)) e++; out.push([h, e + 1]); }
+    if (out.length > 1 && out[0][0] === 0 && out[out.length - 1][1] === 24) { const l = out.pop(); out[0] = [l[0], out[0][1]]; }
+    return out.map(([a, b]) => `${F.hh(a)}–${F.hh(b % 24 === 0 && b !== 24 ? b : b)}`.replace('24:00', '24:00')).join('、');
+  }
+
+  function drawDay() {
+    const { r, f } = last, d = f.day;
+    const dw = Math.round($('#day').clientWidth) || 520;
+    $('#day').innerHTML = K.dayChart(d, r, { w: dw, h: dw < 420 ? 210 : 230 });
+    const nC = d.cycles.filter(c => c.dis > 1).length;
+    $('#dispSub').textContent = `${r.city} · ${K.SHIFTS[S.shift].name} · 每天${nC === 2 ? '两充两放' : nC === 1 ? '一充一放' : '基本无法放电'}`;
+    $('#dispList').innerHTML = r.cycles.map((c, i) => {
+      const cy = d.cycles[i];
+      const ch = c.chg.filter(h => d.batt[h] > 0.5), di = c.dis.filter(h => d.batt[h] < -0.5);
+      if (cy.dis < 1) return `<li class="off"><b>第 ${i + 1} 次循环 · 未启用</b>${runs(c.dis)} 工厂不开工，放出的电没人用</li>`;
+      const per = cy.rev / cy.dis;
+      const pc = K.PERIOD[r.tou[ch[0]]], pd = K.PERIOD[r.tou[di[0]]];
+      return `<li><b>第 ${i + 1} 次 · ${pc}充 → ${pd}放</b>${runs(ch)} 充 ${F.int(cy.chg)} kWh，${runs(di)} 放 ${F.int(cy.dis)} kWh<br>每放 1 度电省 <span class="m">¥${per.toFixed(2)}</span>，当次 <span class="m">${F.yuan(cy.rev)}</span></li>`;
+    }).join('');
+  }
+
+  function drawReport(f) {
+    const buy = S.mode === 'buy';
+    const pbYear = f.buy.payback == null ? -1 : Math.ceil(f.buy.payback);
+    let t;
+    if (buy) {
+      t = `<tr><th>年份</th><th>可用容量</th><th>年放电量</th><th>节省电费</th><th>运维保险</th><th>净现金流</th><th>累计现金流</th></tr>`;
+      t += `<tr><td>投运</td><td>100%</td><td>—</td><td>—</td><td>—</td><td class="neg">−${F.wan(f.capex)} 万</td><td class="neg">−${F.wan(f.capex)} 万</td></tr>`;
+      f.years.forEach((y, i) => {
+        const c = f.buy.cum[i + 1];
+        t += `<tr class="${y.y === pbYear ? 'pb' : ''}"><td>第 ${y.y} 年${y.y === pbYear ? ' · 回本' : ''}</td><td>${(y.cap * 100).toFixed(1)}%</td><td>${F.int(y.eOut / 1000)} MWh</td><td>${F.wan(y.gross)} 万</td><td>−${F.wan(y.om)} 万</td><td>${F.wan(y.net)} 万</td><td class="${c < 0 ? 'neg' : ''}">${c < 0 ? '−' : ''}${F.wan(Math.abs(c))} 万</td></tr>`;
+      });
+    } else {
+      t = `<tr><th>年份</th><th>可用容量</th><th>年放电量</th><th>节省电费</th><th>工厂分成</th><th>衡峰分成</th><th>累计分成</th></tr>`;
+      f.years.forEach((y, i) => {
+        t += `<tr><td>第 ${y.y} 年</td><td>${(y.cap * 100).toFixed(1)}%</td><td>${F.int(y.eOut / 1000)} MWh</td><td>${F.wan(y.gross)} 万</td><td>${F.wan(y.emc)} 万</td><td>${F.wan(y.gross - y.emc)} 万</td><td>${F.wan(f.emc.cum[i + 1])} 万</td></tr>`;
+      });
+    }
+    $('#yt').innerHTML = t;
+    // 敏感性
+    const base = last.inp;
+    const adj = [0.8, 0.9, 1, 1.1].map(a => { const ff = K.finance({ ...base, adj: a }, S.model, S.n, S.share); return { l: a === 1 ? '当前' : (a > 1 ? '+' : '−') + Math.round(Math.abs(a - 1) * 100) + '%', pb: ff.buy.payback, y1: ff.buy.year1, cur: a === 1 }; });
+    const sh = ['s1', 's2', 's3'].map(k => { const ff = K.finance({ ...base, shift: k }, S.model, S.n, S.share); return { l: K.SHIFTS[k].name, pb: ff.buy.payback, y1: ff.buy.year1, cur: k === S.shift }; });
+    const rows = arr => { const mx = Math.max(...arr.map(a => a.y1), 1); return arr.map(a => `<div class="row ${a.cur ? 'cur' : ''}"><span>${a.l}</span><div class="bar"><i style="width:${Math.max(2, a.y1 / mx * 100)}%"></i></div><b>${F.yr(a.pb)} 年</b></div>`).join(''); };
+    $('#sens').innerHTML = `<div class="box"><h5>峰谷价差变化对回本的影响</h5>${rows(adj)}</div><div class="box"><h5>同一配置，换个班次</h5>${rows(sh)}</div>`;
+  }
+
+  // 留资
+  $('#lead').addEventListener('submit', e => {
+    e.preventDefault();
+    const fm = e.target; let ok = true;
+    const chk = (n, test) => { const el = fm[n].closest('.field'); const g = test(fm[n].value.trim()); el.classList.toggle('err', !g); ok = ok && g; };
+    chk('name', v => v.length > 0); chk('phone', v => /^1\d{10}$/.test(v)); chk('co', v => v.length > 1);
+    if (!ok) return;
+    S.lead = { name: fm.name.value.trim(), phone: fm.phone.value.trim(), co: fm.co.value.trim() };
+    $('#report').classList.add('unlocked');
+    $('#pages').classList.add('unl');
+    if ($('#pdfm').classList.contains('show')) renderPdf();
+  });
+
+  // PDF
+  const today = '2026 年 12 月 21 日';
+  function renderPdf() {
+    const { r, f } = last, m = K.MODELS[S.model], buy = S.mode === 'buy';
+    const co = S.lead ? S.lead.co : '贵司';
+    const k4 = buy
+      ? [['推荐配置', `${S.n}<small>× ${S.model}</small>`], ['首年净收益', `${F.wan(f.buy.year1)}<small>万元</small>`], ['回本周期', `${F.yr(f.buy.payback)}<small>年</small>`, 'a'], ['IRR', `${f.buy.irr == null ? '—' : (f.buy.irr * 100).toFixed(1)}<small>%</small>`]]
+      : [['推荐配置', `${S.n}<small>× ${S.model}</small>`], ['前期投入', `0<small>元</small>`, 'a'], ['首年分成', `${F.wan(f.emc.year1)}<small>万元</small>`], ['10 年累计分成', `${F.wan(f.emc.total, 0)}<small>万元</small>`]];
+    const wm = `<span class="wm" style="color:#fff"><svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#20252D"/><path d="M17 15.2h9.6l-2.7-7h-4.2z" fill="#FF9A1F"/><path d="M5.4 16.8H15l-2.7 7H8.1z" fill="#5361FF"/><rect x="4" y="15.2" width="24" height="1.6" rx=".8" fill="#fff"/></svg><span class="wt">KESTREL</span><span class="wc">衡峰能源</span></span>`;
+    const p1 = `<div class="pg">
+      <div class="cover">
+        <div style="display:flex;justify-content:space-between;align-items:center">${wm}<span style="font-family:var(--fd);font-size:9px;color:rgba(255,255,255,.5)">${$('#code').textContent}</span></div>
+        <h2>工商业储能项目<br>初步方案书</h2>
+        <p>为 ${co} 编制 · ${today}</p>
+        <div class="img"></div>
+      </div>
+      <div class="pad" style="padding-top:22px">
+        <div class="k4">${k4.map(k => `<div><div class="k">${k[0]}</div><div class="v ${k[2] || ''}">${k[1]}</div></div>`).join('')}</div>
+        <div class="two">
+          <div>
+            <h4>项目条件</h4>
+            <table>
+              <tr><td>所在地区</td><td class="r">${r.prov === r.city ? r.city : r.prov + ' · ' + r.city}</td></tr>
+              <tr><td>月用电量</td><td class="r">${F.int(S.monthly)} kWh</td></tr>
+              <tr><td>变压器容量</td><td class="r">${F.int(S.kva)} kVA</td></tr>
+              <tr><td>生产班次</td><td class="r">${K.SHIFTS[S.shift].name} ${K.SHIFTS[S.shift].sub}</td></tr>
+              <tr><td>合作模式</td><td class="r">${buy ? '一次性购买' : '合同能源管理 · 工厂 ' + Math.round(S.share * 100) + '%'}</td></tr>
+            </table>
+          </div>
+          <div>
+            <h4>推荐配置</h4>
+            <table>
+              <tr><td>柜型</td><td class="r">${m.name} × ${S.n}</td></tr>
+              <tr><td>总容量 / 功率</td><td class="r">${F.int(f.kwh)} kWh / ${F.int(f.kw)} kW</td></tr>
+              <tr><td>电芯</td><td class="r">${m.cell} · 液冷</td></tr>
+              <tr><td>运行策略</td><td class="r">${f.day.cycles.filter(c => c.dis > 1).length === 2 ? '两充两放' : '一充一放'}</td></tr>
+              <tr><td>${buy ? '设备投资' : '衡峰出资'}</td><td class="r">¥${F.wan(f.capex)} 万</td></tr>
+            </table>
+          </div>
+        </div>
+        <h4>每日充放电计划<span>${r.city} 示例电价</span></h4>
+        <div style="margin-top:6px">${K.dayChart(f.day, r, { w: 515, h: 132, padL: 28 })}</div>
+      </div>
+      <div class="pf"><span>苏州衡峰能源科技有限公司 · 400-826-0261</span><span>1 / 2</span></div>
+    </div>`;
+    const rowsY = f.years.map((y, i) => buy
+      ? `<tr><td>第 ${y.y} 年</td><td class="r">${(y.cap * 100).toFixed(1)}%</td><td class="r">${F.wan(y.gross)}</td><td class="r">−${F.wan(y.om)}</td><td class="r">${F.wan(y.net)}</td><td class="r">${F.wan(f.buy.cum[i + 1])}</td></tr>`
+      : `<tr><td>第 ${y.y} 年</td><td class="r">${(y.cap * 100).toFixed(1)}%</td><td class="r">${F.wan(y.gross)}</td><td class="r">${F.wan(y.emc)}</td><td class="r">${F.wan(y.gross - y.emc)}</td><td class="r">${F.wan(f.emc.cum[i + 1])}</td></tr>`).join('');
+    const head = buy ? '<tr><th>年份</th><th class="r">可用容量</th><th class="r">节省电费</th><th class="r">运维保险</th><th class="r">净现金流</th><th class="r">累计</th></tr>' : '<tr><th>年份</th><th class="r">可用容量</th><th class="r">节省电费</th><th class="r">工厂分成</th><th class="r">衡峰分成</th><th class="r">累计分成</th></tr>';
+    const cashSvg = $('#cash').innerHTML;
+    const p2 = `<div class="pg blur">
+      <div class="ph"><span>KESTREL · 初步方案书</span><span>${co}</span></div>
+      <div class="pad" style="padding-top:14px">
+        <h4 style="margin-top:0">10 年收益测算<span>单位：万元</span></h4>
+        <div class="blurme">
+          <table>${head}${buy ? `<tr><td>投运</td><td class="r">100%</td><td class="r">—</td><td class="r">—</td><td class="r">−${F.wan(f.capex)}</td><td class="r">−${F.wan(f.capex)}</td></tr>` : ''}${rowsY}</table>
+          <h4>累计现金流</h4>
+          <div style="margin-top:6px">${cashSvg}</div>
+        </div>
+        <h4>计算假设</h4>
+        <div class="ass">放电深度 90%，系统循环效率 88%，容量年衰减 2%，运维与保险 1.2% 设备投资/年；${K.SHIFTS[S.shift].name}年运行 ${K.SHIFTS[S.shift].days} 天，系统可用率 95%；仅计峰谷套利，需量电费与备电价值未计入。电价为示例数据，以当地电网公司公布为准。本测算不构成报价或收益承诺，正式方案以现场勘察与 12 个月负荷数据为准。</div>
+        <div class="sig"><div><b>下一步：免费现场勘察</b><br>工程师核对配电房、场地与 12 个月电费单，1 个工作日出具带报价的正式方案。</div><div style="text-align:right;font-family:var(--fd)">华东区域销售<br><b>400-826-0261</b></div></div>
+      </div>
+      <div class="locked"><div><b>留下联系方式，解锁完整方案书</b><p>逐年测算明细与现金流图将同步写入 PDF。</p><button class="btn amber sm" id="pdfUnlock">去解锁</button></div></div>
+      <div class="pf"><span>测算编号 ${$('#code').textContent} · ${today}</span><span>2 / 2</span></div>
+    </div>`;
+    $('#pages').innerHTML = p1 + p2;
+    const u = $('#pdfUnlock'); if (u) u.onclick = gotoLead;
+    $('#pdfName').textContent = `Kestrel_初步方案书_${S.lead ? S.lead.co + '_' : ''}${$('#code').textContent}.pdf · 2 页`;
+    fitPages();
+  }
+  function fitPages() {
+    const w = $('.stage').clientWidth - 24;
+    const sc = Math.min(1, w / 595);
+    $$('.pg').forEach(p => { p.style.zoom = sc < 1 ? sc : ''; });
+  }
+  function gotoLead() {
+    closePdf();
+    $('#report').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('#lead [name=name]').focus({ preventScroll: true }), 600);
+  }
+  function openPdf() { $('#pdfm').classList.add('show'); $('#pdfm').setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; renderPdf(); }
+  function closePdf() { $('#pdfm').classList.remove('show'); $('#pdfm').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  $('#openPdf').onclick = openPdf;
+  $('#closePdf').onclick = closePdf;
+  $('#pdfm').addEventListener('click', e => { if (e.target.classList.contains('stage')) closePdf(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePdf(); });
+  $('#dl').onclick = () => { if (!S.lead) return gotoLead(); window.print(); };
+  let rz; window.addEventListener('resize', () => { if ($('#pdfm').classList.contains('show')) fitPages(); clearTimeout(rz); rz = setTimeout(() => { drawCash(last.f); drawDay(); }, 150); });
+
+  // 移动端底栏：结果区可见时隐藏
+  const io = new IntersectionObserver(es => es.forEach(en => $('#mbar').classList.toggle('hide', en.isIntersecting)), { threshold: 0.05 });
+  io.observe($('.hero-r'));
+
+  window.__kestrel = { S, update, openPdf, closePdf };
+  update();
+})();
+</script>
+</body>
+</html>

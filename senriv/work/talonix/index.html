@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talonix — Explosion-proof inspection robots for hazardous areas</title>
+<meta name="description" content="TX-4 is an Ex d IIB T4 certified quadruped that patrols chemical plants and power stations, so people don't have to.">
+<link rel="stylesheet" href="site.css">
+<style>
+  .stage { position: absolute; width: max(100cqw, 177.78cqh); height: max(56.25cqw, 100cqh); left: calc((100cqw - max(100cqw, 177.78cqh)) * .9); top: calc((100cqh - max(56.25cqw, 100cqh)) * .5); }
+  .hero-bg { container-type: size; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tx-mark" viewBox="0 0 40 40">
+    <path d="M9 0H40L31 40H0Z" fill="#FFC20E"/>
+    <g transform="skewX(-12.7) translate(4.4 0)" fill="#08090B">
+      <rect x="10" y="8.5" width="22" height="6"/>
+      <path d="M17.8 14.5H24.6V23.2C24.6 29.6 20.6 33 13 33.2C16.4 30.4 17.8 27.4 17.8 23Z"/>
+    </g>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<div class="ann"><span class="dot"></span>Meet TX-4 at Hannover Messe · April 2027 · Hall 17, Stand C28 — <a href="#contact">book a slot</a></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#" class="logo" aria-label="Talonix home"><svg><use href="#tx-mark"/></svg>TALONIX<span class="cn">岩隼智能</span></a>
+    <nav class="nav-links">
+      <a href="#specs">TX-4</a><a href="#solutions">Solutions</a><a href="#cloud">Talon Cloud</a><a href="#safety">Safety &amp; Certification</a><a href="#pilots">Customers</a>
+    </nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Language"><a href="index.html" class="on">EN</a><a href="index-zh.html" class="zh">中文</a></div>
+      <a href="#contact" class="btn btn-signal btn-sm">Book a demo</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div class="top"><span class="logo"><svg><use href="#tx-mark"/></svg>TALONIX</span><button class="x" id="mclose" aria-label="Close">×</button></div>
+  <nav><a href="#specs">TX-4</a><a href="#hazard">Hazard zones</a><a href="#solutions">Solutions</a><a href="#cloud">Talon Cloud</a><a href="#safety">Safety</a><a href="#pilots">Customers</a></nav>
+  <a href="#contact" class="btn btn-signal">Book a demo</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="stage">
+      <img src="img/hero.jpg" alt="TX-4 quadruped robot walking a chemical plant pipe rack at night">
+      <div class="reticle" style="left:79.2%;top:38.5%"><div class="rc"></div><span class="rl">TX-4 · ZONE 1</span></div>
+      <div class="hud" style="left:57.5%;top:64%"><div class="box"><span class="k">THERMAL · 640×512</span>Flange FL-207 <b>48.6 °C</b></div></div>
+      <div class="hud" style="left:84.5%;top:54%"><div class="box"><span class="k">GAS · 4-CHANNEL</span>LEL <b>0.0%</b> · H₂S <b>0 ppm</b></div></div>
+      <div class="hud" style="left:80%;top:13%"><div class="box"><span class="pulse"></span>AUTONOMOUS · ROUND 03/07</div></div>
+    </div>
+  </div>
+  <div class="wrap hero-in">
+    <span class="zone-tag"><i></i>Explosion-proof inspection robot</span>
+    <h1>Into the hazard zone, <span class="y">so people don't have&nbsp;to.</span></h1>
+    <p class="sub"><b>TX-4 is a flameproof quadruped certified Ex d IIB T4.</b> It walks the tank farms, pipe racks and pump houses of chemical plants — scanning for heat, sniffing for gas, listening to machinery and reading gauges — while your operators stay in the control room.</p>
+    <div class="cta">
+      <a href="#contact" class="btn btn-signal">Book a site demo <svg><use href="#i-arrow"/></svg></a>
+      <a href="#hazard" class="btn btn-ghost">See it on a plant map</a>
+    </div>
+  </div>
+  <div class="proof">
+    <div class="wrap proof-in">
+      <div class="cell"><span class="t">Certified</span><div class="v">Ex d IIB T4</div><div class="k">Flameproof — permitted in Zone 1 gas atmospheres</div></div>
+      <div class="cell"><span class="t">Sealed</span><div class="v">IP67</div><div class="k">Dust-tight, rain, washdown and 1 m immersion</div></div>
+      <div class="cell"><span class="t">Endurance</span><div class="v">3.5<small>h</small></div><div class="k">Per charge, with autonomous Ex-rated docking</div></div>
+      <div class="cell"><span class="t">In the field</span><div class="v">6 + 2</div><div class="k">Chemical parks and power plants in live pilot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="rv">
+        <span class="eyebrow">Why Talonix</span>
+        <h2 class="h2">Not another robot dog. <em>A flameproof inspection instrument that walks.</em></h2>
+        <p class="lede">Most legged robots were never designed to enter an explosive atmosphere. TX-4 was designed for nothing else — from the enclosure to the charging dock.</p>
+      </div>
+      <div class="big-num rv">
+        <div class="n" data-count="3000" data-prefix="≈">≈3,000</div>
+        <div class="d">high-risk manual entries a single chemical park could hand over to TX-4 every year.</div>
+        <div class="fn">Customer estimate across pilot sites. Actual figure depends on site size and round frequency.</div>
+      </div>
+    </div>
+    <div class="three rv">
+      <div><span class="ix">01</span>
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 3l13 5v9c0 8-5.5 13.5-13 16C10.5 30.5 5 25 5 17V8z"/><path d="M13 18l4 4 7-8"/></svg>
+        <h3>Flameproof from the chassis up</h3><p>Motors, battery and compute sit inside Ex d enclosures engineered to contain an internal ignition. Certification is not an add-on kit — it is the architecture.</p></div>
+      <div><span class="ix">02</span>
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 30h6v-6h6v-6h6v-6h6V6h4"/><path d="M4 30h28"/></svg>
+        <h3>Built for the rounds people dread</h3><p>Grated stairs, 35° ramps, 20 cm pipe sleepers, rain and washdown. The routes your operators walk four times a shift — including 2 a.m. in an H₂S area.</p></div>
+      <div><span class="ix">03</span>
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 26l7-8 6 5 8-11 7 6"/><path d="M4 32h28M4 4v28"/></svg>
+        <h3>Readings, not just video</h3><p>Every patrol produces data: temperatures, gas concentrations, sound signatures and gauge values — tagged to the asset and compared with last week's baseline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HAZARD MAP -->
+<section class="sec" id="hazard">
+  <div class="wrap">
+    <div class="map-head rv">
+      <div>
+        <span class="eyebrow">Hazard zone map</span>
+        <h2 class="h2">One robot. Four jobs <em>nobody wants to do at 2 a.m.</em></h2>
+        <p class="lede">Select an area of this typical chemical park to see what TX-4 inspects there, with which sensor, and what it reports back.</p>
+      </div>
+      <div class="legend"><span><i class="z1"></i>Zone 1</span><span><i class="z2"></i>Zone 2</span><span><i class="sa"></i>Safe area</span></div>
+    </div>
+
+    <div class="map-wrap rv">
+      <div class="map-svg-box">
+        <div class="map-tabs" id="mapTabs">
+          <button data-z="tank" class="on"><span class="no">01</span>Tank farm</button>
+          <button data-z="rack"><span class="no">02</span>Pipe rack</button>
+          <button data-z="pump"><span class="no">03</span>Pump house</button>
+          <button data-z="load"><span class="no">04</span>Loading bay</button>
+        </div>
+        <svg id="plant" viewBox="0 0 800 540" role="img" aria-label="Chemical park plan">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.035)"/></pattern>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="8" fill="rgba(255,194,14,.28)"/></pattern>
+            <pattern id="hatchG" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="8" fill="rgba(54,212,154,.18)"/></pattern>
+          </defs>
+          <rect width="800" height="540" fill="url(#grid)"/>
+          <rect x="12" y="12" width="776" height="516" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 5"/>
+          <!-- roads -->
+          <g fill="#1A1D22">
+            <rect x="20" y="330" width="760" height="18"/>
+            <rect x="440" y="20" width="18" height="310"/>
+            <rect x="440" y="348" width="18" height="172"/>
+          </g>
+          <g stroke="rgba(255,255,255,.18)" stroke-dasharray="8 8"><path d="M20 339H780M449 20V330M449 348V520"/></g>
+
+          <!-- process unit (static) -->
+          <g>
+            <rect x="660" y="34" width="116" height="226" fill="#12151A" stroke="rgba(255,255,255,.12)"/>
+            <g fill="none" stroke="rgba(255,255,255,.28)"><circle cx="692" cy="80" r="16"/><circle cx="742" cy="80" r="12"/><circle cx="692" cy="140" r="12"/><circle cx="742" cy="140" r="16"/><rect x="676" y="182" width="84" height="40"/></g>
+            <text x="670" y="250" fill="#6C737D" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="1">PROCESS UNIT</text>
+          </g>
+          <!-- utilities (static) -->
+          <g>
+            <rect x="240" y="364" width="184" height="148" fill="#12151A" stroke="rgba(255,255,255,.12)"/>
+            <g fill="none" stroke="rgba(255,255,255,.22)"><rect x="256" y="382" width="60" height="44"/><rect x="330" y="382" width="78" height="44"/><circle cx="286" cy="466" r="18"/><circle cx="346" cy="466" r="18"/></g>
+            <text x="252" y="503" fill="#6C737D" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="1">UTILITIES</text>
+          </g>
+          <!-- control room safe -->
+          <g>
+            <rect x="24" y="364" width="200" height="148" fill="url(#hatchG)" stroke="rgba(54,212,154,.55)"/>
+            <rect x="44" y="384" width="110" height="64" fill="#12151A" stroke="rgba(54,212,154,.5)"/>
+            <text x="54" y="408" fill="#36D49A" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="1">CONTROL ROOM</text>
+            <text x="54" y="424" fill="#8A929D" font-family="ui-monospace,Menlo,monospace" font-size="9">Talon Cloud console</text>
+            <rect x="170" y="470" width="38" height="26" fill="none" stroke="#FFC20E" stroke-dasharray="3 3"/>
+            <text x="154" y="460" fill="#FFC20E" font-family="ui-monospace,Menlo,monospace" font-size="9">TX-4 DOCK</text>
+            <text x="36" y="500" fill="#6C737D" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="1">SAFE AREA</text>
+          </g>
+
+          <!-- ZONE: TANK FARM -->
+          <g class="zone on" data-z="tank">
+            <rect class="zf" x="24" y="24" width="352" height="240" fill="#FFC20E" fill-opacity=".07" stroke="#FFC20E" stroke-opacity=".4"/>
+            <rect class="hatch" x="24" y="24" width="352" height="240" fill="url(#hatch)"/>
+            <rect x="42" y="42" width="316" height="200" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="6 3"/>
+            <g fill="#14171C" stroke="rgba(255,255,255,.45)">
+              <circle cx="106" cy="98" r="38"/><circle cx="200" cy="98" r="38"/><circle cx="294" cy="98" r="38"/>
+              <circle cx="106" cy="190" r="38"/><circle cx="200" cy="190" r="38"/><circle cx="294" cy="190" r="38"/>
+            </g>
+            <g fill="none" stroke="rgba(255,255,255,.14)"><circle cx="106" cy="98" r="28"/><circle cx="200" cy="98" r="28"/><circle cx="294" cy="98" r="28"/><circle cx="106" cy="190" r="28"/><circle cx="200" cy="190" r="28"/><circle cx="294" cy="190" r="28"/></g>
+            <g font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#6C737D" text-anchor="middle"><text x="106" y="101">T-101</text><text x="200" y="101">T-102</text><text x="294" y="101">T-103</text><text x="106" y="193">T-104</text><text x="200" y="193">T-105</text><text x="294" y="193">T-106</text></g>
+            <g class="pin"><circle cx="40" cy="40" r="11" fill="#FFC20E"/><text x="40" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1400" font-family="ui-monospace,Menlo,monospace">01</text></g>
+            <text class="zl" x="56" y="44" fill="#F3F4F1" font-size="13" font-weight="600" font-family="TX Grotesk, sans-serif">Tank farm</text>
+          </g>
+
+          <!-- ZONE: PIPE RACK -->
+          <g class="zone" data-z="rack">
+            <rect class="zf" x="20" y="276" width="760" height="46" fill="#FFC20E" fill-opacity=".04" stroke="#FFC20E" stroke-opacity=".25"/>
+            <rect class="zf" x="392" y="20" width="44" height="256" fill="#FFC20E" fill-opacity=".04" stroke="#FFC20E" stroke-opacity=".25"/>
+            <rect class="hatch" x="20" y="276" width="760" height="46" fill="url(#hatch)" opacity=".5"/>
+            <rect class="hatch" x="392" y="20" width="44" height="256" fill="url(#hatch)"/>
+            <g stroke="rgba(255,255,255,.4)" stroke-width="2"><path d="M20 286H780M20 294H780M20 302H780M20 310H780"/><path d="M402 20V276M410 20V276M418 20V276M426 20V276"/></g>
+            <g stroke="rgba(255,255,255,.22)"><path d="M60 280V318M120 280V318M180 280V318M240 280V318M300 280V318M360 280V318M480 280V318M540 280V318M600 280V318M660 280V318M720 280V318"/></g>
+            <g class="pin"><circle cx="520" cy="270" r="11" fill="#FFC20E"/><text x="520" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1400" font-family="ui-monospace,Menlo,monospace">02</text></g>
+            <text class="zl" x="536" y="274" fill="#F3F4F1" font-size="13" font-weight="600" font-family="TX Grotesk, sans-serif">Pipe rack</text>
+          </g>
+
+          <!-- ZONE: PUMP HOUSE -->
+          <g class="zone" data-z="pump">
+            <rect class="zf" x="470" y="34" width="176" height="150" fill="#FFC20E" fill-opacity=".07" stroke="#FFC20E" stroke-opacity=".4"/>
+            <rect class="hatch" x="470" y="34" width="176" height="150" fill="url(#hatch)"/>
+            <rect x="484" y="58" width="148" height="112" fill="#14171C" stroke="rgba(255,255,255,.45)"/>
+            <g fill="none" stroke="rgba(255,255,255,.45)"><rect x="498" y="76" width="26" height="16"/><rect x="540" y="76" width="26" height="16"/><rect x="582" y="76" width="26" height="16"/><rect x="498" y="134" width="26" height="16"/><rect x="540" y="134" width="26" height="16"/><rect x="582" y="134" width="26" height="16"/></g>
+            <g font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#6C737D"><text x="499" y="104">P-101</text><text x="541" y="104">P-102</text><text x="583" y="104">P-103</text><text x="499" y="128">P-104</text><text x="541" y="128">P-105</text><text x="583" y="128">K-201</text></g>
+            <g class="pin"><circle cx="486" cy="44" r="11" fill="#FFC20E"/><text x="486" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1400" font-family="ui-monospace,Menlo,monospace">03</text></g>
+            <text class="zl" x="502" y="48" fill="#F3F4F1" font-size="13" font-weight="600" font-family="TX Grotesk, sans-serif">Pump house</text>
+          </g>
+
+          <!-- ZONE: LOADING BAY -->
+          <g class="zone" data-z="load">
+            <rect class="zf" x="470" y="358" width="310" height="160" fill="#FFC20E" fill-opacity=".07" stroke="#FFC20E" stroke-opacity=".4"/>
+            <rect class="hatch" x="470" y="358" width="310" height="160" fill="url(#hatch)"/>
+            <g stroke="rgba(255,255,255,.45)" fill="#14171C">
+              <rect x="500" y="400" width="34" height="96" rx="3"/><rect x="580" y="400" width="34" height="96" rx="3"/><rect x="660" y="400" width="34" height="96" rx="3"/>
+            </g>
+            <g fill="none" stroke="rgba(255,255,255,.25)"><rect x="504" y="412" width="26" height="64" rx="12"/><rect x="584" y="412" width="26" height="64" rx="12"/><rect x="664" y="412" width="26" height="64" rx="12"/></g>
+            <g stroke="#FFC20E" stroke-opacity=".7" stroke-width="2"><path d="M545 386V430H534M625 386V430H614M705 386V430H694"/></g>
+            <rect x="490" y="380" width="236" height="6" fill="rgba(255,255,255,.3)"/>
+            <rect x="738" y="400" width="30" height="60" fill="none" stroke="rgba(255,255,255,.35)"/>
+            <text x="741" y="474" fill="#6C737D" font-family="ui-monospace,Menlo,monospace" font-size="8">MANIFOLD</text>
+            <g class="pin"><circle cx="486" cy="368" r="11" fill="#FFC20E"/><text x="486" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1400" font-family="ui-monospace,Menlo,monospace">04</text></g>
+            <text class="zl" x="502" y="372" fill="#F3F4F1" font-size="13" font-weight="600" font-family="TX Grotesk, sans-serif">Loading bay</text>
+          </g>
+
+          <!-- routes -->
+          <g fill="none" stroke="#FFC20E" stroke-width="1.6">
+            <path class="route" id="r-tank" d="M32 252H368V32H32Z" opacity="1"/>
+            <path class="route" id="r-rack" d="M40 326H760" opacity="0"/>
+            <path class="route" id="r-pump" d="M478 176H638V52H478Z" opacity="0"/>
+            <path class="route" id="r-load" d="M478 392H560V506H640V392H720V506H772" opacity="0"/>
+          </g>
+          <!-- robot -->
+          <g id="bot">
+            <circle r="14" fill="rgba(255,194,14,.15)"><animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>
+            <circle r="6.5" fill="#FFC20E" stroke="#08090B" stroke-width="2"/>
+            <path id="botHead" d="M8 0L14 -4V4Z" fill="#FFC20E"/>
+          </g>
+          <!-- compass / scale -->
+          <g transform="translate(748 492)" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#8A929D"><path d="M0 -18L5 -4H-5Z" fill="#8A929D"/><text x="-3" y="8">N</text></g>
+          <g transform="translate(560 528)" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#6C737D"><path d="M0 -6V-2H80V-6" fill="none" stroke="#6C737D"/><text x="86" y="-1">50 m</text></g>
+        </svg>
+        <div class="map-hint"><b>+</b>Click an area on the plan</div>
+      </div>
+      <div id="zp" class="zp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="sec" id="specs">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">TX-4 specifications</span>
+      <h2 class="h2">The numbers a safety engineer <em>asks for first.</em></h2>
+    </div>
+    <div class="spec-wrap">
+      <div class="spec-media rv">
+        <div style="position:relative">
+          <img src="img/tx4-studio.jpg" alt="TX-4 explosion-proof quadruped, three-quarter view" style="aspect-ratio:16/9">
+          <div class="callouts" style="inset:0">
+            <span class="co" data-c="mobility" style="left:47%;top:55%">12 actuated joints</span>
+            <span class="co" data-c="mobility" style="left:20%;top:80%">Grated-stair feet</span>
+            <span class="co" data-c="sensing" style="left:24.6%;top:29%">Radiometric thermal</span>
+            <span class="co" data-c="sensing" style="left:37.5%;top:6%">4K · 30× zoom mast</span>
+            <span class="co" data-c="sensing" style="left:30.5%;top:42%">Gas inlet · mic array</span>
+            <span class="co" data-c="safety" style="left:55%;top:36%">Ex d flameproof enclosure</span>
+            <span class="co" data-c="safety" style="left:43%;top:16%">E-stop</span>
+            <span class="co l" data-c="endurance" style="right:28%;top:34%">Swappable battery bay</span>
+            <span class="co l" data-c="endurance" style="right:26%;top:80%">Dock contacts</span>
+          </div>
+        </div>
+        <div class="cap"><span>TX-4 · 58 kg · 1,050 × 560 × 720 mm</span><span>Rev. 2027.1</span></div>
+        <div class="glance">
+          <div><b>35°</b><span>slope</span></div><div><b>20 cm</b><span>step</span></div><div><b>3.5 h</b><span>per charge</span></div><div><b>Zone 1</b><span>permitted</span></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="seg" id="specSeg">
+          <button class="on" data-c="mobility">mobility</button><button data-c="sensing">sensing</button><button data-c="safety">safety</button><button data-c="endurance">endurance</button>
+        </div>
+        <div class="cmp"><span>Compare with</span>
+          <select id="cmpSel" aria-label="Compare with">
+            <option value="">— TX-4 only —</option>
+            <option value="quad">Typical industrial quadruped (non-Ex)</option>
+            <option value="wheel">Typical wheeled / tracked Ex robot</option>
+            <option value="manual">Manual round (operator + handheld)</option>
+          </select>
+        </div>
+        <table class="stbl" id="stbl">
+          <thead><tr><th>Parameter</th><th class="tx">TX-4</th><th class="cmp-col" id="cmpHead">—</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="spec-note">Comparison columns show typical category values, not a specific product. TX-4 values are design specifications; final values per certificate.</p>
+        <div class="spec-dl"><a href="#contact" class="btn btn-ghost btn-sm">Download spec sheet (PDF, 2.4 MB)</a><a href="#safety" class="btn btn-ghost btn-sm">Read the Ex certificate summary</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sec" id="solutions">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Solutions</span>
+      <h2 class="h2">Wherever a round means <em>a permit and a gas detector.</em></h2>
+    </div>
+    <div class="sol-grid">
+      <a class="sol rv" href="#contact">
+        <div class="im"><img src="img/tank-farm.jpg" alt="TX-4 patrolling a chemical tank farm at dusk"><span class="tag">ZONE 1 · ZONE 2</span></div>
+        <div class="bd"><h3>Chemical &amp; petrochemical</h3><p>Night rounds through tank farms, pipe racks and pump houses — the routes with the highest exposure and the lowest visibility.</p>
+          <ul><li>Tank shell &amp; seal thermography<b>DAILY</b></li><li>Flange leak detection<b>LEL · H₂S · VOC</b></li><li>Pump &amp; compressor acoustics<b>PER ASSET</b></li></ul>
+          <span class="more">Chemical parks <svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="sol rv" href="#contact">
+        <div class="im"><img src="img/power.jpg" alt="TX-4 reading analog gauges in a power plant"><span class="tag">COAL · GAS · CHP</span></div>
+        <div class="bd"><h3>Power generation</h3><p>Turbine halls, coal handling and gas-fired units, where hundreds of analog gauges still get read by hand every shift.</p>
+          <ul><li>Analog gauge reading<b>±1.5% FS</b></li><li>Hydrogen &amp; gas leak checks<b>H₂ · CO</b></li><li>Bearing &amp; transformer hot spots<b>THERMAL</b></li></ul>
+          <span class="more">Power plants <svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="sol rv" href="#contact">
+        <div class="im"><img src="img/tunnel.jpg" alt="TX-4 walking an underground utility tunnel"><span class="tag">CONFINED SPACE</span></div>
+        <div class="bd"><h3>Utility tunnels &amp; pipe corridors</h3><p>Kilometres of confined space with gas mains, steam and cables — where every entry needs ventilation, a permit and a buddy.</p>
+          <ul><li>Confined-space gas monitoring<b>O₂ · CH₄ · H₂S</b></li><li>Water ingress &amp; cable heat<b>THERMAL</b></li><li>Patrol length per charge<b>6–8 KM</b></li></ul>
+          <span class="more">Utility tunnels <svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOUD -->
+<section class="sec" id="cloud">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Talon Cloud</span>
+      <h2 class="h2">From patrol to shift report, <em>without anyone typing it up.</em></h2>
+      <p class="lede">Talon Cloud plans the rounds, routes findings to the right person and writes the inspection report. Deploy on-premises or in your private cloud.</p>
+    </div>
+    <div class="cloud-grid">
+      <div class="cfeat rv" id="cfeat">
+        <button class="on" data-t="missions"><h4>Missions</h4><p>Draw a route once on the plant map. Schedule it per shift, per weather or after an alarm. TX-4 docks and charges itself between rounds.</p></button>
+        <button data-t="alerts"><h4>Alerts</h4><p>Findings are graded against each asset's own baseline and pushed to the duty engineer with photo, reading and location — not just a red light.</p></button>
+        <button data-t="reports"><h4>Reports</h4><p>Every checkpoint, reading and photo becomes a signed shift report at 06:00, formatted for your EHS system and audit trail.</p></button>
+      </div>
+      <div class="app rv">
+        <div class="app-bar"><i></i><i></i><i></i><span class="url">cloud.talonix.tech / site / chemical-park-a</span></div>
+        <div class="app-body">
+          <div class="app-side">
+            <span class="on"><svg><use href="#tx-mark"/></svg></span>
+            <span><svg viewBox="0 0 14 14" fill="none" stroke="#BFC5CD" stroke-width="1.3"><path d="M1 3l4-2 4 2 4-2v10l-4 2-4-2-4 2z"/></svg></span>
+            <span><svg viewBox="0 0 14 14" fill="none" stroke="#BFC5CD" stroke-width="1.3"><path d="M7 1l6 11H1z"/><path d="M7 5v3"/></svg></span>
+            <span><svg viewBox="0 0 14 14" fill="none" stroke="#BFC5CD" stroke-width="1.3"><rect x="2" y="1" width="10" height="12"/><path d="M4.5 5h5M4.5 8h5"/></svg></span>
+            <span><svg viewBox="0 0 14 14" fill="none" stroke="#BFC5CD" stroke-width="1.3"><circle cx="7" cy="7" r="2.2"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2"/></svg></span>
+          </div>
+          <div class="app-main">
+            <div class="app-top"><h5>Chemical Park A · Night shift</h5><span class="pill live">● 2 robots on patrol</span><span class="pill">Round 03 / 07</span><span class="clock" id="clock">02:14:07</span></div>
+            <div class="card mini-map" data-k="missions">
+              <h6><span>Live map</span><span>TX-4-01 · TX-4-02</span></h6>
+              <svg viewBox="0 0 400 230">
+                <rect width="400" height="230" fill="#0C0E11" rx="4"/>
+                <g fill="none" stroke="rgba(255,255,255,.22)"><rect x="12" y="12" width="170" height="110"/><circle cx="50" cy="48" r="18"/><circle cx="97" cy="48" r="18"/><circle cx="144" cy="48" r="18"/><circle cx="50" cy="92" r="18"/><circle cx="97" cy="92" r="18"/><circle cx="144" cy="92" r="18"/><rect x="232" y="16" width="86" height="70"/><rect x="232" y="160" width="156" height="60"/><rect x="12" y="160" width="96" height="60"/></g>
+                <rect x="10" y="134" width="380" height="16" fill="rgba(255,255,255,.07)"/>
+                <path d="M190 12V134" stroke="rgba(255,255,255,.12)" stroke-width="14"/>
+                <path id="mm1" d="M14 128H186V14H14Z" fill="none" stroke="#FFC20E" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <path id="mm2" d="M20 142H380" fill="none" stroke="#5BC8FF" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <circle cx="300" cy="142" r="9" fill="none" stroke="#FF5B1F" stroke-width="1.5"><animate attributeName="r" values="5;13;5" dur="1.6s" repeatCount="indefinite"/></circle>
+                <circle cx="300" cy="142" r="3" fill="#FF5B1F"/>
+                <text x="288" y="128" fill="#FF8C61" font-family="ui-monospace,Menlo,monospace" font-size="9">FL-207</text>
+                <circle id="mb1" r="5" fill="#FFC20E" stroke="#08090B" stroke-width="1.5"/>
+                <circle id="mb2" r="5" fill="#5BC8FF" stroke="#08090B" stroke-width="1.5"/>
+                <text x="18" y="196" fill="#36D49A" font-family="ui-monospace,Menlo,monospace" font-size="9">CONTROL</text>
+              </svg>
+            </div>
+            <div class="card" data-k="alerts">
+              <h6><span>Findings</span><span>3 open</span></h6>
+              <div class="alerts">
+                <div class="al hi"><div><b>H₂S 12.4 ppm at flange FL-207</b><span>Pipe rack PR-3 · TX-4-02 · photo + gas trace</span></div><button class="ack" data-ack>ACK</button></div>
+                <div class="al md"><div><b>Pump P-104 bearing tone +9 dB</b><span>Pump house · 3.2 kHz band vs 30-day baseline</span></div><button class="ack" data-ack>ACK</button></div>
+                <div class="al md"><div><b>Tank T-104 seal ΔT +18 °C</b><span>Tank farm · thermal · trending since Tue</span></div><button class="ack" data-ack>ACK</button></div>
+                <div class="al lo"><div><b>412 / 412 gauges read</b><span>Loading bay &amp; manifold · all in range</span></div><span class="t">01:52</span></div>
+              </div>
+            </div>
+            <div class="card timeline" data-k="missions" style="grid-column:1">
+              <h6><span>Mission schedule · 24 h</span><span>7 rounds</span></h6>
+              <div class="tl-rows">
+                <div class="tl-row"><span>TX-4-01</span><div class="tl-track"><i style="left:0%;width:9%"></i><i style="left:16%;width:9%"></i><i style="left:33%;width:9%"></i><i style="left:50%;width:9%"></i><i style="left:66%;width:9%"></i><i style="left:83%;width:9%"></i><span class="now" style="left:9.2%"></span></div></div>
+                <div class="tl-row"><span>TX-4-02</span><div class="tl-track"><i class="c" style="left:5%;width:7%"></i><i class="c" style="left:29%;width:7%"></i><i class="c" style="left:54%;width:7%"></i><i class="c" style="left:79%;width:7%"></i><span class="now" style="left:9.2%"></span></div></div>
+              </div>
+              <div class="tl-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            </div>
+            <div class="card" data-k="reports">
+              <h6><span>Shift report</span><span>auto</span></h6>
+              <div class="report" style="margin-top:0;padding-top:0;border:0"><span class="doc"></span><div><b>Night shift · 21 Apr</b><span>412 checkpoints · 3 findings · 186 photos</span><span>Generates at 06:00 · signed by duty engineer</span></div></div>
+              <div class="report"><div><span>Export</span><b style="font-family:var(--mono);font-size:11.5px">PDF · Excel · EHS API</b></div><button class="btn btn-signal">Preview</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="sec" id="safety">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Safety &amp; certification</span>
+      <h2 class="h2">Read the marking. <em>Every character is a promise.</em></h2>
+      <p class="lede">TX-4 carries the Ex marking below. Select each part to see what it means — and why it matters for where you can send the robot.</p>
+    </div>
+    <div class="ex-decoder rv">
+      <div class="ex-code" id="exCode">
+        <button class="on" data-x="0"><span class="tk">Ex</span><span class="lb">Explosion protected</span></button>
+        <button data-x="1"><span class="tk">d</span><span class="lb">Protection type</span></button>
+        <button data-x="2"><span class="tk">IIB</span><span class="lb">Gas group</span></button>
+        <button data-x="3"><span class="tk">T4</span><span class="lb">Temperature class</span></button>
+        <button data-x="4"><span class="tk">Gb</span><span class="lb">Protection level</span></button>
+      </div>
+      <div class="ex-exp" id="exExp"></div>
+    </div>
+    <div class="cert-grid rv">
+      <div class="cert"><div class="badge hex">Ex</div><h4>Ex d IIB T4 Gb</h4><p>Flameproof enclosure to GB/T 3836.1/.2, equivalent to IEC 60079-0/-1.</p><span class="st">Certified</span></div>
+      <div class="cert"><div class="badge">IP67</div><h4>Ingress protection</h4><p>Dust-tight; 30 minutes at 1 m immersion. Tested to IEC 60529.</p><span class="st">Certified</span></div>
+      <div class="cert"><div class="badge">EMC</div><h4>Electromagnetic compatibility</h4><p>Industrial environment immunity and emissions, GB/T 17626 series.</p><span class="st">Certified</span></div>
+      <div class="cert"><div class="badge dash">ATEX</div><h4>ATEX &amp; IECEx</h4><p>Assessment under way with a European notified body for EU and international markets.</p><span class="st pend">Target Q4 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILOTS -->
+<section class="sec" id="pilots">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Customers</span>
+      <h2 class="h2">Walking real rounds today, <em>not in a lab.</em></h2>
+    </div>
+    <div class="pilot-grid">
+      <div class="sites rv">
+        <div class="site"><span class="i">01</span><span>Chemical park <em>· Sichuan</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">02</span><span>Chemical park <em>· Chongqing</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">03</span><span>Chemical park <em>· Shandong</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">04</span><span>Chemical park <em>· Jiangsu</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">05</span><span>Chemical park <em>· Zhejiang</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">06</span><span>Chemical park <em>· Ningxia</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">07</span><span>Coal-fired power plant <em>· Sichuan</em></span><span class="s">PILOT</span></div>
+        <div class="site"><span class="i">08</span><span>Gas-fired power plant <em>· Guangdong</em></span><span class="s">PILOT</span></div>
+        <div class="site fw"><span class="i">+</span><span>Provincial energy group</span><span class="s">FRAMEWORK AGREEMENT</span></div>
+      </div>
+      <div class="rv">
+        <p class="qt">Our night rounds through the H₂S area used to take two people and a gas permit. Now the permit is for the robot.</p>
+        <p class="qt-by"><b>EHS Manager</b> · chemical park pilot site, Sichuan (name withheld at customer's request)</p>
+        <div class="pstats">
+          <div><b>8</b><span>pilot sites across chemical and power</span></div>
+          <div><b>1</b><span>provincial energy group framework agreement</span></div>
+          <div><b>≈3,000</b><span>high-risk entries per park per year (customer estimate)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow">Book a demo</span>
+      <h2 class="h2">See TX-4 walk <em>your</em> route.</h2>
+      <p class="lede">Tell us about your site. An application engineer will come back within two working days with a proposed route and a demo slot.</p>
+      <div class="hm">
+        <div class="hm-top"></div>
+        <div class="hm-in">
+          <div><div class="k">Event</div><div class="v">Hannover Messe</div></div>
+          <div><div class="k">When</div><div class="v">April 2027</div></div>
+          <div><div class="k">Where</div><div class="v">Hall 17 · Stand C28</div></div>
+          <div><div class="k">Live demo</div><div class="v">Every hour, on the hour</div></div>
+          <div class="full">Watch TX-4 climb grated stairs and inspect a working mock pipe rack, then talk to the engineers who built it.</div>
+        </div>
+      </div>
+    </div>
+    <div class="form rv" id="formBox">
+      <form id="demoForm" novalidate>
+        <div class="seg" id="demoType"><button type="button" class="on" data-v="hm">At Hannover Messe</button><button type="button" data-v="site">At your site</button><button type="button" data-v="remote">Live remote walk</button></div>
+        <div class="fld full" id="slotFld" style="margin-top:18px"><label>Preferred slot at Stand C28</label>
+          <div class="slots" id="slots"><button type="button">Mon 10:00</button><button type="button" disabled>Mon 14:00</button><button type="button" class="on">Tue 11:00</button><button type="button">Tue 15:00</button><button type="button">Wed 10:00</button><button type="button" disabled>Thu 13:00</button><button type="button">Fri 11:00</button></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="f-name">Full name</label><input id="f-name" autocomplete="name" placeholder="Anna Becker"><span class="em">Please enter your name.</span></div>
+          <div class="fld"><label for="f-mail">Work email</label><input id="f-mail" type="email" autocomplete="email" placeholder="anna.becker@company.com"><span class="em">Please use a valid work email.</span></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="f-co">Company</label><input id="f-co" autocomplete="organization" placeholder="Company name"><span class="em">Please enter your company.</span></div>
+          <div class="fld"><label for="f-site">Site type</label>
+            <select id="f-site"><option value="">Select…</option><option>Chemical / petrochemical</option><option>Power generation</option><option>Utility tunnel / pipe corridor</option><option>Oil &amp; gas terminal</option><option>Other hazardous area</option></select><span class="em">Please choose a site type.</span></div>
+        </div>
+        <div class="frow"><div class="fld full"><label for="f-msg">What would you like TX-4 to inspect? <span style="color:var(--steel)">(optional)</span></label><textarea id="f-msg" placeholder="e.g. 6 floating-roof tanks, 1.2 km of pipe rack, night rounds in an H₂S area"></textarea></div></div>
+        <button class="btn btn-signal" type="submit">Request demo <svg><use href="#i-arrow"/></svg></button>
+        <p class="fnote">We use your details only to arrange the demo. No newsletter unless you ask.</p>
+      </form>
+      <div class="done" id="done">
+        <div class="ok"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 11l4 4 8-9"/></svg></div>
+        <h3 id="doneH">Request received.</h3>
+        <p id="doneP">An application engineer will confirm within two working days.</p>
+        <div class="ref" id="doneRef"></div>
+        <button class="btn btn-ghost btn-sm" id="again" style="margin-top:22px;width:auto">Submit another request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><span class="logo"><svg><use href="#tx-mark"/></svg>TALONIX<span class="cn">岩隼智能</span></span>
+        <p class="addr">Talonix Robotics (Chengdu) Co., Ltd.<br>Tianfu Software Park, Chengdu, China<br>Founded 2022 · 85 people, 60 in R&amp;D</p></div>
+      <div><h5>Product</h5><a href="#specs">TX-4</a><a href="#cloud">Talon Cloud</a><a href="#safety">Certification</a><a href="#specs">Spec sheet</a></div>
+      <div><h5>Solutions</h5><a href="#solutions">Chemical</a><a href="#solutions">Power</a><a href="#solutions">Utility tunnels</a></div>
+      <div><h5>Company</h5><a href="#pilots">Customers</a><a href="#">About</a><a href="#">Careers</a><a href="#">Press</a></div>
+      <div><h5>Contact</h5><a href="#contact">Book a demo</a><a href="#">sales@talonix.tech</a><a href="#contact">Hannover Messe 2027</a></div>
+    </div>
+    <div class="fb"><span>© 2027 Talonix Robotics. TX-4 and Talon Cloud are trademarks of Talonix.</span><span class="concept">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</span></div>
+  </div>
+</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// nav
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#burger').onclick = () => $('#mnav').classList.add('open');
+$('#mclose').onclick = () => $('#mnav').classList.remove('open');
+$$('#mnav a').forEach(a => a.addEventListener('click', () => $('#mnav').classList.remove('open')));
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => io.observe(el));
+
+// ---------- hazard zones ----------
+const Z = {
+  tank: { no: '01', name: 'Tank farm', cls: 'ZONE 1', t: 'Thermal imaging', sensor: 'thermal',
+    d: 'Scans tank shells, floating-roof seals and flange joints for hot spots and abnormal temperature gradients — the early signs of a seal failure or runaway reaction.',
+    m: [['640×512', 'radiometric thermal sensor'], ['−20…550 °C', 'measurement range'], ['±2 °C', 'or ±2% of reading']] },
+  rack: { no: '02', name: 'Pipe rack', cls: 'ZONE 2', t: 'Gas detection', sensor: 'gas',
+    d: 'Walks the rack at walking pace, sampling for combustible and toxic gas and pinpointing leaks with an ultrasonic microphone. A confirmed leak goes to the duty engineer in seconds.',
+    m: [['LEL · H₂S', 'plus CO, O₂; VOC/NH₃ optional'], ['T90 < 20 s', 'sensor response time'], ['< 3 s', 'from detection to alert']] },
+  pump: { no: '03', name: 'Pump house', cls: 'ZONE 1', t: 'Acoustic signature', sensor: 'acoustic',
+    d: 'Listens to every pump and compressor and compares its sound fingerprint with a learned baseline, catching bearing wear, cavitation and seal leaks before they turn into a shutdown.',
+    m: [['4 mics', 'beam-forming array'], ['20 Hz–80 kHz', 'audible + ultrasonic band'], ['Per asset', '30-day learned baseline']] },
+  load: { no: '04', name: 'Loading bay', cls: 'ZONE 1', t: 'Gauge reading', sensor: 'gauge',
+    d: 'Reads analog pressure, level and temperature gauges on loading arms and manifolds, and logs every value with a timestamped photo — no clipboard, no transcription errors.',
+    m: [['±1.5% FS', 'analog dial reading accuracy'], ['30× zoom', 'reads gauges from 8 m'], ['412', 'gauges per round at pilot site']] }
+};
+const feeds = {
+  thermal: () => `<div class="thermal"></div><div class="tbox"></div><div class="tscale"></div>
+    <div class="fh"><span class="rec">CAM 2 · IR</span><span>T-104 · SEAL RING</span></div>
+    <div class="ff"><span class="chip warn">ΔT +18.2 °C vs baseline</span><span class="chip">ε 0.95 · 7.4 m</span></div>`,
+  gas: () => `<svg id="gasSvg" viewBox="0 0 320 180" preserveAspectRatio="none"><rect width="320" height="180" fill="#07090B"/>
+      <g stroke="rgba(255,255,255,.06)"><path d="M0 45H320M0 90H320M0 135H320"/></g>
+      <path d="M0 70H320" stroke="#FF5B1F" stroke-dasharray="4 4" stroke-width="1"/>
+      <text x="6" y="64" fill="#FF8C61" font-size="8" font-family="ui-monospace,Menlo,monospace">ALARM 10 ppm</text>
+      <path id="gasArea" fill="rgba(255,194,14,.12)"/><path id="gasLine" fill="none" stroke="#FFC20E" stroke-width="1.6"/>
+      <path id="lelLine" fill="none" stroke="#5BC8FF" stroke-width="1.2" opacity=".8"/></svg>
+    <div class="fh"><span class="rec">GAS · 4-CH</span><span>PR-3 · 0.8 m/s</span></div>
+    <div class="ff"><span class="chip" id="gasChip">H₂S 0.4 ppm · LEL 0.0%</span><span class="chip" style="color:#5BC8FF">— LEL&nbsp;&nbsp;<span style="color:#FFC20E">— H₂S</span></span></div>`,
+  acoustic: () => `<canvas id="spec"></canvas>
+    <div style="position:absolute;z-index:2;left:0;right:0;top:44%;height:12%;border-top:1px dashed #FF5B1F;border-bottom:1px dashed #FF5B1F;background:rgba(255,91,31,.08)"></div>
+    <div class="fh"><span class="rec">MIC ARRAY · 4CH</span><span>P-104 · DRIVE END</span></div>
+    <div class="ff"><span class="chip warn">3.2 kHz tone · +9 dB vs baseline</span><span class="chip">0–20 kHz</span></div>`,
+  gauge: () => `<div style="position:absolute;inset:0;background:url(img/power.jpg) 100% 0 / 220% auto no-repeat;filter:saturate(.8) brightness(.9)"></div>
+    <div class="gbox" style="left:44.5%;top:2%;width:28%;height:46%"><span>PG-311 · 0.62 MPa</span></div>
+    <div class="gbox" style="left:17%;top:13%;width:25%;height:41%"><span>PG-310 · 0.58 MPa</span></div>
+    <div class="fh"><span class="rec">CAM 1 · 30× ZOOM</span><span>MANIFOLD M-2</span></div>
+    <div class="ff"><span class="chip okc">3 / 3 gauges in range</span><span class="chip">Round 03 · 02:14</span></div>`
+};
+const gStyle = document.createElement('style');
+gStyle.textContent = `.gbox{position:absolute;z-index:2;border:1.5px solid #36D49A;animation:zpIn .5s both}.gbox span{position:absolute;left:-1.5px;top:100%;background:#36D49A;color:#04140D;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 5px;white-space:nowrap}.gbox.dim{border-color:rgba(255,255,255,.5);border-style:dashed}.gbox.dim span{background:rgba(255,255,255,.7)}`;
+document.head.appendChild(gStyle);
+
+let feedTimer = null, raf = null;
+function renderZone(k) {
+  const z = Z[k];
+  $$('.zone').forEach(g => g.classList.toggle('on', g.dataset.z === k));
+  $$('#mapTabs button').forEach(b => b.classList.toggle('on', b.dataset.z === k));
+  $$('.route').forEach(r => r.setAttribute('opacity', r.id === 'r-' + k ? 1 : 0));
+  $('#zp').innerHTML = `<div class="zp-anim">
+    <div class="zp-top"><div><div class="zname">${z.no} · ${z.name}</div><h3>${z.t.split(' ')[0]} <span>${z.t.split(' ').slice(1).join(' ')}</span></h3></div><span class="zcls ${z.cls === 'ZONE 2' ? 'z2' : ''}">${z.cls}</span></div>
+    <p class="d">${z.d}</p>
+    <div class="feed">${feeds[z.sensor]()}</div>
+    <div class="zp-metrics">${z.m.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></div>`;
+  clearInterval(feedTimer); cancelAnimationFrame(raf);
+  if (z.sensor === 'gas') startGas();
+  if (z.sensor === 'acoustic') startSpec();
+  botPath = $('#r-' + k); botLen = botPath.getTotalLength(); botT = 0;
+}
+$$('.zone').forEach(g => g.addEventListener('click', () => renderZone(g.dataset.z)));
+$$('#mapTabs button').forEach(b => b.addEventListener('click', () => renderZone(b.dataset.z)));
+
+// robot on route
+let botPath, botLen = 1, botT = 0, last = performance.now();
+const bot = $('#bot');
+(function tick(now) {
+  const dt = Math.min(50, now - last); last = now;
+  if (botPath) {
+    const pingpong = botPath.id === 'r-rack' || botPath.id === 'r-load';
+    botT += dt * 0.055;
+    let d = botT % (pingpong ? botLen * 2 : botLen);
+    let dir = 1;
+    if (pingpong && d > botLen) { d = botLen * 2 - d; dir = -1; }
+    const p = botPath.getPointAtLength(d), q = botPath.getPointAtLength(Math.min(botLen, Math.max(0, d + dir * 2)));
+    const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+    bot.setAttribute('transform', `translate(${p.x} ${p.y})`);
+    $('#botHead').setAttribute('transform', `rotate(${a})`);
+  }
+  requestAnimationFrame(tick);
+})(performance.now());
+
+function startGas() {
+  const N = 80, h2s = Array(N).fill(0).map(() => .3 + Math.random() * .6), lel = Array(N).fill(0).map(() => Math.random() * .4);
+  let t = 0;
+  const draw = () => {
+    t++;
+    const spike = (t % 110) > 60 && (t % 110) < 92;
+    const phase = ((t % 110) - 60) / 32;
+    const base = spike ? 13 * Math.sin(Math.PI * phase) : 0;
+    h2s.push(Math.max(0, .5 + Math.random() * .7 + base + (spike ? Math.random() * 1.5 : 0))); h2s.shift();
+    lel.push(Math.max(0, Math.random() * .5 + (spike ? base * .25 : 0))); lel.shift();
+    const y = v => 170 - v / 14 * 150;
+    const pts = h2s.map((v, i) => `${(i / (N - 1) * 320).toFixed(1)},${y(v).toFixed(1)}`);
+    const L = $('#gasLine'); if (!L) return;
+    L.setAttribute('d', 'M' + pts.join('L'));
+    $('#gasArea').setAttribute('d', 'M0,180L' + pts.join('L') + 'L320,180Z');
+    $('#lelLine').setAttribute('d', 'M' + lel.map((v, i) => `${(i / (N - 1) * 320).toFixed(1)},${(170 - v / 14 * 150).toFixed(1)}`).join('L'));
+    const cur = h2s[N - 1], chip = $('#gasChip');
+    chip.textContent = cur > 10 ? `ALERT · H₂S ${cur.toFixed(1)} ppm · FL-207` : `H₂S ${cur.toFixed(1)} ppm · LEL ${lel[N - 1].toFixed(1)}%`;
+    chip.className = 'chip' + (cur > 10 ? ' warn' : '');
+  };
+  for (let i = 0; i < 70; i++) draw();
+  feedTimer = setInterval(draw, 110);
+}
+function startSpec() {
+  const c = $('#spec'), x = c.getContext('2d');
+  const W = c.width = c.clientWidth * 2, H = c.height = c.clientHeight * 2;
+  const col = v => { v = Math.max(0, Math.min(1, v)); const s = [[8, 6, 30], [60, 10, 110], [190, 30, 90], [250, 120, 20], [255, 220, 60], [255, 255, 230]]; const p = v * (s.length - 1), i = Math.floor(p), f = p - i, a = s[i], b = s[Math.min(i + 1, s.length - 1)]; return `rgb(${a.map((q, j) => Math.round(q + (b[j] - q) * f)).join(',')})`; };
+  const bins = 64, cw = 4; let t = 0;
+  const step = () => {
+    x.drawImage(c, -cw, 0);
+    for (let b = 0; b < bins; b++) {
+      const fy = b / bins; let v = .12 + Math.random() * .12 + Math.exp(-fy * 6) * .5;
+      if (Math.abs(fy - .5) < .03) v += .55 + Math.sin(t / 5) * .1;
+      if (Math.abs(fy - .25) < .02) v += .25;
+      if (Math.abs(fy - .75) < .015) v += .18;
+      x.fillStyle = col(v); x.fillRect(W - cw, H - (b + 1) * H / bins, cw, H / bins + 1);
+    }
+    t++;
+  };
+  x.fillStyle = '#08061E'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < W / cw; i++) step();
+  feedTimer = setInterval(step, 50);
+}
+renderZone('tank');
+
+// ---------- specs ----------
+const S = {
+  mobility: [
+    ['Locomotion', '4 legs, 12 actuated joints', '', { quad: '4 legs', wheel: 'Wheels or tracks', manual: 'On foot' }],
+    ['Max slope', '35°', '', { quad: '30–40°', wheel: '≤ 20°', manual: '—' }, ['wheel']],
+    ['Step / obstacle height', '20 cm', 'Pipe sleepers, curbs, cable trays', { quad: '15–20 cm', wheel: '≤ 8 cm', manual: '—' }, ['wheel']],
+    ['Industrial stairs', 'Grated stairs up to 35°', '', { quad: 'Yes', wheel: 'No — needs ramps or lifts', manual: 'Yes' }, ['wheel']],
+    ['Speed', '1.5 m/s max', 'Patrol at 0.8–1.0 m/s', { quad: '1.5–3 m/s', wheel: '1.0 m/s', manual: '≈1.2 m/s' }],
+    ['Weight & size', '58 kg', '1,050 × 560 × 720 mm', { quad: '30–50 kg', wheel: '150–400 kg', manual: '—' }],
+    ['Navigation', '3D LiDAR SLAM + visual relocalisation', 'No rails, magnetic strips or QR markers', { quad: 'LiDAR SLAM', wheel: 'Rails or magnetic strips common', manual: 'Route memory' }, ['wheel']]
+  ],
+  sensing: [
+    ['Thermal imaging', '640 × 512 radiometric', '−20 to +550 °C · ±2 °C or ±2%', { quad: 'Optional payload', wheel: '384 × 288 typical', manual: 'Handheld spot thermometer' }, ['manual']],
+    ['Gas detection', 'LEL, H₂S, CO, O₂', 'Optional VOC (PID), NH₃, Cl₂ · T90 < 20 s', { quad: 'Payload not Ex-rated', wheel: 'LEL, H₂S typical', manual: '4-gas personal detector' }, ['quad']],
+    ['Acoustic', '4-mic array + ultrasonic', '20 Hz–20 kHz · 20–80 kHz leak band', { quad: 'Rarely offered', wheel: 'Single microphone', manual: "Operator's hearing" }, ['quad', 'manual']],
+    ['Visual', '4K, 30× optical zoom', 'Pan-tilt mast · IR illuminator', { quad: '4K, 10–30× zoom', wheel: '1080p, 20× zoom', manual: 'Phone camera' }],
+    ['Gauge reading', 'Analog dials, ±1.5% FS', 'Pressure, level, temperature, valve position', { quad: 'Via third-party software', wheel: 'Yes', manual: 'Paper log sheet' }, ['manual']],
+    ['Edge AI', 'On-board, 32 TOPS', 'Alerts in < 3 s, works offline', { quad: 'Often cloud-dependent', wheel: 'On-board', manual: '—' }]
+  ],
+  safety: [
+    ['Explosion protection', 'Ex d IIB T4 Gb', 'Flameproof enclosure · GB/T 3836 / IEC 60079-1', { quad: 'None', wheel: 'Ex d IIB T4 common', manual: 'PPE + gas permit' }, ['quad']],
+    ['Permitted areas', 'Zone 1 and Zone 2', '', { quad: 'Safe areas only', wheel: 'Zone 1 and Zone 2', manual: 'Zone 1 with permit' }, ['quad']],
+    ['Ingress protection', 'IP67', 'Dust-tight · 30 min at 1 m immersion', { quad: 'IP54–IP66', wheel: 'IP65–IP67', manual: '—' }],
+    ['Operating temperature', '−20 to +55 °C', '', { quad: '−10 to +45 °C', wheel: '−20 to +50 °C', manual: '—' }],
+    ['Emergency stop', 'On-body, remote and cloud', 'Fall detection with controlled sit-down', { quad: 'Remote', wheel: 'On-body + remote', manual: '—' }],
+    ['Obstacle detection', '360°, people-aware', '', { quad: 'Varies by model', wheel: 'Front-facing', manual: '—' }],
+    ['Data residency', 'On-premises or private cloud', 'Encrypted link; nothing leaves site without approval', { quad: 'Vendor cloud', wheel: 'Varies', manual: 'Paper records' }]
+  ],
+  endurance: [
+    ['Runtime', '3.5 h per charge', 'Typical patrol 6–8 km', { quad: '1.5–2.5 h', wheel: '4–8 h', manual: '12-h shift' }, ['quad']],
+    ['Charging', 'Autonomous Ex-rated dock', '0 → 90% in 75 min', { quad: 'Manual, or non-Ex dock', wheel: 'Autonomous dock', manual: '—' }, ['quad']],
+    ['Duty cycle', '24/7 with auto-docking', 'Up to 7 rounds a day per robot', { quad: 'Supervised, daytime', wheel: '24/7', manual: 'Limited by shifts & permits' }, ['quad', 'manual']],
+    ['Connectivity', 'Private 5G · Wi-Fi 6 · mesh', 'Buffers data when the link drops', { quad: 'Wi-Fi', wheel: 'Wi-Fi / 4G', manual: 'Two-way radio' }],
+    ['Payload', 'Up to 12 kg', 'Customer sensors via Ex-rated port', { quad: '10–15 kg', wheel: '20–50 kg', manual: '—' }],
+    ['Service interval', '500 h', 'Field-swappable leg modules', { quad: 'Varies', wheel: '1,000 h', manual: '—' }]
+  ]
+};
+const CMP = { quad: 'Industrial quadruped (non-Ex)', wheel: 'Wheeled / tracked Ex robot', manual: 'Manual round' };
+let cat = 'mobility', cmp = '';
+function renderSpecs() {
+  const tb = $('#stbl tbody');
+  $('#stbl').classList.toggle('cmp-on', !!cmp);
+  $('#cmpHead').textContent = cmp ? CMP[cmp] : '';
+  tb.innerHTML = S[cat].map(([k, v, s, c, bad = []], i) => `<tr style="animation-delay:${i * 40}ms"><td>${k}</td><td class="v">${v}${s ? `<small>${s}</small>` : ''}</td><td class="c cmp-col ${bad.includes(cmp) ? 'bad' : ''}">${cmp ? c[cmp] : ''}</td></tr>`).join('');
+  $$('.co').forEach(el => el.classList.toggle('on', el.dataset.c === cat));
+}
+$$('#specSeg button').forEach(b => b.onclick = () => { cat = b.dataset.c; $$('#specSeg button').forEach(x => x.classList.toggle('on', x === b)); renderSpecs(); });
+$('#cmpSel').onchange = e => { cmp = e.target.value; renderSpecs(); };
+renderSpecs();
+
+// ---------- cloud ----------
+$$('#cfeat button').forEach(b => b.onclick = () => {
+  $$('#cfeat button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.app .card').forEach(c => c.classList.toggle('hl', c.dataset.k === b.dataset.t));
+});
+$$('.app .card').forEach(c => c.classList.toggle('hl', c.dataset.k === 'missions'));
+$$('[data-ack]').forEach(b => b.onclick = () => { b.textContent = b.textContent === 'ACK' ? 'ACKED ✓' : 'ACK'; b.style.color = b.textContent === 'ACK' ? '' : 'var(--ok)'; });
+let sec = 2 * 3600 + 14 * 60 + 7;
+setInterval(() => { sec++; const h = String(Math.floor(sec / 3600) % 24).padStart(2, '0'), m = String(Math.floor(sec / 60) % 60).padStart(2, '0'), s = String(sec % 60).padStart(2, '0'); $('#clock').textContent = `${h}:${m}:${s}`; }, 1000);
+const mm = [[$('#mm1'), $('#mb1'), 0], [$('#mm2'), $('#mb2'), 120]];
+(function mtick() { mm.forEach(o => { const L = o[0].getTotalLength(); o[2] = (o[2] + .6) % (o[0].id === 'mm2' ? L * 2 : L); let d = o[2]; if (o[0].id === 'mm2' && d > L) d = 2 * L - d; const p = o[0].getPointAtLength(d); o[1].setAttribute('cx', p.x); o[1].setAttribute('cy', p.y); }); requestAnimationFrame(mtick); })();
+
+// ---------- Ex decoder ----------
+const EX = [
+  ['Explosion-protected equipment', 'The prefix confirms the robot is built and certified for use in potentially explosive atmospheres under the GB/T 3836 / IEC 60079 family of standards.', 'Without it, a robot is not allowed past the Zone 2 boundary — no matter how capable it is.'],
+  ['d — Flameproof enclosure', 'Any ignition inside the housing is contained, and flame paths cool escaping gas below ignition temperature. TX-4 uses flameproof enclosures for drives, battery and compute.', 'Robust against impact and ageing in the field, without relying on purge air or power limits.'],
+  ['IIB — Gas group', 'Rated for gases such as ethylene, coke-oven gas and most solvents and hydrocarbons, as well as everything in group IIA (propane, methane, benzene).', 'Covers the large majority of atmospheres found in chemical parks and power plants.'],
+  ['T4 — Temperature class', 'No surface of the robot exceeds 135 °C, even under fault conditions, so it cannot ignite gases with an auto-ignition point above that.', 'Safe around substances such as acetaldehyde and diethyl ether as well as all T1–T3 gases.'],
+  ['Gb — Equipment protection level', 'High level of protection: the robot remains safe in normal operation and under expected malfunctions.', 'This is what permits use in Zone 1 — where explosive gas is likely to be present during normal operation — as well as Zone 2.']
+];
+function renderEx(i) {
+  $$('#exCode button').forEach((b, j) => b.classList.toggle('on', i === j));
+  const [h, p, w] = EX[i];
+  $('#exExp').innerHTML = `<div class="zp-anim"><h4>${h}</h4><p>${p}</p></div><div class="why zp-anim"><span>Why it matters</span><p>${w}</p></div>`;
+}
+$$('#exCode button').forEach((b, i) => { b.onclick = () => renderEx(i); b.onmouseenter = () => renderEx(i); });
+renderEx(0);
+
+// ---------- form ----------
+const demoType = { hm: 'At Hannover Messe', site: 'At your site', remote: 'Live remote walk' };
+let dtype = 'hm';
+$$('#demoType button').forEach(b => b.onclick = () => { dtype = b.dataset.v; $$('#demoType button').forEach(x => x.classList.toggle('on', x === b)); $('#slotFld').style.display = dtype === 'hm' ? '' : 'none'; });
+$$('#slots button').forEach(b => b.onclick = () => { if (b.disabled) return; $$('#slots button').forEach(x => x.classList.toggle('on', x === b)); });
+$('#demoForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#f-name'), mail = $('#f-mail'), co = $('#f-co'), site = $('#f-site');
+  const checks = [[name, name.value.trim().length > 1], [mail, /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail.value.trim())], [co, co.value.trim().length > 1], [site, !!site.value]];
+  let ok = true;
+  checks.forEach(([el, v]) => { el.parentElement.classList.toggle('err', !v); if (!v) ok = false; });
+  if (!ok) { checks.find(([, v]) => !v)[0].focus(); return; }
+  const slot = dtype === 'hm' ? ($('#slots button.on')?.textContent || 'To be confirmed') : (dtype === 'site' ? 'On-site survey, date to be agreed' : 'Remote session, date to be agreed');
+  const ref = 'TX-' + (dtype === 'hm' ? 'HM27' : dtype === 'site' ? 'SITE' : 'LIVE') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  $('#doneH').textContent = `Thanks, ${name.value.trim().split(' ')[0]}. You're on the list.`;
+  $('#doneP').textContent = dtype === 'hm' ? 'Your slot at Stand C28 is held for 48 hours while we confirm by email.' : 'An application engineer will reply within two working days with a proposed route.';
+  $('#doneRef').innerHTML = `<span>Reference</span><b>${ref}</b><span>Demo</span><b>${demoType[dtype]}</b><span>Slot</span><b>${slot}</b><span>Site</span><b>${site.value}</b>`;
+  $('#demoForm').style.display = 'none'; $('#done').classList.add('show');
+};
+$$('#demoForm input, #demoForm select').forEach(el => el.addEventListener('input', () => el.parentElement.classList.remove('err')));
+$('#again').onclick = () => { $('#demoForm').reset(); $('#demoForm').style.display = ''; $('#done').classList.remove('show'); };
+</script>
+</body>
+</html>

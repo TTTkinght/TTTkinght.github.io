@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessel AI - Next-gen AI Visual Engine | AIGC E-commerce Picture Solution</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Noto Sans SC", sans-serif; color: #1f2937; background: #fff; font-size: 15px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.grad-text { background: linear-gradient(90deg, #8b5cf6, #3b82f6 55%, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 28px; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; border: 0; }
+.btn-grad { background: linear-gradient(90deg, #7c3aed, #2563eb); color: #fff; box-shadow: 0 8px 24px rgba(99,102,241,.45); }
+.btn-line { border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(255,255,255,.04); }
+.btn-sm { height: 36px; padding: 0 18px; font-size: 14px; border-radius: 4px; }
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: rgba(9,12,32,.75); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(255,255,255,.06); }
+header .container { display: flex; align-items: center; height: 64px; gap: 40px; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; color: #fff; letter-spacing: .5px; }
+.logo i { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #8b5cf6, #06b6d4); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+header nav { display: flex; gap: 30px; color: #cbd5e1; font-size: 15px; }
+header nav a.on { color: #fff; border-bottom: 2px solid #8b5cf6; padding-bottom: 19px; margin-bottom: -21px; }
+header nav span { display: inline-flex; align-items: center; gap: 4px; }
+header .r { margin-left: auto; display: flex; gap: 12px; align-items: center; color: #cbd5e1; font-size: 14px; }
+header .lang { border: 1px solid rgba(255,255,255,.2); border-radius: 4px; padding: 3px 8px; font-size: 13px; }
+.mob { display: none; color: #fff; font-size: 22px; margin-left: auto; }
+
+.hero { background: #090c20; color: #fff; padding: 150px 0 110px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 700px; height: 700px; left: -200px; top: -250px; background: radial-gradient(circle, rgba(124,58,237,.45), transparent 65%); }
+.hero::after { content: ""; position: absolute; width: 800px; height: 800px; right: -250px; bottom: -400px; background: radial-gradient(circle, rgba(37,99,235,.4), transparent 65%); }
+.grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(180deg, #000, transparent); -webkit-mask-image: linear-gradient(180deg, #000, transparent); }
+.hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 13px; }
+.hero h1 { font-size: 60px; line-height: 1.12; font-weight: 800; margin-top: 22px; letter-spacing: -.5px; }
+.hero p.sub { color: #94a3b8; font-size: 18px; margin-top: 22px; max-width: 540px; }
+.hero .btns { display: flex; gap: 14px; margin-top: 36px; }
+.hero .tags { display: flex; gap: 22px; margin-top: 34px; color: #64748b; font-size: 13px; }
+.orb-wrap { position: relative; height: 440px; }
+.orb { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a78bfa, #6d28d9 40%, #1e1b4b 75%); box-shadow: 0 0 120px rgba(139,92,246,.7), inset 0 0 60px rgba(255,255,255,.2); }
+.ring { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(148,163,184,.25); border-radius: 50%; transform: translate(-50%,-50%) rotateX(70deg); }
+.ring.a { width: 460px; height: 460px; } .ring.b { width: 380px; height: 380px; border-color: rgba(6,182,212,.35); }
+.float { position: absolute; background: rgba(15,23,42,.75); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 12px 16px; font-size: 13px; color: #cbd5e1; backdrop-filter: blur(6px); }
+.float b { display: block; font-size: 20px; color: #fff; }
+.float.f1 { left: 0; top: 40px; } .float.f2 { right: 0; top: 120px; } .float.f3 { left: 40px; bottom: 30px; }
+.float .bar { height: 4px; width: 120px; background: #1e293b; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.float .bar i { display: block; height: 100%; width: 78%; background: linear-gradient(90deg, #8b5cf6, #06b6d4); }
+
+.stats { background: linear-gradient(90deg, #4c1d95, #1e3a8a); color: #fff; }
+.stats .container { display: grid; grid-template-columns: repeat(4, 1fr); padding: 34px 20px; text-align: center; }
+.stats b { font-size: 34px; display: block; font-weight: 800; }
+.stats span { color: #c7d2fe; font-size: 14px; }
+
+section.s { padding: 90px 0; }
+.title { text-align: center; margin-bottom: 50px; }
+.title h2 { font-size: 36px; font-weight: 800; color: #111827; }
+.title p { color: #6b7280; margin-top: 10px; }
+.title .line { width: 50px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #7c3aed, #2563eb); margin: 16px auto 0; }
+.adv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.adv .c { border: 1px solid #eef0f4; border-radius: 10px; padding: 30px 28px; transition: all .3s; background: #fff; }
+.adv .c:hover { box-shadow: 0 12px 32px rgba(79,70,229,.12); transform: translateY(-4px); }
+.adv .ic { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, #ede9fe, #dbeafe); display: grid; place-items: center; color: #6d28d9; margin-bottom: 18px; }
+.adv h3 { font-size: 19px; margin-bottom: 8px; }
+.adv p { color: #6b7280; font-size: 14.5px; }
+
+.prod { background: #f7f8fc; }
+.ptabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; flex-wrap: wrap; }
+.ptabs span { padding: 9px 22px; border-radius: 22px; background: #fff; border: 1px solid #e5e7eb; font-size: 14px; color: #4b5563; cursor: pointer; }
+.ptabs span.on { background: linear-gradient(90deg, #7c3aed, #2563eb); color: #fff; border-color: transparent; }
+.pgrid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+.pimgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pimgs img { border-radius: 8px; aspect-ratio: 1; object-fit: cover; width: 100%; }
+.pinfo h3 { font-size: 26px; }
+.pinfo p { color: #6b7280; margin-top: 12px; }
+.pinfo ul { margin: 18px 0 0 18px; color: #374151; }
+.pinfo ul li { margin: 6px 0; }
+.pinfo .tiny { font-size: 11px; color: #9ca3af; margin-top: 18px; }
+.pinfo .btn { margin-top: 24px; }
+
+.price { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.price .c { border: 1px solid #e5e7eb; border-radius: 10px; padding: 34px 30px; text-align: center; }
+.price .c.hot { border: 2px solid #7c3aed; position: relative; }
+.price .c.hot::before { content: "HOT"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #ef4444; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 12px; border-radius: 10px; }
+.price h3 { font-size: 20px; }
+.price .num { font-size: 44px; font-weight: 800; margin: 14px 0 4px; }
+.price .num small { font-size: 16px; color: #6b7280; font-weight: 400; }
+.price .pts { color: #7c3aed; font-weight: 700; }
+.price ul { list-style: none; margin: 20px 0 26px; color: #4b5563; font-size: 14px; }
+.price ul li { padding: 7px 0; border-bottom: 1px dashed #eee; }
+.price .btn { width: 100%; justify-content: center; }
+.price .btn-o { border: 1px solid #7c3aed; color: #7c3aed; background: #fff; }
+.rules { margin-top: 26px; font-size: 13px; color: #6b7280; background: #f9fafb; border-radius: 8px; padding: 16px 20px; line-height: 1.9; }
+
+.cases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.cases div { height: 80px; border-radius: 8px; background: #f3f4f6; display: grid; place-items: center; color: #9ca3af; font-weight: 700; letter-spacing: 1px; }
+.contact { background: #090c20; color: #fff; }
+.contact .title h2 { color: #fff; }
+.contact form { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact input, .contact textarea { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 12px 14px; color: #fff; font: inherit; }
+.contact textarea { grid-column: 1 / -1; height: 110px; }
+.contact .btn { grid-column: 1 / -1; justify-content: center; }
+footer { background: #05071a; color: #64748b; font-size: 13px; padding: 40px 0 30px; }
+footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+footer .links { display: flex; gap: 20px; }
+.concept { font-size: 11px; color: #475569; }
+.kefu { position: fixed; right: 20px; bottom: 90px; z-index: 9; width: 58px; background: linear-gradient(180deg, #7c3aed, #2563eb); color: #fff; border-radius: 8px; font-size: 12px; text-align: center; padding: 10px 4px; box-shadow: 0 6px 18px rgba(0,0,0,.25); line-height: 1.3; }
+.kefu svg { margin: 0 auto 4px; display: block; }
+.totop { position: fixed; right: 20px; bottom: 30px; width: 58px; height: 46px; background: #fff; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); display: grid; place-items: center; color: #6b7280; z-index: 9; }
+
+@media (max-width: 900px) {
+  header nav, header .r { display: none; }
+  .mob { display: block; }
+  .hero { padding: 110px 0 70px; }
+  .hero .container, .pgrid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 40px; }
+  .hero .tags { flex-wrap: wrap; gap: 8px 16px; }
+  .orb-wrap { height: 340px; transform: scale(.8); }
+  .stats .container { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .adv, .price { grid-template-columns: 1fr; }
+  .cases { grid-template-columns: repeat(3, 1fr); }
+  .contact form { grid-template-columns: 1fr; }
+  .title h2 { font-size: 28px; }
+  .hero .btns { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="logo" href="#"><i>T</i><span class="grad-text" style="background-image:linear-gradient(90deg,#fff,#c4b5fd)">Tessel AI</span></a>
+    <nav>
+      <a class="on" href="#">Home</a>
+      <a href="#"><span>Product ▾</span></a>
+      <a href="#"><span>Solution ▾</span></a>
+      <a href="#">Price</a>
+      <a href="#">News</a>
+      <a href="#">About Us</a>
+    </nav>
+    <div class="r"><span class="lang">EN / 中文</span><a href="#">Login</a><a class="btn btn-grad btn-sm" href="#">Register</a></div>
+    <span class="mob">☰</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div>
+      <span class="badge"><b style="background:#8b5cf6;color:#fff;border-radius:10px;padding:0 7px;font-size:11px">NEW</b> Tessel AI 2.0 is released!</span>
+      <h1>Next-gen <span class="grad-text">AI Visual Engine</span></h1>
+      <p class="sub">Empowering global merchants with cutting-edge AIGC technology to realize intelligent, efficient and high-quality visual content production, make your business more competitive.</p>
+      <div class="btns"><a class="btn btn-grad" href="#">Get Started Free →</a><a class="btn btn-line" href="#">▶ Watch Demo</a></div>
+      <div class="tags"><span>✓ Self-developed Large Model</span><span>✓ Multi-modal</span><span>✓ Global Service</span></div>
+    </div>
+    <div class="orb-wrap">
+      <div class="ring a"></div><div class="ring b"></div><div class="orb"></div>
+      <div class="float f1"><b>AIGC</b>Intelligent Generation</div>
+      <div class="float f2"><b>99.9%</b>Accuracy Rate<div class="bar"><i></i></div></div>
+      <div class="float f3"><b>10s</b>Fast Output</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container">
+    <div><b>40000+</b><span>Registered Users</span></div>
+    <div><b>50+</b><span>Countries and Regions</span></div>
+    <div><b>10,000,000+</b><span>Pictures Generated</span></div>
+    <div><b>99.9%</b><span>Service Stability</span></div>
+  </div>
+</div>
+
+<section class="s">
+  <div class="container">
+    <div class="title"><h2>Why Choose Tessel AI?</h2><p>Professional AI visual solution provider for cross-border e-commerce</p><div class="line"></div></div>
+    <div class="adv">
+      <div class="c"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>High Efficiency</h3><p>Generate pictures in seconds, greatly improve your work efficiency and save your time.</p></div>
+      <div class="c"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="currentColor" stroke-width="2"/></svg></div><h3>Intelligent Algorithm</h3><p>Based on the self-developed large model, deeply optimized for the e-commerce scenes.</p></div>
+      <div class="c"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Multi-Scene Support</h3><p>Support kinds of scenes and styles to satisfy the different needs of customers.</p></div>
+      <div class="c"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Low Cost</h3><p>Save more than 90% of the shooting cost, no need model, studio and photographer.</p></div>
+      <div class="c"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Safe and Stable</h3><p>Adopt the advanced technology and cloud service to ensure the data safety.</p></div>
+      <div class="c"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Easy To Use</h3><p>No need the professional skills, everyone can use it easily with simple operation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s prod">
+  <div class="container">
+    <div class="title"><h2>Product Center</h2><p>One-stop AI visual content production platform</p><div class="line"></div></div>
+    <div class="ptabs"><span class="on">AI Background</span><span>AI Model</span><span>AI Video</span><span>AI Matting</span><span>AI Expand</span><span>Batch</span></div>
+    <div class="pgrid">
+      <div class="pimgs"><img src="img/tove-desk.jpg" alt=""><img src="img/kolt-trail.jpg" alt=""><img src="img/sela-water.jpg" alt=""><img src="img/asha-living.jpg" alt=""></div>
+      <div class="pinfo">
+        <h3>AI Background Generation</h3>
+        <p>Upload the product picture, the AI will automatically recognize the subject and generate the high-quality background, the light and shadow is natural, the effect is comparable to the professional shooting.</p>
+        <ul><li>Hundreds of templates for choose</li><li>Support custom prompt words</li><li>Max 4K high definition output</li><li>Support Shopify plug-in</li></ul>
+        <p class="tiny">* Support SKU Lock technology to keep logo of product. Effect is for reference only, the actual effect is subject to the generation result.</p>
+        <a class="btn btn-grad" href="#">Try Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="container">
+    <div class="title"><h2>Price</h2><p>Flexible points package, choose what you need</p><div class="line"></div></div>
+    <div class="price">
+      <div class="c"><h3>Basic</h3><div class="num">19$<small>/month</small></div><div class="pts">1000 points</div><ul><li>Standard picture</li><li>HD picture</li><li>Basic templates</li><li>Email support</li></ul><a class="btn btn-o" href="#">Buy Now</a></div>
+      <div class="c hot"><h3>Professional</h3><div class="num">49$<small>/month</small></div><div class="pts">4000 points</div><ul><li>All in Basic</li><li>AI Model</li><li>AI Video</li><li>Priority queue</li></ul><a class="btn btn-grad" href="#">Buy Now</a></div>
+      <div class="c"><h3>Flagship</h3><div class="num">129$<small>/month</small></div><div class="pts">15000 points</div><ul><li>All in Professional</li><li>Batch processing</li><li>API</li><li>Exclusive customer service</li></ul><a class="btn btn-o" href="#">Contact Sales</a></div>
+    </div>
+    <div class="rules">Points rules: 1 standard picture (1024px) = 10 points; 1 HD picture (2K) = 15 points; 1 4K picture = 20 points; 1 AI model picture = 25 points; 1 video = 50 points; batch processing consumes extra 20% points. Points are valid for 30 days. Unused points will not be refunded. Final interpretation right belongs to Tessel.</div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="container">
+    <div class="title"><h2>Our Customers</h2><p>Trusted by thousands of merchants around the world</p><div class="line"></div></div>
+    <div class="cases"><div>BRAND A</div><div>BRAND B</div><div>BRAND C</div><div>BRAND D</div><div>BRAND E</div><div>BRAND F</div></div>
+  </div>
+</section>
+
+<section class="s contact">
+  <div class="container">
+    <div class="title"><h2>Contact Us</h2><p style="color:#94a3b8">Welcome to contact us, we will reply you as soon as possible</p><div class="line"></div></div>
+    <form onsubmit="return false"><input placeholder="Your Name"><input placeholder="Company"><input placeholder="Email"><input placeholder="Phone / WhatsApp"><textarea placeholder="Your requirement"></textarea><button class="btn btn-grad">Submit</button></form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>Copyright © 2025 Tessel Technology Co., Ltd. All Rights Reserved. &nbsp;|&nbsp; Shenzhen · Singapore</span>
+    <span class="links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></span>
+  </div>
+  <div class="container" style="margin-top:14px"><span class="concept">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示 · 此页为模拟的“改版前”旧官网</span></div>
+</footer>
+
+<a class="kefu" href="#"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Online Service</a>
+<a class="totop" href="#">▲</a>
+</body>
+</html>

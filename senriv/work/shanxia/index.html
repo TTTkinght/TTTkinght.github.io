@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>山下烘焙 · 会员小程序交互原型 · 概念项目 · SENRIV 思洄</title>
+<meta name="description" content="长沙 18 家门店的社区烘焙品牌山下烘焙的会员小程序概念原型：先浏览后授权、3 步点单、蛋糕预订、会员中心与 AI 蛋糕顾问。">
+<meta name="theme-color" content="#F7F1E6">
+<link rel="stylesheet" href="assets/app.css">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var full = q.has('embed') || window.innerWidth <= 600;
+    document.documentElement.className = (full ? 'is-full' : '') + (q.has('embed') ? ' is-embed' : '');
+  })();
+</script>
+</head>
+<body class="proto">
+<div class="stage">
+  <aside class="side side-l">
+    <div class="lk" id="lk"></div>
+    <div class="eyebrow">概念项目 08 · 会员小程序</div>
+    <h1>排队的 10 秒里，<br>把面包点好</h1>
+    <p class="d">山下烘焙在长沙有 18 家社区门店。这是为它重做的会员小程序：打开就能逛、付款时才授权、3 步下单；蛋糕预订、会员权益和储值也搬进同一个小程序里，看起来像店里一样暖。</p>
+    <div class="jump" id="jump">
+      <button data-r="home"><span class="k">01</span>首页 · 先浏览后授权</button>
+      <button data-r="order"><span class="k">02</span>点单 · 3 步带走</button>
+      <button data-r="cake"><span class="k">03</span>蛋糕预订 · 祝福语实时预览</button>
+      <button data-r="member"><span class="k">04</span>会员中心 · 等级与权益</button>
+      <button data-r="ai"><span class="k">05</span>AI 蛋糕顾问</button>
+    </div>
+    <div class="who">
+      <div class="lbl">模拟身份</div>
+      <div class="seg" id="who"><button data-v="guest" class="on">第一次扫码的新顾客</button><button data-v="old">老会员 · 小满</button></div>
+    </div>
+    <a class="more" href="screens.html">查看完整作品展示 →</a>
+  </aside>
+
+  <div class="device-wrap" id="dw"><div class="device" id="device"><div class="screen" id="app"></div></div></div>
+
+  <aside class="side side-r" id="notes"></aside>
+</div>
+<div class="concept">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</div>
+
+<script src="assets/brand.js"></script>
+<script>
+  if (document.documentElement.classList.contains('is-full')) document.body.classList.add('full');
+  if (document.documentElement.classList.contains('is-embed')) document.body.classList.add('embed');
+  document.getElementById('lk').innerHTML = SX.lockup({ h: 40 });
+</script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var NOTES = {
+    home: ['首页', '打开就能逛，不先要手机号', [
+      ['先浏览后授权', '不弹手机号授权、不让顾客先选门店；会员价对所有人可见，付款那一步才一键登录。'],
+      ['自动选好门店', '扫店内桌贴码直接锁定本店；从其他入口进来，按位置推荐最近的一家，随时可换。'],
+      ['出炉时间表', '“15:30 海盐卷出炉”是老顾客最想知道的事，可以先订一份等这炉。']],
+      '试试：在“今日新品”直接点“+”，不用登录也能加购。'],
+    order: ['点单', '从 7 步减到 3 步', [
+      ['选好面包', '左侧分类、右侧商品，单手拇指可达；加购不弹规格框，切片与加热放到下一步。'],
+      ['确认取货时间', '现在就取 / 等这炉出炉 / 晚点再来，三选一；手机号授权和微信支付合并成一次确认。'],
+      ['到店取', '大字号取餐码 + 备货进度，报码或手机尾号即取。']],
+      '试试：加几样面包 → 选好了 → 微信支付，看授权如何并进支付。'],
+    checkout: ['确认取货', '一屏确认，一次付款', [
+      ['取货时间三选一', '“等这炉出炉”是面包店独有的选项：热乎的海盐卷出炉后第一时间装袋。'],
+      ['会员价看得见', '未登录时直接告诉顾客“登录后省多少”，授权变成一个划算的选择。'],
+      ['余额支付', '储值会员可直接用余额，余额不足时就地引导充值。']],
+      '试试：切换“现在就取 / 等这炉出炉 / 晚点再来”。'],
+    pickup: ['取餐', '到柜台只需要报一个码', [
+      ['大字号取餐码', '排队时举着手机给店员看也清楚。'],
+      ['备货进度', '已下单 → 备货中 → 可取餐，装好后推送服务通知。'],
+      ['顺手看成长值', '每单告诉顾客离下一级还差多少，给“下周再来”一个理由。']], ''],
+    cake: ['蛋糕预订', '把电话里问的问题，变成 4 个选项', [
+      ['按人数选尺寸', '每个尺寸直接写“几人份”，选中后预览图同步变大变小。'],
+      ['祝福语实时预览', '输入的字马上写到巧克力牌上，白巧 / 黑巧两种牌子可换。'],
+      ['规则写在选项旁', '8 寸以上需提前 1 天、约满时段直接置灰，不用再打电话确认。']],
+      '试试：在祝福语里输入名字，看蛋糕牌上的字。'],
+    member: ['会员中心', '一张长图，拆成看得懂的四块', [
+      ['等级进度', '四个等级画在一条进度条上，写明“约再来几次”就能升级。'],
+      ['本月权益', '每项权益写清楚怎么用、还剩几次，可直接领取。'],
+      ['储值与生日', '“充 300 送 30”算成“每 10 个面包多送 1 个”；生日倒计时让生日券被记住。']],
+      '试试：切换到“老会员 · 小满”，看完整的会员数据。'],
+    ai: ['AI 蛋糕顾问', '说一句话，给出尺寸和款式', [
+      ['自然语言理解', '从“给 6 岁女儿过生日、8 个人”里识别寿星、年龄、人数和忌口。'],
+      ['推荐卡', '尺寸、份数、价格、推荐理由一张卡片说清，蛋糕牌上已经写好祝福语。'],
+      ['一键带入预订', '点“加入预订”自动填好尺寸、口味、祝福语和数字蜡烛。']],
+      '概念：基于微信 2026 年 6 月开放的小程序 AI 能力。'],
+    orders: ['订单', '让下一次更快', [
+      ['再来一单', '老顾客常买的组合一键加购，直接进入确认页。'],
+      ['蛋糕预订', '预订号、取货时间、祝福语都在这里，不用打电话问。'],
+      ['进行中订单', '取餐码常驻顶部。']], ''],
+    stores: ['门店', '18 家门店按距离排序', [
+      ['距离与排队', '每家店标出距离和当前是否排队。'],
+      ['一键导航', '点击右侧图标打开地图导航。'],
+      ['切换即生效', '点单、蛋糕预订共享同一家门店。']], '']
+  };
+  var notes = document.getElementById('notes');
+  function showNotes(r) {
+    var n = NOTES[r] || NOTES.home;
+    notes.innerHTML = '<div class="note-k">' + n[0] + ' · 设计说明</div><h3>' + n[1] + '</h3><ol>' + n[2].map(function (x) { return '<li><b>' + x[0] + '</b>' + x[1] + '</li>'; }).join('') + '</ol>' + (n[3] ? '<div class="tip">' + n[3].replace(/^(试试|概念)：/, '<b>$1：</b>') + '</div>' : '');
+    document.querySelectorAll('#jump button').forEach(function (b) { b.classList.toggle('on', b.dataset.r === r || (r === 'checkout' || r === 'pickup') && b.dataset.r === 'order'); });
+  }
+  if (new URLSearchParams(location.search).get('login') === '1') document.querySelectorAll('#who button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === 'old'); });
+  window.addEventListener('sx:route', function (e) { showNotes(e.detail); });
+  showNotes((location.hash || '#home').slice(1));
+  document.getElementById('jump').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) SXAPP.go(b.dataset.r); });
+  document.getElementById('who').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#who button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    SXAPP.setIdentity(b.dataset.v);
+  });
+  function fit() {
+    var dw = document.getElementById('dw'), d = document.getElementById('device');
+    if (document.body.classList.contains('full')) { d.style.transform = ''; dw.style.height = ''; dw.style.width = ''; return; }
+    var s = Math.min(1, (window.innerHeight - 56) / 872);
+    d.style.transform = 'scale(' + s + ')'; d.style.transformOrigin = 'top left';
+    dw.style.width = (418 * s) + 'px'; dw.style.height = (872 * s) + 'px';
+  }
+  window.addEventListener('resize', function () {
+    var full = new URLSearchParams(location.search).has('embed') || window.innerWidth <= 600;
+    document.body.classList.toggle('full', full); fit();
+  });
+  fit();
+})();
+</script>
+</body>
+</html>

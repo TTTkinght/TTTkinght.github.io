@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山下烘焙 · 会员小程序作品展示 · 概念项目 · SENRIV 思洄</title>
+<meta name="description" content="山下烘焙会员小程序概念项目：关键页面、点单流程 7 步到 3 步的对比、插画与图标、配色与字体。">
+<style>
+@font-face { font-family: 'SX Fraunces'; src: url('fonts/Fraunces-sub.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+:root {
+  --flour: #F7F1E6; --paper: #FFFCF6; --oak: #E3CBA6; --oak-l: #F1E4CF; --oak-d: #C49A6C; --crust: #A8532B; --crust-d: #87401F;
+  --cocoa: #3A2A20; --ink2: #7A685A; --ink3: #A79584; --line: #EADCC8; --hill: #5E6B45; --hill-l: #E4E8D6; --berry: #C2473A; --butter: #F1CF77;
+  --sans: -apple-system, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+  --serif: 'SX Fraunces', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--flour); color: var(--cocoa); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.w { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.serif { font-family: var(--serif); }
+.k { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--crust); }
+h2 { font-size: 40px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; margin-top: 10px; }
+.lede { font-size: 17px; color: #5E4E42; max-width: 640px; margin-top: 14px; }
+section { padding: 110px 0 0; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 40px; max-width: 1320px; margin: 0 auto; font-size: 13px; color: var(--ink2); }
+.top a.cta { text-decoration: none; font-weight: 700; color: var(--cocoa); display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 99px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.top a.cta:hover { box-shadow: 0 0 0 1.5px var(--cocoa); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; padding-top: 40px; }
+.hero h1 { font-size: 60px; line-height: 1.14; font-weight: 800; letter-spacing: -.02em; margin: 26px 0 18px; }
+.hero h1 em { font-style: normal; color: var(--crust); }
+.hero p { font-size: 18px; color: #5E4E42; max-width: 560px; }
+.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; max-width: 560px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); justify-content: start; }
+.meta dt { font-size: 12px; color: var(--ink2); }
+.meta dd { font-size: 15px; font-weight: 700; margin-top: 2px; }
+.hero-art { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 1.08; box-shadow: 0 40px 80px -40px rgba(90,50,20,.5); }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,22,10,0) 45%, rgba(40,22,10,.55)); }
+.hero-art .card { position: absolute; z-index: 2; background: rgba(255,252,246,.94); backdrop-filter: blur(8px); border-radius: 18px; padding: 14px 16px; box-shadow: 0 20px 40px -18px rgba(40,22,10,.5); }
+.hero-art .c1 { left: 24px; bottom: 24px; width: 268px; }
+.hero-art .c2 { right: 24px; top: 24px; display: flex; gap: 10px; align-items: center; }
+.oven { display: grid; grid-template-columns: 50px 1fr auto; gap: 8px; font-size: 13px; padding: 6px 0; align-items: center; }
+.oven + .oven { border-top: 1px dashed var(--line); }
+.oven b { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+.oven .t { color: var(--crust); }
+.chip { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; font-size: 11.5px; font-weight: 700; background: var(--oak-l); color: var(--crust-d); white-space: nowrap; }
+.chip.g { background: var(--hill-l); color: var(--hill); }
+
+/* screens */
+.band { margin-top: 50px; background: linear-gradient(180deg, #E9D5B5, #DDBF95); position: relative; overflow: hidden; padding: 70px 0 64px; }
+.band::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(120,70,30,.05) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 31px); }
+.band .w { max-width: 1440px; padding: 0 28px; }
+.phones { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.ph { min-width: 0; }
+.ph { --s: .5; }
+.ph .fr { width: calc(414px * var(--s)); height: calc(868px * var(--s)); margin: 0 auto; border-radius: calc(60px * var(--s)); background: #2B211B; padding: calc(12px * var(--s)); box-shadow: 0 30px 50px -24px rgba(60,30,10,.55), inset 0 0 0 1.5px #4A3B31; position: relative; }
+.ph .sc { width: calc(390px * var(--s)); height: calc(844px * var(--s)); border-radius: calc(48px * var(--s)); overflow: hidden; position: relative; background: var(--flour); }
+.ph .sc::before { content: ""; position: absolute; top: calc(11px * var(--s)); left: 50%; width: calc(122px * var(--s)); height: calc(35px * var(--s)); transform: translateX(-50%); border-radius: 20px; background: #000; z-index: 3; }
+.ph iframe { width: 390px; height: 844px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; display: block; }
+.ph:nth-child(even) { margin-top: 56px; }
+.ph .cap { margin-top: 18px; text-align: center; }
+.ph .cap b { display: block; font-size: 15px; }
+.ph .cap span { font-size: 12.5px; color: #6A5646; line-height: 1.5; display: block; margin-top: 2px; }
+.ph .cap i { font-style: normal; font-family: var(--serif); color: var(--crust-d); font-size: 13px; font-weight: 600; margin-right: 6px; }
+
+/* compare */
+.cmp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.play { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 25px; background: var(--cocoa); color: var(--paper); font-weight: 700; font-size: 15px; flex: none; }
+.play:hover { background: #000; }
+.play svg { width: 14px; height: 14px; }
+.lane { margin-top: 34px; border-radius: 26px; padding: 26px 26px 24px; position: relative; }
+.lane.before { background: #EEF0F4; }
+.lane.after { background: var(--paper); box-shadow: 0 0 0 1.5px var(--crust), 0 30px 60px -36px rgba(168,83,43,.45); }
+.lane-h { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.lane-h .t { font-size: 22px; font-weight: 800; }
+.lane.before .lane-h .t { color: #3A4252; }
+.lane-h .n { font-family: var(--serif); font-size: 44px; font-weight: 600; line-height: 1; }
+.lane.before .lane-h .n { color: #2F6BDB; }
+.lane.after .lane-h .n { color: var(--crust); }
+.lane-h .s { font-size: 13px; color: var(--ink2); }
+.lane-h .stat { margin-left: auto; display: flex; gap: 22px; font-size: 12.5px; color: var(--ink2); }
+.lane-h .stat b { display: block; font-family: var(--serif); font-size: 22px; color: var(--cocoa); font-weight: 600; line-height: 1.2; }
+.steps { display: grid; gap: 14px; }
+.before .steps { grid-template-columns: repeat(7, 1fr); }
+.after .steps { grid-template-columns: repeat(3, 1fr); }
+.stp { position: relative; border-radius: 18px; padding: 12px; transition: transform .35s, box-shadow .35s, opacity .35s; background: #fff; }
+.before .stp { box-shadow: 0 0 0 1px #DDE1E8; }
+.after .stp { background: var(--flour); box-shadow: 0 0 0 1px var(--line); display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 14px 18px 14px 14px; }
+.stp .no { font-family: var(--serif); font-weight: 600; font-size: 13px; color: #8A93A6; }
+.after .stp .no { color: var(--crust); font-size: 15px; }
+.stp .lb { font-size: 14px; font-weight: 700; margin-top: 8px; line-height: 1.35; }
+.after .stp .lb { font-size: 19px; margin-top: 4px; }
+.stp .pn { font-size: 12px; color: #7B8496; margin-top: 4px; line-height: 1.5; }
+.after .stp .pn { color: #6A5848; font-size: 13.5px; }
+.stp .pn.bad { color: #C2473A; }
+.lane.playing .stp { opacity: .45; }
+.lane.playing .stp.on { opacity: 1; transform: translateY(-6px); }
+.before.playing .stp.on { box-shadow: 0 0 0 2px #2F6BDB, 0 16px 30px -14px rgba(47,107,219,.45); }
+.after.playing .stp.on { box-shadow: 0 0 0 2px var(--crust), 0 16px 30px -14px rgba(168,83,43,.5); }
+.lane.playing .stp.past { opacity: .85; }
+.bar { height: 6px; border-radius: 3px; background: rgba(0,0,0,.06); margin-top: 20px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .5s linear; }
+.before .bar i { background: #2F6BDB; }
+.after .bar i { background: var(--crust); }
+.done-badge { position: absolute; right: 26px; bottom: 40px; background: var(--hill); color: #fff; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 99px; opacity: 0; transform: scale(.8); transition: opacity .3s, transform .3s cubic-bezier(.2,1.6,.4,1); }
+.done-badge.on { opacity: 1; transform: none; }
+.lane.before .done-badge { background: #59647A; }
+/* old template wireframes */
+.wf { height: 200px; border-radius: 14px; background: #F5F6F8; position: relative; overflow: hidden; border: 1px solid #E3E6EC; }
+.wf .hd { height: 26px; background: #2F6BDB; }
+.wf .ln { height: 8px; border-radius: 4px; background: #DCE0E7; margin: 8px 10px 0; }
+.wf .ln.s { width: 50%; }
+.wf .blk { height: 34px; border-radius: 6px; background: #E6E9EF; margin: 8px 10px 0; }
+.wf .md { position: absolute; inset: 0; background: rgba(20,25,35,.45); display: flex; align-items: center; justify-content: center; }
+.wf .md div { width: 78%; background: #fff; border-radius: 8px; padding: 10px 8px 8px; text-align: center; font-size: 9.5px; color: #333; line-height: 1.4; }
+.wf .md .bt { display: flex; gap: 4px; margin-top: 8px; }
+.wf .md .bt i { flex: 1; height: 16px; border-radius: 4px; background: #E9E9E9; }
+.wf .md .bt i + i { background: #07C160; }
+.wf .sh { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: #fff; border-radius: 12px 12px 0 0; padding: 4px 0; box-shadow: 0 -6px 14px rgba(0,0,0,.12); }
+.wf .opt { display: flex; gap: 5px; margin: 8px 10px 0; }
+.wf .opt i { flex: 1; height: 16px; border-radius: 8px; border: 1px solid #CFD5DF; }
+.wf .opt i.on { border-color: #2F6BDB; background: #E8F0FF; }
+.wf .btn { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 20px; border-radius: 10px; background: #2F6BDB; }
+.wf .spin { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; border: 3px solid #D5DAE3; border-top-color: #2F6BDB; }
+.wf .rowi { display: flex; gap: 6px; margin: 8px 10px 0; align-items: center; }
+.wf .rowi b { width: 22px; height: 22px; border-radius: 5px; background: #DCE0E7; flex: none; }
+.wf .rowi span { flex: 1; height: 8px; border-radius: 4px; background: #DCE0E7; }
+.wf .side { position: absolute; left: 0; top: 26px; bottom: 0; width: 30%; background: #ECEEF2; }
+.wf .side i { display: block; height: 8px; border-radius: 4px; background: #D3D8E0; margin: 10px 6px 0; }
+.wf .side i.on { background: #2F6BDB; }
+.wf .fld { height: 18px; border-radius: 5px; border: 1px solid #D3D8E0; background: #fff; margin: 8px 10px 0; }
+.after .shot { height: 250px; border-radius: 16px; overflow: hidden; position: relative; background: var(--paper); box-shadow: 0 10px 24px -14px rgba(60,30,10,.4); }
+.after .shot iframe { width: 390px; height: 844px; border: 0; transform: scale(.385); transform-origin: 0 0; pointer-events: none; }
+.maps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+.map { padding: 18px 18px 16px; border-radius: 18px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.map .f { font-size: 12.5px; color: #8A93A6; text-decoration: line-through; }
+.map .to { font-size: 16px; font-weight: 800; margin-top: 4px; }
+.map p { font-size: 13px; color: var(--ink2); margin-top: 6px; }
+
+/* brand */
+.brand-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: auto auto; gap: 18px; margin-top: 40px; }
+.tile { border-radius: 24px; padding: 30px; position: relative; overflow: hidden; }
+.tile.main { grid-row: span 2; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; min-height: 520px; box-shadow: 0 0 0 1px var(--line); }
+.tile .cap { font-size: 12.5px; color: var(--ink2); }
+.tile.crust { background: var(--crust); color: #FFF6E9; display: flex; align-items: center; justify-content: center; min-height: 250px; }
+.tile.cocoa { background: var(--cocoa); display: flex; align-items: center; justify-content: center; }
+.tile.oak { background: var(--oak); display: flex; align-items: center; justify-content: center; }
+.tile.flour2 { background: #EFE3CF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.tile .lab { position: absolute; left: 20px; bottom: 16px; font-size: 12px; opacity: .75; }
+.construct { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+.construct .eq { font-family: var(--serif); font-size: 28px; color: var(--ink3); }
+.construct .it { text-align: center; font-size: 12.5px; color: var(--ink2); }
+.construct .it div { width: 104px; height: 104px; border-radius: 22px; background: var(--flour); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.appicon { width: 120px; height: 120px; border-radius: 28px; background: var(--crust); display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 30px -12px rgba(120,50,20,.6); }
+
+/* icons */
+.ic-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; margin-top: 40px; }
+.ic-cell { background: var(--paper); border-radius: 16px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 0 1px var(--line); color: var(--cocoa); font-size: 11.5px; }
+.ic-cell span { color: var(--ink2); }
+.ic-cell:nth-child(7n+3) { color: var(--crust); }
+.il-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; margin-top: 18px; }
+.il { background: var(--paper); border-radius: 22px; padding: 26px; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 300px; }
+.il svg { max-width: 100%; height: auto; }
+.il .cap { font-size: 13px; color: var(--ink2); text-align: center; }
+.il .cap b { display: block; color: var(--cocoa); font-size: 15px; }
+.lvls { display: flex; gap: 18px; }
+.lvls div { text-align: center; font-size: 12.5px; font-weight: 700; }
+
+/* colors & type */
+.sw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 40px; }
+.sw { border-radius: 20px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+.sw .c { height: 150px; position: relative; box-shadow: inset 0 -1px 0 rgba(90,60,30,.08); }
+.sw .c span { position: absolute; left: 14px; bottom: 12px; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.sw .b { padding: 14px 14px 16px; }
+.sw .b b { font-size: 16px; }
+.sw .b .en { font-family: var(--serif); font-size: 12px; color: var(--ink2); margin-left: 6px; }
+.sw .b p { font-size: 12px; color: var(--ink2); margin-top: 4px; line-height: 1.5; }
+.type { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 18px; }
+.ty { background: var(--paper); border-radius: 22px; padding: 28px; box-shadow: 0 0 0 1px var(--line); }
+.ty .nm { font-size: 12.5px; color: var(--ink2); display: flex; justify-content: space-between; }
+.ty .big { font-size: 46px; line-height: 1.2; font-weight: 800; margin: 18px 0 10px; letter-spacing: -.01em; }
+.ty .scale div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px dashed var(--line); }
+.ty .scale span { font-size: 12px; color: var(--ink2); font-family: var(--serif); }
+.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+.goal { background: var(--cocoa); color: var(--paper); border-radius: 24px; padding: 30px; min-height: 220px; display: flex; flex-direction: column; }
+.goal .n { font-family: var(--serif); font-size: 15px; color: var(--butter); font-weight: 600; }
+.goal h4 { font-size: 24px; line-height: 1.35; margin-top: auto; }
+.goal p { font-size: 14px; color: #D9C6AE; margin-top: 8px; }
+footer { margin-top: 110px; padding: 30px 40px 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; max-width: 1320px; margin-left: auto; margin-right: auto; font-size: 12.5px; color: var(--ink3); gap: 20px; }
+
+@media (max-width: 1200px) {
+  .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+  .ph:nth-child(even) { margin-top: 0; }
+  .before .steps { grid-template-columns: repeat(4, 1fr); }
+  .after .steps { grid-template-columns: 1fr; }
+  .ic-grid { grid-template-columns: repeat(6, 1fr); }
+  .sw-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .w { padding: 0 20px; }
+  .top { padding: 16px 20px; }
+  .top .ttl { display: none; }
+  section { padding-top: 72px; }
+  h2 { font-size: 28px; }
+  .lede { font-size: 15.5px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 16px; }
+  .hero h1 { font-size: 32px; margin: 20px 0 14px; }
+  .hero p { font-size: 16px; }
+  .meta { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero-art .c1 { width: auto; right: 16px; left: 16px; bottom: 16px; }
+  .hero-art .c2 { display: none; }
+  .band { padding: 44px 0; }
+  .phones { display: flex; overflow-x: auto; gap: 16px; padding: 0 20px 10px; margin: 0 -20px; scroll-snap-type: x mandatory; }
+  .ph { flex: none; scroll-snap-align: center; --s: .56; }
+  .cmp-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .lane { padding: 18px 16px; }
+  .lane-h { flex-wrap: wrap; }
+  .lane-h .stat { margin-left: 0; width: 100%; }
+  .before .steps { grid-template-columns: repeat(2, 1fr); }
+  .after .stp { grid-template-columns: 110px 1fr; gap: 12px; }
+  .after .shot { height: 190px; }
+  .after .shot iframe { transform: scale(.29); }
+  .maps { grid-template-columns: 1fr 1fr; }
+  .brand-grid { grid-template-columns: 1fr; }
+  .tile.main { grid-row: auto; min-height: 0; padding: 22px; }
+  .tile.crust, .tile.cocoa, .tile.oak, .tile.flour2 { min-height: 190px; }
+  .construct { flex-wrap: wrap; gap: 12px; }
+  .construct .it div { width: 84px; height: 84px; }
+  .ic-grid { grid-template-columns: repeat(4, 1fr); }
+  .il-grid, .type, .goals { grid-template-columns: 1fr; }
+  .sw-grid { grid-template-columns: repeat(2, 1fr); }
+  .ty .big { font-size: 36px; }
+  footer { flex-direction: column; align-items: flex-start; padding: 24px 20px 34px; }
+}
+</style>
+</head>
+<body>
+<script src="assets/brand.js"></script>
+
+<div class="top"><span class="ttl">概念项目 · SENRIV 思洄 · 08 山下烘焙</span><span id="toplk"></span><a class="cta" href="index.html" target="_blank">打开交互原型 →</a></div>
+
+<div class="w hero">
+  <div>
+    <div id="herolk"></div>
+    <h1>让老顾客<br><em>每周回来一次</em>的小程序</h1>
+    <p>山下烘焙是长沙 18 家门店的社区烘焙品牌。我们把收银系统送的蓝色模板小程序，换成一个“像自己店一样”的会员小程序：排队时 3 步下单，蛋糕在线预订，会员权益一屏看懂。</p>
+    <dl class="meta">
+      <div><dt>客户</dt><dd>长沙山下烘焙 · 18 家门店</dd></div>
+      <div><dt>范围</dt><dd>会员小程序约 28 页 + 品牌延展</dd></div>
+      <div><dt>周期</dt><dd>6 周</dd></div>
+      <div><dt>我们负责</dt><dd>体验策略 · 交互 · 视觉 · 插画</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art">
+    <img src="img/hero-counter.jpg" alt="山下烘焙门店的木质面包柜台">
+    <div class="card c2"><span id="c2mark"></span><div style="line-height:1.35"><b style="font-size:14px">麓山南路店</b><div style="font-size:12px;color:var(--ink2)">1 号店 · 2016 · 距你 320m</div></div></div>
+    <div class="card c1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b style="font-size:14px">今日出炉时间</b><span class="chip g">下一炉 18 分钟后</span></div>
+      <div class="oven"><b>11:00</b><span>全麦核桃欧包 · 法棍</span><span class="chip">在售</span></div>
+      <div class="oven"><b class="t">15:30</b><span>海盐黄油卷 · 可颂</span><span class="chip" style="background:var(--crust);color:#fff">先订</span></div>
+      <div class="oven"><b>17:30</b><span>葡式蛋挞 · 肉桂卷</span><span style="font-size:12px;color:var(--ink2)">待出炉</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="screens">
+  <div class="w"><div class="k">01 · Key Screens</div><h2>六个关键页面</h2>
+    <p class="lede">从打开到取货，再到下一次回来。每个页面都可以在交互原型里点开试。</p></div>
+  <div class="band"><div class="w"><div class="phones" id="phones"></div></div></div>
+</section>
+
+<section id="flow">
+  <div class="w">
+    <div class="cmp-head"><div><div class="k">02 · Ordering Flow</div><h2>点单：改版前 7 步，改版后 3 步</h2>
+      <p class="lede">原来的模板小程序，一打开就弹手机号授权、再让顾客从 18 家店里找自己在哪。我们把授权并进支付，门店自动选好，规格挪到确认页，排队的 10 秒里就能下单。</p></div>
+      <button class="play" id="play"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>播放对比</button></div>
+
+    <div class="lane before" id="laneA">
+      <div class="lane-h"><span class="n">7</span><div><div class="t">改版前 · 收银系统模板</div><div class="s">系统默认蓝色，和门店风格不搭</div></div>
+        <div class="stat"><div><b>≥ 12</b>次点击</div><div><b>2</b>次弹窗打断</div><div><b>先授权</b>才能看菜单</div></div></div>
+      <div class="steps" id="stA"></div>
+      <div class="bar"><i id="barA"></i></div>
+      <div class="done-badge" id="doneA">7 步，终于付完款</div>
+    </div>
+
+    <div class="lane after" id="laneB">
+      <div class="lane-h"><span class="n">3</span><div><div class="t">改版后 · 山下烘焙小程序</div><div class="s">先浏览后授权，排队时就能下单</div></div>
+        <div class="stat"><div><b>4</b>次点击起</div><div><b>0</b>次打断</div><div><b>付款时</b>才授权</div></div></div>
+      <div class="steps" id="stB"></div>
+      <div class="bar"><i id="barB"></i></div>
+      <div class="done-badge" id="doneB">3 步完成 · 去柜台拿面包</div>
+    </div>
+
+    <div class="maps">
+      <div class="map"><div class="f">打开即弹手机号授权</div><div class="to">并进微信支付</div><p>付款时一次确认，同时告诉顾客“登录后本单省多少”。</p></div>
+      <div class="map"><div class="f">从 18 家门店里手动选</div><div class="to">自动选好门店</div><p>扫店内桌贴码直接锁定本店，其他入口按位置推荐。</p></div>
+      <div class="map"><div class="f">选分类 → 选规格弹窗</div><div class="to">列表里直接加购</div><p>切片、加热这类选项挪到确认页，用开关一次设好。</p></div>
+      <div class="map"><div class="f">购物车 → 填信息 → 支付</div><div class="to">一屏确认取货时间</div><p>现在就取、等这炉出炉、晚点再来，三选一。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="brand">
+  <div class="w"><div class="k">03 · Wordmark</div><h2>字标：山形吐司，也是“山”</h2>
+    <p class="lede">山形吐司是山下烘焙卖得最好的面包，三个隆起的顶正好是一个“山”字；门店开在岳麓山下的社区里，太阳从山后升起。中文字标用单线手写，圆头收笔，像在牛皮纸袋上写下的店名。</p>
+    <div class="brand-grid">
+      <div class="tile main"><div class="cap">主字标 · 横版</div><div id="bigLockup" style="margin:30px 0"></div>
+        <div class="construct">
+          <div class="it"><div id="cs1"></div>山形吐司</div><span class="eq">+</span>
+          <div class="it"><div id="cs2"></div>“山”字三峰</div><span class="eq">=</span>
+          <div class="it"><div id="cs3"></div>图形标</div>
+        </div></div>
+      <div class="tile crust"><span id="lkCrust"></span><span class="lab">焦糖底 · 反白</span></div>
+      <div class="tile flour2"><div class="appicon" id="appicon"></div><span style="font-size:12.5px;color:var(--ink2)">小程序头像 / 门店贴纸</span></div>
+      <div class="tile cocoa"><span id="lkCocoa"></span><span class="lab" style="color:#E3CBA6">可可底 · 纸袋与杯套</span></div>
+      <div class="tile oak"><span id="lkOak"></span><span class="lab">原木底 · 门头灯箱</span></div>
+    </div></div>
+</section>
+
+<section id="icons">
+  <div class="w"><div class="k">04 · Illustration & Icons</div><h2>插画与图标</h2>
+    <p class="lede">图标统一 24px 网格、1.7 线宽、圆头圆角，和字标同一种笔触；插画用门店里的颜色：原木、奶油、焦糖和山青。</p>
+    <div class="ic-grid" id="icgrid"></div>
+    <div class="il-grid">
+      <div class="il" id="il1"></div>
+      <div class="il" id="il2"></div>
+      <div class="il" id="il3"></div>
+    </div></div>
+</section>
+
+<section id="color">
+  <div class="w"><div class="k">05 · Color & Type</div><h2>配色与字体</h2>
+    <p class="lede">颜色全部取自门店：木质柜台、面粉、烤好的面包外皮、可可色的招牌和窗外的岳麓山。功能色只用两种：山青表示“可以了”，莓果红表示生日和优惠。</p>
+    <div class="sw-grid" id="swgrid"></div>
+    <div class="type">
+      <div class="ty"><div class="nm"><span>中文 · 系统字体</span><span>苹方 / 思源黑体</span></div><div class="big">刚出炉的<br>海盐黄油卷</div>
+        <div class="scale"><div><b style="font-size:22px">页面大标题</b><span>22 / 800</span></div><div><b style="font-size:17px">区块标题</b><span>17 / 700</span></div><div><span style="font-size:14px;font-family:var(--sans);color:var(--cocoa)">正文与商品描述</span><span>14 / 400</span></div><div><span style="font-size:12px;font-family:var(--sans)">辅助说明、规则</span><span>12 / 400</span></div></div></div>
+      <div class="ty"><div class="nm"><span>数字与英文</span><span>Fraunces · OFL</span></div><div class="big serif" style="font-weight:600;letter-spacing:0">15:30<br>¥238 · A27</div>
+        <div class="scale"><div><span style="font-family:var(--serif);font-size:18px;color:var(--cocoa);letter-spacing:.2em;font-weight:600">SHANXIA BAKERY</span><span>字标英文</span></div><div><span class="serif" style="font-size:22px;color:var(--cocoa);font-weight:600">1,286</span><span>积分 / 价格 / 取餐码</span></div><div><span class="serif" style="font-size:15px;color:var(--cocoa)">Fresh from the oven</span><span>点缀用小标题</span></div></div></div>
+      <div class="ty"><div class="nm"><span>字标 · 定制单线</span><span>圆头 · 手写笔触</span></div><div id="wmSpec" style="margin:26px 0 18px"></div>
+        <div class="scale"><div><span style="font-size:13px;font-family:var(--sans);color:var(--cocoa)">只用于字标、门头和包装</span><span>不做正文</span></div><div><span style="font-size:13px;font-family:var(--sans);color:var(--cocoa)">最小使用高度</span><span>16px</span></div><div><span style="font-size:13px;font-family:var(--sans);color:var(--cocoa)">笔画线宽 / 字高</span><span>8.5%</span></div></div></div>
+    </div></div>
+</section>
+
+<section id="goals">
+  <div class="w"><div class="k">06 · Design Goals</div><h2>设计目标</h2>
+    <div class="goals">
+      <div class="goal"><span class="n">01</span><h4>点单从 7 步减到 3 步</h4><p>排队扫码的顾客，不再卡在授权和选门店上。</p></div>
+      <div class="goal"><span class="n">02</span><h4>蛋糕线上预订占比提升，门店电话量下降</h4><p>尺寸、口味、祝福语、取货时间都能自己选。</p></div>
+      <div class="goal"><span class="n">03</span><h4>储值会员数与月复购频次提升</h4><p>等级进度、本月权益和生日倒计时，给“下周再来”一个理由。</p></div>
+    </div></div>
+</section>
+
+<footer><span id="ftlk"></span><span>Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示 · 商品图为原创生成，非真实门店照片</span></footer>
+
+<script>
+(function () {
+  var C = SX.C, $ = function (s) { return document.querySelector(s); };
+  $('#toplk').innerHTML = '';
+  $('#herolk').innerHTML = SX.lockup({ h: 46 });
+  $('#c2mark').innerHTML = SX.mark({ size: 34 });
+  $('#bigLockup').innerHTML = SX.lockup({ h: window.innerWidth <= 760 ? 54 : 104 });
+  $('#lkCrust').innerHTML = SX.lockup({ h: 52, fg: '#FFF6E9', accent: '#FFF6E9', sun: C.butter });
+  $('#lkCocoa').innerHTML = SX.lockup({ h: 44, fg: '#F7F1E6', accent: C.oak, sun: C.butter });
+  $('#lkOak').innerHTML = SX.lockup({ h: 44, fg: C.cocoa, accent: C.crustD, sun: C.paper });
+  $('#appicon').innerHTML = SX.mark({ size: 84, fg: '#FFF6E9', sun: C.butter, sw: 7 });
+  $('#ftlk').innerHTML = SX.lockup({ h: 30 });
+  $('#wmSpec').innerHTML = SX.wordCN({ height: 58, color: C.cocoa });
+  $('#cs1').innerHTML = '<svg viewBox="0 0 100 100" width="84" height="84"><path d="M15 86 L15 54 C15 43 22 36.5 31 36.5 C33.5 25 41 19 50 19 C59 19 66.5 25 69 36.5 C78 36.5 85 43 85 54 L85 86 Z" fill="' + C.oak + '" stroke="' + C.cocoa + '" stroke-width="3"/><path d="M34 39 C35.5 46 35.5 53 34.5 60 M66 39 C64.5 46 64.5 53 65.5 60" stroke="' + C.cocoa + '" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+  $('#cs2').innerHTML = '<svg viewBox="-10 -10 120 120" width="84" height="84"><g fill="none" stroke="' + C.crust + '" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">' + SX.GLYPHS['山'].map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g></svg>';
+  $('#cs3').innerHTML = SX.mark({ size: 84 });
+
+  var PH = [
+    ['home', 'index.html?embed=1#home', '首页', '自动选好门店，先逛不授权'],
+    ['order', 'index.html?embed=1&demo=cart#order', '点单', '左分类右商品，直接加购'],
+    ['checkout', 'index.html?embed=1&demo=cart,later#checkout', '确认取货', '三选一取货时间，一次付款'],
+    ['cake', 'index.html?embed=1&login=1&demo=cake#cake', '蛋糕预订', '祝福语实时写在巧克力牌上'],
+    ['member', 'index.html?embed=1&login=1#member', '会员中心', '等级进度、本月权益、生日倒计时'],
+    ['ai', 'index.html?embed=1&demo=ai#ai', 'AI 蛋糕顾问', '一句话推荐，一键加入预订']
+  ];
+  $('#phones').innerHTML = PH.map(function (p, i) {
+    return '<div class="ph"><div class="fr"><div class="sc"><iframe src="' + p[1] + '" title="' + p[2] + '" scrolling="no" tabindex="-1"></iframe></div></div><div class="cap"><b><i>0' + (i + 1) + '</i>' + p[2] + '</b><span>' + p[3] + '</span></div></div>';
+  }).join('');
+  function fitPhones() {
+    document.querySelectorAll('.ph').forEach(function (ph) {
+      if (window.innerWidth <= 760) { ph.style.removeProperty('--s'); return; }
+      var w = ph.getBoundingClientRect().width; ph.style.setProperty('--s', Math.min(.66, w / 414).toFixed(3));
+    });
+  }
+  window.addEventListener('resize', fitPhones); fitPhones();
+
+  var WF = {
+    open: '<div class="hd"></div><div class="spin"></div>',
+    auth: '<div class="hd"></div><div class="blk"></div><div class="blk"></div><div class="md"><div>XX 小程序 申请<br><b>获取你的手机号</b><div class="bt"><i></i><i></i></div></div></div>',
+    store: '<div class="hd"></div>' + '<div class="rowi"><b></b><span></span></div>'.repeat(6),
+    cat: '<div class="hd"></div><div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div><div style="margin-left:30%"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>',
+    spec: '<div class="hd"></div><div class="blk"></div><div class="blk"></div><div class="sh"><div class="ln s"></div><div class="opt"><i class="on"></i><i></i><i></i></div><div class="opt"><i></i><i class="on"></i></div><div class="btn"></div></div>',
+    cart: '<div class="hd"></div><div class="rowi"><b></b><span></span></div><div class="rowi"><b></b><span></span></div><div class="rowi"><b></b><span></span></div><div class="btn"></div>',
+    form: '<div class="hd"></div><div class="ln s"></div><div class="fld"></div><div class="ln s"></div><div class="fld"></div><div class="fld"></div><div class="btn"></div>'
+  };
+  var A = [['open', '扫码打开', '等待加载模板首页'], ['auth', '授权手机号', '一打开就弹窗，不允许就看不了菜单', 1], ['store', '选择门店', '18 家门店列表，自己找在哪家', 1], ['cat', '进入分类', '分类藏在二级页'], ['spec', '选规格', '每个面包都弹规格框'], ['cart', '查看购物车', '再确认一遍'], ['form', '填写信息并支付', '手动填取餐时间和手机号']];
+  $('#stA').innerHTML = A.map(function (s, i) { return '<div class="stp"><div class="wf">' + WF[s[0]] + '</div><div class="no">0' + (i + 1) + '</div><div class="lb">' + s[1] + '</div><div class="pn' + (s[3] ? ' bad' : '') + '">' + s[2] + '</div></div>'; }).join('');
+  var B = [['index.html?embed=1&demo=cart#order', '选好面包', '打开就是最近的门店和完整菜单，点“+”直接加购，不用登录。'], ['index.html?embed=1&demo=cart,later#checkout', '确认取货时间并支付', '现在就取、等这炉出炉、晚点再来三选一；手机号授权并进微信支付，一次确认。'], ['index.html?embed=1&login=1#home', '到店报取餐码', '大字号取餐码和备货进度，装好后推送服务通知，到柜台直接拿。']];
+  $('#stB').innerHTML = B.map(function (s, i) { return '<div class="stp"><div class="shot"><iframe data-src="' + s[0] + '" scrolling="no" tabindex="-1" title="' + s[1] + '"></iframe></div><div><div class="no">0' + (i + 1) + '</div><div class="lb">' + s[1] + '</div><div class="pn">' + s[2] + '</div></div></div>'; }).join('');
+  var pick = document.querySelectorAll('#stB iframe');
+  pick.forEach(function (f, i) {
+    f.src = f.dataset.src;
+    if (i === 2) f.addEventListener('load', function () {
+      try {
+        var w = f.contentWindow; var t = setInterval(function () {
+          if (!w.SXAPP) return; clearInterval(t);
+          var S = w.SXAPP.S; S.orders.unshift({ kind: 'bread', active: true, code: 'A27', eta: '15:20', items: { salt: 2, croissant: 1, latte: 1 }, paid: 45.4, store: '麓山南路店', stage: 2, opts: '取餐时加热' });
+          w.SXAPP.go('pickup');
+        }, 60);
+      } catch (e) { }
+    });
+  });
+
+  var playing = false;
+  $('#play').addEventListener('click', function () {
+    if (playing) return; playing = true;
+    var la = $('#laneA'), lb = $('#laneB'), sa = la.querySelectorAll('.stp'), sb = lb.querySelectorAll('.stp');
+    var top = la.getBoundingClientRect().top + window.scrollY - 24;
+    if (lb.getBoundingClientRect().bottom > window.innerHeight || la.getBoundingClientRect().top < 0) window.scrollTo({ top: top, behavior: 'smooth' });
+    [la, lb].forEach(function (l) { l.classList.add('playing'); });
+    $('#doneA').classList.remove('on'); $('#doneB').classList.remove('on');
+    var i = 0, STEP = 900;
+    function tick() {
+      sa.forEach(function (s, j) { s.classList.toggle('on', j === i); s.classList.toggle('past', j < i); });
+      sb.forEach(function (s, j) { s.classList.toggle('on', j === i); s.classList.toggle('past', j < i); });
+      $('#barA').style.width = Math.min(100, (i + 1) / 7 * 100) + '%';
+      $('#barB').style.width = Math.min(100, (i + 1) / 3 * 100) + '%';
+      if (i === 3) $('#doneB').classList.add('on');
+      if (i === 7) { $('#doneA').classList.add('on'); playing = false; setTimeout(function () { [la, lb].forEach(function (l) { l.classList.remove('playing'); }); document.querySelectorAll('.stp').forEach(function (s) { s.classList.remove('on', 'past'); }); }, 2600); return; }
+      i++; setTimeout(tick, STEP);
+    }
+    tick();
+  });
+
+  var NAMES = { home: '首页', store: '门店', bag: '点单', cake: '蛋糕', receipt: '订单', user: '我的', pin: '定位', clock: '取货时间', oven: '出炉', wheat: '会员日', gift: '生日礼', card: '会员卡', coin: '积分', wallet: '储值', candle: '蜡烛', spark: 'AI 顾问', chat: '服务通知', croissant: '新品试吃', loaf: '吐司', cup: '饮品', ticket: '优惠券', nav: '导航', phone: '联系门店', search: '搜索', qr: '会员码', star: '收藏', heart: '祝福语', mic: '语音', send: '发送', knife: '切片', fire: '加热', snow: '冷藏', swap: '切换', check: '完成', plus: '加购', minus: '减少', close: '关闭', back: '返回', right: '进入', down: '展开' };
+  $('#icgrid').innerHTML = SX.icons.map(function (n) { return '<div class="ic-cell">' + SX.icon(n, 30, 1.7) + '<span>' + (NAMES[n] || n) + '</span></div>'; }).join('');
+  $('#il1').innerHTML = SX.illus.store(380) + '<div class="cap"><b>山下的店</b>首页底部、门店页与空状态</div>';
+  $('#il2').innerHTML = SX.illus.birthday(220) + '<div class="cap"><b>生日</b>生日倒计时、生日券、蛋糕预订</div>';
+  $('#il3').innerHTML = '<div style="display:flex;gap:20px;align-items:center">' + SX.illus.advisor(84) + SX.illus.basket(140) + '</div><div class="lvls">' + ['麦粒', '麦穗', '麦田', '丰收'].map(function (n, i) { return '<div>' + SX.illus.level(i + 1, 52) + n + '</div>'; }).join('') + '</div><div class="cap"><b>顾问小麦 · 空篮子 · 四个等级</b>AI 顾问头像、空订单、会员等级徽章</div>';
+
+  var SW = [['麦粉', 'Flour', '#F7F1E6', '页面底色，像撒了面粉的台面', C.cocoa], ['原木', 'Oak', '#E3CBA6', '柜台与托盘，卡片底与分隔', C.cocoa], ['焦糖', 'Crust', '#A8532B', '主色：按钮、选中、会员卡', '#FFF6E9'], ['可可', 'Cocoa', '#3A2A20', '文字、购物车条、招牌', '#F7F1E6'], ['黄油', 'Butter', '#F1CF77', '出炉提醒、太阳、高亮', C.cocoa], ['山青', 'Hill', '#5E6B45', '功能色：完成、可取、新品', '#F7F1E6'], ['莓果', 'Berry', '#C2473A', '功能色：生日、优惠、角标', '#FFF6E9']];
+  $('#swgrid').innerHTML = SW.map(function (s) { return '<div class="sw"><div class="c" style="background:' + s[2] + ';color:' + s[4] + '"><span>' + s[2] + '</span></div><div class="b"><b>' + s[0] + '</b><span class="en">' + s[1] + '</span><p>' + s[3] + '</p></div></div>'; }).join('');
+})();
+</script>
+</body>
+</html>

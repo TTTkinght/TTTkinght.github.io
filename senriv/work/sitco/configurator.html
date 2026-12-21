@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configure your chair — SITCO Seating</title>
+<meta name="description" content="Configure an OEM office chair: model, mesh colour, armrests, base, casters and your logo. Get MOQ, lead time and a spec sheet instantly.">
+<link rel="stylesheet" href="assets/sitco.css">
+<style>
+html, body { height: 100%; }
+body { background: var(--paper); overflow: hidden; }
+.app { height: 100vh; display: grid; grid-template-rows: 64px 1fr; }
+.hdr { display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--paper); position: relative; z-index: 20; }
+.hdr .crumb { font-size: 14px; color: var(--muted); font-weight: 600; display: flex; gap: 10px; align-items: center; }
+.hdr .crumb b { color: var(--ink); }
+.hdr .r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.hdr .btn { height: 38px; font-size: 13.5px; padding: 0 14px; }
+.main { display: grid; grid-template-columns: 1fr 480px; min-height: 0; }
+
+/* stage */
+.stage { position: relative; overflow: hidden; background:
+  radial-gradient(ellipse 60% 55% at 50% 58%, #FBFAF7 0%, rgba(251,250,247,0) 70%),
+  linear-gradient(180deg, #EEECE7 0%, #E6E3DC 100%); user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: grab; }
+.stage.drag { cursor: grabbing; }
+.grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(20,23,25,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(20,23,25,.045) 1px, transparent 1px); background-size: 40px 40px; background-position: center center; mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 80%); }
+.axis { position: absolute; font-family: var(--mono); font-size: 10.5px; color: #9B9C97; letter-spacing: .04em; }
+.axis.x { left: 50%; bottom: 74px; transform: translateX(-50%); }
+.axis.y { left: 28px; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left top; }
+.corner { position: absolute; width: 14px; height: 14px; border-color: #A9A9A2; border-style: solid; border-width: 0; }
+.corner.tl { top: 20px; left: 20px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.corner.tr { top: 20px; right: 20px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.corner.bl { bottom: 20px; left: 20px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.corner.br { bottom: 20px; right: 20px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.chair-box { position: absolute; left: 50%; top: 52%; height: min(78%, 760px); aspect-ratio: 600 / 690; transform: translate(-50%, -50%); perspective: 1600px; }
+.chair-rig-wrap { position: relative; width: 100%; height: 100%; }
+.chair-rig { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.stage.drag .chair-rig { transition: transform .08s linear; }
+.chair-rig .defs-host { position: absolute; width: 0; height: 0; }
+.chair-rig .layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.chair-rig .layer.pop { animation: pop .55s ease; }
+@keyframes pop { 0% { opacity: .15; filter: brightness(1.35); } 100% { opacity: 1; filter: none; } }
+.chair-labels { position: absolute; inset: 0; pointer-events: none; }
+.clabel { position: absolute; transform: translate(14px, -50%); opacity: 0; transition: opacity .4s, left .8s cubic-bezier(.2,.8,.2,1), top .8s cubic-bezier(.2,.8,.2,1); white-space: nowrap; font-size: 12px; display: flex; flex-direction: column; padding-left: calc(var(--len) + 6px); }
+.clabel::before { content: ""; position: absolute; left: 0; top: 50%; width: var(--len); height: 1px; background: var(--ink); }
+.clabel::after { content: ""; position: absolute; left: -3px; top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.clabel.l { transform: translate(calc(-100% - 14px), -50%); padding: 0 calc(var(--len) + 6px) 0 0; text-align: right; }
+.clabel.l::before { left: auto; right: 0; }
+.clabel.l::after { left: auto; right: -3px; }
+.clabel b { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+.clabel span { font-weight: 700; color: var(--ink); }
+.chair-labels.on .clabel { opacity: 1; transition-delay: .25s; }
+
+.st-top { position: absolute; left: 32px; top: 30px; right: 32px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.st-top > * { pointer-events: auto; }
+.mtitle .ser { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.mtitle h1 { font-family: var(--display); font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; margin-top: 4px; }
+.mtitle p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.seg { display: inline-flex; background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; backdrop-filter: blur(8px); }
+.seg button { height: 34px; padding: 0 13px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
+.seg button.on { background: var(--ink); color: #fff; }
+.st-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.hint { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.st-bot { position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; pointer-events: none; }
+.st-bot > * { pointer-events: auto; }
+.codebox { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 10px 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(20,18,12,.06); }
+.codebox .k { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.codebox .code { font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: .01em; margin-top: 1px; }
+.codebox .code span { transition: background .3s, color .3s; border-radius: 3px; padding: 0 1px; }
+.codebox .code span.flash { background: var(--green); color: #fff; }
+.codebox .code i { font-style: normal; color: #B1B2AC; }
+.codebox button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.codebox button:hover { color: var(--ink); border-color: var(--ink); }
+.facts { display: flex; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(20,18,12,.06); }
+.facts div { padding: 10px 16px; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.facts b { font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.facts b.warn { color: #A4501F; }
+.toast { position: absolute; left: 50%; top: 30px; transform: translate(-50%, -10px); background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 99px; opacity: 0; transition: .3s; pointer-events: none; white-space: nowrap; z-index: 5; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast b { color: #9FDDB6; }
+
+/* panel */
+.panel { background: var(--white); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.stepper { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 18px 24px 0; }
+.stepper button { text-align: left; padding: 8px 0 0; border-top: 3px solid var(--line); font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #A4A49E; transition: .2s; }
+.stepper button.done { border-color: var(--green-2); color: var(--muted); }
+.stepper button.on { border-color: var(--ink); color: var(--ink); }
+.stepper button span { display: block; font-family: var(--display); font-size: 13px; letter-spacing: 0; }
+.pbody { flex: 1; overflow-y: auto; padding: 22px 24px 30px; scroll-behavior: smooth; }
+.ptitle { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ptitle h2 { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -.025em; }
+.ptitle small { font-size: 12.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.pdesc { font-size: 14px; color: var(--muted); margin: 6px 0 18px; }
+.glabel { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #4B4F52; margin: 22px 0 10px; }
+.glabel:first-of-type { margin-top: 4px; }
+.glabel span { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--muted); font-size: 12.5px; }
+.opts { display: grid; gap: 10px; }
+.opts.c2 { grid-template-columns: 1fr 1fr; }
+.opt { position: relative; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.opt:hover { border-color: var(--line-2); }
+.opt.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.opt.on::after { content: ""; position: absolute; right: 10px; top: 10px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center/16px no-repeat; }
+.opt[disabled] { opacity: .42; cursor: not-allowed; }
+.opt .th { width: 64px; height: 64px; border-radius: 9px; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.opt .th svg { width: 100%; height: 100%; }
+.opt b { display: block; font-size: 15px; }
+.opt .s { font-size: 12.5px; color: var(--muted); line-height: 1.4; display: block; margin-top: 2px; }
+.opt .pr { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; padding-right: 8px; }
+.opt.on .pr { padding-right: 22px; }
+.opt.model { grid-template-columns: 1fr; padding: 10px 10px 12px; gap: 6px; }
+.opt.model .th { width: 100%; height: 150px; }
+.opt.model .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.opt.model b { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.sw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sw { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 6px 8px; text-align: left; background: #fff; transition: .15s; position: relative; }
+.sw.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.sw .chip-c { height: 40px; border-radius: 6px; position: relative; overflow: hidden; }
+.sw .chip-c::after { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px); }
+.sw .chip-c.fab::after { background-image: radial-gradient(rgba(0,0,0,.18) .6px, transparent .8px); background-size: 3px 3px; }
+.sw b { display: block; font-size: 12.5px; margin-top: 6px; line-height: 1.2; }
+.sw small { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.sw .mto { position: absolute; top: 9px; right: 9px; font-size: 9px; font-weight: 800; letter-spacing: .05em; background: rgba(255,255,255,.9); color: #A4501F; border-radius: 4px; padding: 1px 4px; }
+.frames { display: flex; gap: 8px; }
+.frames .opt { grid-template-columns: auto 1fr; flex: 1; padding: 10px 12px; }
+.frames .dot { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.toggle { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #4B4F52; cursor: pointer; }
+.toggle input { display: none; }
+.toggle i { width: 36px; height: 20px; border-radius: 99px; background: var(--line-2); position: relative; transition: .2s; flex: none; }
+.toggle i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .2s; }
+.toggle input:checked + i { background: var(--green); }
+.toggle input:checked + i::after { left: 18px; }
+.note { font-size: 13px; background: #FBF3EA; color: #7A4520; border-radius: 10px; padding: 10px 12px; margin-top: 12px; display: flex; gap: 8px; }
+.note.g { background: var(--green-soft); color: #234634; }
+.note.gray { background: var(--paper); color: #4B4F52; }
+
+.drop { border: 1.5px dashed var(--line-2); border-radius: 14px; padding: 22px; text-align: center; background: var(--paper); transition: .2s; cursor: pointer; display: block; }
+.drop.over { border-color: var(--green); background: var(--green-soft); }
+.drop input { display: none; }
+.drop b { display: block; font-size: 15px; margin-top: 8px; }
+.drop span { font-size: 12.5px; color: var(--muted); }
+.logo-cur { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; }
+.logo-cur .pv { height: 56px; border-radius: 8px; background: repeating-conic-gradient(#EEE 0 25%, #fff 0 50%) 0 0/12px 12px; display: flex; align-items: center; justify-content: center; padding: 6px; }
+.logo-cur .pv img { max-height: 100%; max-width: 100%; }
+.logo-cur b { font-size: 14px; display: block; word-break: break-all; }
+.logo-cur span { font-size: 12px; color: var(--muted); }
+.linkbtn { font-size: 13px; font-weight: 700; color: var(--green); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills button { height: 34px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--line); font-size: 13px; font-weight: 700; color: #4B4F52; background: #fff; }
+.pills button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+.pills button[disabled] { opacity: .4; cursor: not-allowed; }
+
+.qty { display: grid; grid-template-columns: 46px 1fr 46px; border: 1.5px solid var(--line-2); border-radius: 12px; overflow: hidden; height: 58px; }
+.qty button { font-size: 22px; color: var(--ink); background: var(--paper); }
+.qty input { border: 0; text-align: center; font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; outline: none; width: 100%; background: #fff; }
+.qty.bad { border-color: #B4472B; }
+input[type=range] { width: 100%; margin: 14px 0 6px; accent-color: var(--green); }
+.rng-l { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+select.sel { width: 100%; height: 48px; border: 1.5px solid var(--line-2); border-radius: 10px; padding: 0 12px; background: #fff; font-size: 15px; font-weight: 600; }
+.ctr { background: var(--paper); border-radius: 12px; padding: 14px; margin-top: 12px; }
+.ctr .row { display: flex; justify-content: space-between; font-size: 13px; color: #4B4F52; font-weight: 600; }
+.ctr .boxes { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.ctr .box { width: 92px; height: 34px; border: 1.5px solid #7D8380; border-radius: 4px; position: relative; overflow: hidden; background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(0,0,0,.06) 7px 8px); }
+.ctr .box i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green-2); opacity: .85; }
+.tline { margin-top: 12px; border-left: 2px solid var(--line); padding-left: 16px; display: grid; gap: 10px; }
+.tline div { position: relative; font-size: 13.5px; display: flex; justify-content: space-between; gap: 10px; }
+.tline div::before { content: ""; position: absolute; left: -22px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--green); }
+.tline div.k::before { background: var(--green); }
+.tline span { color: var(--muted); }
+.tline b { font-variant-numeric: tabular-nums; }
+
+.sum { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sum .r { display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; padding: 9px 12px; font-size: 13.5px; align-items: center; }
+.sum .r + .r { border-top: 1px solid #EEEBE5; }
+.sum .r span { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.sum .r b { font-weight: 700; }
+.sum .r button { font-size: 12px; font-weight: 700; color: var(--green); }
+.bigcode { background: var(--ink); color: #fff; border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+.bigcode small { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9DA19E; }
+.bigcode div { font-family: var(--mono); font-size: 16px; font-weight: 600; margin-top: 2px; word-break: break-all; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.kpis div { background: var(--paper); border-radius: 10px; padding: 10px 12px; }
+.kpis small { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; }
+.kpis b { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.fld { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.fld label { font-size: 12.5px; font-weight: 700; color: #3A3E41; }
+.fld label i { color: #B4472B; font-style: normal; }
+.fld input, .fld select, .fld textarea { height: 44px; border: 1.5px solid var(--line); border-radius: 9px; padding: 0 12px; background: #fff; outline: none; font-size: 14.5px; }
+.fld textarea { height: 70px; padding: 10px 12px; resize: vertical; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--green); }
+.fld.err input, .fld.err select { border-color: #B4472B; background: #FFF8F5; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meter { background: var(--paper); border-radius: 12px; padding: 12px 14px; margin: 16px 0 12px; }
+.meter .t { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+.meter .bar { height: 6px; border-radius: 99px; background: var(--line); margin: 8px 0 6px; overflow: hidden; }
+.meter .bar i { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width .4s; }
+.meter p { font-size: 12.5px; color: var(--muted); }
+
+.pfoot { border-top: 1px solid var(--line); padding: 14px 24px; display: flex; gap: 10px; align-items: center; background: var(--white); }
+.pfoot .btn { height: 48px; }
+.pfoot .next { flex: 1; }
+.pfoot .back { width: 48px; padding: 0; }
+.pfoot .back[disabled] { opacity: .35; pointer-events: none; }
+
+/* success */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(12,14,15,.55); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal.on { display: flex; }
+.mcard { background: var(--white); border-radius: 20px; width: min(560px, 100%); padding: 32px; box-shadow: 0 40px 80px rgba(0,0,0,.3); animation: rise .4s cubic-bezier(.2,.8,.2,1); max-height: 92vh; overflow: auto; }
+@keyframes rise { from { transform: translateY(20px); opacity: 0; } }
+.mcard .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: flex; align-items: center; justify-content: center; }
+.mcard h3 { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: -.03em; margin-top: 18px; line-height: 1.1; }
+.mcard p { color: #4B4F52; margin-top: 10px; font-size: 15px; }
+.mcard .mail { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+.mcard .mail .h { background: var(--paper); padding: 10px 14px; display: grid; gap: 2px; color: var(--muted); font-size: 12.5px; }
+.mcard .mail .h b { color: var(--ink); }
+.mcard .mail .b { padding: 12px 14px; color: #3A3E41; }
+.mcard .mail .att { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin-top: 10px; font-weight: 700; font-size: 12.5px; }
+.mcard .acts { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.mcard .acts .btn { flex: 1; }
+
+.concept { position: absolute; left: 0; right: 0; bottom: 4px; padding: 0; font-size: 10.5px; pointer-events: none; }
+.m-only { display: none; }
+
+@media (max-width: 1100px) {
+  .main { grid-template-columns: 1fr 420px; }
+  .facts div:nth-child(3) { display: none; }
+}
+@media (max-width: 860px) {
+  body { overflow: auto; }
+  .app { height: auto; display: block; }
+  .hdr { position: sticky; top: 0; height: 56px; padding: 0 16px; gap: 10px; }
+  .hdr .crumb { display: none; }
+  .hdr .r .btn-ghost { display: none; }
+  .main { display: block; }
+  .stage { position: sticky; top: 56px; height: 46vh; min-height: 330px; z-index: 4; border-bottom: 1px solid var(--line); }
+  .chair-box { height: 80%; top: 55%; }
+  .st-top { left: 16px; right: 16px; top: 12px; }
+  .mtitle h1 { font-size: 24px; }
+  .mtitle p, .hint, .axis, .corner { display: none; }
+  .seg button { height: 30px; padding: 0 10px; font-size: 12px; }
+  .st-bot { left: 12px; right: 12px; bottom: 10px; }
+  .codebox { padding: 6px 8px 6px 10px; gap: 6px; }
+  .codebox .k { display: none; }
+  .codebox .code { font-size: 11.5px; }
+  .codebox button { width: 28px; height: 28px; }
+  .facts { display: none; }
+  .toast { top: auto; bottom: 58px; font-size: 12px; }
+  .panel { border-left: 0; }
+  .stepper { padding: 14px 16px 0; gap: 3px; }
+  .stepper button { font-size: 0; padding-top: 6px; }
+  .stepper button span { font-size: 11px; }
+  .pbody { overflow: visible; padding: 18px 16px 110px; }
+  .pfoot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,.06); }
+  .sw-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sw b { font-size: 11.5px; }
+  .opts.c2 { grid-template-columns: 1fr 1fr; }
+  .opt.model .th { height: 120px; }
+  .concept { position: static; padding: 10px 16px 100px; }
+  .m-only { display: block; }
+  .clabel { font-size: 10px; padding-left: calc(var(--len) * .5 + 4px); transform: translate(6px, -50%); }
+  .clabel.l { padding: 0 calc(var(--len) * .5 + 4px) 0 0; transform: translate(calc(-100% - 6px), -50%); }
+  .clabel::before { width: calc(var(--len) * .5); }
+  .clabel b { font-size: 9px; }
+  .clabel span { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <a href="index.html" class="logo" aria-label="SITCO home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#2C5641"/><path d="M8.2 6.2v13.2h12" stroke="#fff" stroke-width="3.2" fill="none"/><rect x="14.6" y="6.2" width="5.6" height="5.6" fill="#fff"/></svg>SITCO
+    </a>
+    <div class="crumb"><span>/</span><b>Configurator</b><span>·</span><span id="crumb-model">ARC E7</span></div>
+    <div class="r">
+      <button class="btn btn-ghost" id="share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</button>
+      <a class="btn btn-ghost" href="index.html#inquiry">Talk to sales</a>
+      <button class="btn btn-dark" id="jump-sum">Get quote</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="stage" id="stage" aria-label="Chair preview">
+      <div class="grid-bg"></div>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <span class="axis y">SEAT H · 460–560 MM</span>
+      <div class="chair-box"><div id="chair"></div></div>
+      <div class="toast" id="toast"></div>
+      <div class="st-top">
+        <div class="mtitle"><div class="ser" id="m-ser">Ergonomic series</div><h1 id="m-name">ARC E7</h1><p id="m-tag">High-back mesh with headrest</p></div>
+        <div class="st-tools">
+          <div class="seg" id="viewseg"><button class="on" data-v="0">Assembled</button><button data-v="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Exploded</button></div>
+          <span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg>Drag to rotate · press E to explode</span>
+        </div>
+      </div>
+      <div class="st-bot">
+        <div class="codebox"><div><div class="k">Spec code</div><div class="code" id="code"></div></div><button id="copy-code" title="Copy spec code" aria-label="Copy spec code"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div>
+        <div class="facts"><div><small>MOQ</small><b id="f-moq">100</b></div><div><small>Bulk lead</small><b id="f-lead">28–32 d</b></div><div><small>Indicative FOB</small><b id="f-price">$96–107</b></div></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <nav class="stepper" id="stepper" aria-label="Steps"></nav>
+      <div class="pbody" id="pbody"></div>
+      <div class="pfoot">
+        <button class="btn btn-ghost back" id="back" aria-label="Previous step">←</button>
+        <button class="btn btn-primary next" id="next">Next</button>
+      </div>
+    </aside>
+  </div>
+</div>
+<p class="concept m-only">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</p>
+<p class="concept" id="concept-d" style="position:fixed;left:0;right:480px;bottom:6px;width:auto">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</p>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h">
+  <div class="mcard">
+    <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 id="m-h">Inquiry sent. Your spec sheet is ready.</h3>
+    <p id="m-p"></p>
+    <div class="mail">
+      <div class="h"><span>From <b>SITCO Export Desk</b> &lt;sales@sitcoseating.com&gt; · auto-reply</span><span>Subject <b id="m-subj"></b></span></div>
+      <div class="b"><span id="m-body"></span><br><span class="att"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span id="m-att"></span></span></div>
+    </div>
+    <div class="acts"><a class="btn btn-primary" id="m-spec" href="spec.html" target="_blank">Open spec sheet <span class="arr">→</span></a><button class="btn btn-ghost" id="m-close">Configure another</button></div>
+  </div>
+</div>
+
+<script src="assets/sitco.js"></script>
+<script>
+(function () {
+  const S = window.SITCO, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const isMobile = () => matchMedia('(max-width: 860px)').matches;
+  if (isMobile()) $('#concept-d').style.display = 'none';
+
+  /* ---------- state ---------- */
+  const q = new URLSearchParams(location.search);
+  const startModel = S.MODELS[q.get('model')] ? q.get('model') : 'E7';
+  let st = Object.assign({ model: startModel, logo: null, logoName: '', logoPos: 'back', logoMethod: 'P', logoTone: 'orig', qty: 300, port: 'RTM', inc: 'FOB', match: 0 }, S.MODELS[startModel].d);
+  const fromHash = S.decode(location.hash);
+  if (fromHash.model && S.MODELS[fromHash.model]) { Object.assign(st, fromHash); st.qty = +st.qty || 300; st.logo = null; }
+  const form = { name: '', company: '', email: '', type: '', price: '', date: '', certs: [], notes: '' };
+
+  const STEPS = [
+    { id: 'model', t: 'Model', h: 'Choose a model', d: 'Four configurable platforms. Lounge and 100+ other models are quoted by our team.' },
+    { id: 'color', t: 'Colour', h: 'Mesh & colour', d: 'Stock colours ship from MOQ 100. Made-to-order colours start at 300 pieces.' },
+    { id: 'arm', t: 'Arms', h: 'Armrests', d: 'Pick the adjustability your end users need. Prices are per chair, FOB.' },
+    { id: 'base', t: 'Base', h: 'Base', d: 'All bases are Ø700 mm and pass the 1,134 kg static load test.' },
+    { id: 'caster', t: 'Casters', h: 'Casters', d: 'Match the casters to the floor. Hard floors need soft PU treads.' },
+    { id: 'logo', t: 'Logo', h: 'Your logo', d: 'Upload your logo to preview it on the chair. Files stay in your browser.' },
+    { id: 'qty', t: 'Qty', h: 'Quantity & port', d: 'We use this to plan containers and give you real dates.' },
+    { id: 'sum', t: 'Quote', h: 'Summary & inquiry', d: 'Check your spec, add a few details and we\'ll send a firm quote.' }
+  ];
+  let step = 0;
+  const visited = new Set([0]);
+
+  /* ---------- chair ---------- */
+  const rig = S.mount($('#chair'), st, {});
+  const LAYERS = { model: null, mesh: ['back', 'head'], seat: ['seat'], frame: ['back', 'head', 'armL', 'armR', 'seat'], arm: ['armL', 'armR'], base: ['base', 'column', 'casters'], caster: ['casters', 'base'], logo: ['back', 'head'], logoPos: ['back', 'head'], logoMethod: ['back', 'head'], logoTone: ['back', 'head'] };
+  function drawChair(changed) {
+    const keys = changed ? (LAYERS[changed] === null ? ['back', 'head', 'seat', 'armL', 'armR', 'base', 'column', 'casters'] : LAYERS[changed] || []) : [];
+    rig.update(Object.assign({}, st, { logoSlot: step === 5 }), keys);
+  }
+  /* rotate */
+  const stage = $('#stage');
+  let drag = null, ry = 0, rx = 0;
+  stage.addEventListener('pointerdown', e => { if (e.target.closest('button, a, .codebox, .facts')) return; drag = { x: e.clientX, y: e.clientY, ry, rx }; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    ry = Math.max(-24, Math.min(24, drag.ry + (e.clientX - drag.x) * 0.12));
+    rx = Math.max(-8, Math.min(8, drag.rx - (e.clientY - drag.y) * 0.05));
+    rig.rotate(rx, ry);
+  });
+  const endDrag = () => { if (!drag) return; drag = null; stage.classList.remove('drag'); };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('dblclick', () => { rx = ry = 0; rig.rotate(0, 0); });
+
+  function setExplode(v) {
+    const on = rig.explode(v);
+    $$('#viewseg button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === on));
+  }
+  $('#viewseg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setExplode(b.dataset.v === '1'); });
+  addEventListener('keydown', e => { if (e.target.matches('input, textarea, select')) return; if (e.key === 'e' || e.key === 'E') setExplode(); });
+
+  /* ---------- helpers ---------- */
+  const money = n => '$' + n.toLocaleString('en-US');
+  const delta = n => n === 0 ? 'incl.' : (n > 0 ? '+$' + n : '−$' + Math.abs(n));
+  const M = () => S.MODELS[st.model];
+  let toastT;
+  function toast(html) { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1600); }
+  function embroideryOK() { return M().back === 'uph' && st.logoPos !== 'carton'; }
+  function sanitize() {
+    if (st.logoPos === 'head' && !M().head) st.logoPos = 'back';
+    if (st.logoMethod === 'E' && !embroideryOK()) st.logoMethod = 'P';
+    if (+st.match) st.seat = st.mesh;
+  }
+
+  let lastCode = '';
+  function renderCode() {
+    const code = S.code(st);
+    const parts = code.split('-');
+    const old = lastCode ? lastCode.split('-') : parts;
+    $('#code').innerHTML = parts.map((p, i) => `<span class="${lastCode && p !== old[i] ? 'flash' : ''}">${p}</span>`).join('<i>-</i>');
+    lastCode = code;
+    setTimeout(() => $$('#code span.flash').forEach(s => s.classList.remove('flash')), 700);
+  }
+  function renderStage() {
+    const m = M(), c = S.calc(st);
+    $('#m-ser').textContent = m.series + ' series';
+    $('#m-name').textContent = m.name;
+    $('#m-tag').textContent = m.tag;
+    $('#crumb-model').textContent = m.name;
+    $('.axis.y').textContent = 'SEAT H · ' + m.seatH.toUpperCase();
+    $('#f-moq').textContent = c.moq;
+    $('#f-moq').classList.toggle('warn', !c.valid);
+    $('#f-lead').textContent = c.lead[0] + '–' + c.lead[1] + ' d';
+    $('#f-price').textContent = money(c.price[0]) + '–' + c.price[1];
+    renderCode();
+  }
+
+  function thumb(cfg, vb) { return S.svg(Object.assign({}, st, cfg, { logo: null }), { viewBox: vb }); }
+
+  /* ---------- step views ---------- */
+  const V = {};
+  V.model = () => `<div class="opts c2">${Object.values(S.MODELS).map(m => {
+      const cfg = Object.assign({ model: m.code }, m.d);
+      return `<button class="opt model ${st.model === m.code ? 'on' : ''}" data-k="model" data-v="${m.code}">
+        <div class="th">${S.svg(Object.assign({}, cfg, { logoPos: 'carton' }), { viewBox: '110 40 380 660' })}</div>
+        <div class="meta"><span>${m.series.toUpperCase()}</span><span>${m.lead[0]}–${m.lead[1]} d</span></div>
+        <b>${m.name}</b><span class="s">${m.tag}</span></button>`;
+    }).join('')}</div>
+    <div class="note gray"><span>◦</span><span>Need a lounge chair, stool or a model from our printed catalogue? <a class="linkbtn" href="index.html#inquiry">Send a brief</a> and we'll quote it the same way.</span></div>`;
+
+  V.color = () => {
+    const m = M(), word = m.back === 'mesh' ? 'mesh' : 'fabric';
+    const sw = (k) => S.COLORS.map(c => `<button class="sw ${st[k] === c.id ? 'on' : ''}" data-k="${k}" data-v="${c.id}" ${k === 'seat' && +st.match ? 'disabled style="opacity:.5"' : ''}>
+        <div class="chip-c ${k === 'seat' || m.back !== 'mesh' ? 'fab' : ''}" style="background:${c.hex}"></div>${c.stock ? '' : '<span class="mto">MTO</span>'}
+        <b>${c.name}</b><small>${k === 'seat' ? c.id.replace('M', 'F') : c.id}</small></button>`).join('');
+    const c = S.calc(st);
+    return `<div class="glabel">Back ${word}<span>${S.color(st.mesh).name} · ${st.mesh}</span></div><div class="sw-grid">${sw('mesh')}</div>
+      <div class="glabel">Seat fabric<label class="toggle"><input type="checkbox" id="match" ${+st.match ? 'checked' : ''}><i></i>Match back</label></div><div class="sw-grid">${sw('seat')}</div>
+      <div class="glabel">Frame & shell</div><div class="frames">${Object.entries(S.FRAMES).map(([k, f]) => `<button class="opt ${st.frame === k ? 'on' : ''}" data-k="frame" data-v="${k}"><span class="dot" style="background:${f.hex}"></span><b style="font-size:13.5px">${f.name}</b></button>`).join('')}</div>
+      ${c.custom ? `<div class="note"><span>!</span><span><b>Made-to-order colour.</b> MOQ rises to 300 per colourway and adds 5 days for dyeing. Any Pantone reference is possible at this quantity.</span></div>` : `<div class="note g"><span>✓</span><span>Stock colours — MOQ 100, and you can mix colourways within one order.</span></div>`}`;
+  };
+
+  const optList = (k, dict, vbFn, extra) => `<div class="opts">${Object.entries(dict).map(([id, o]) => {
+    const dis = extra && extra.disabled && extra.disabled(id);
+    return `<button class="opt ${st[k] === id ? 'on' : ''}" data-k="${k}" data-v="${id}" ${dis ? 'disabled' : ''}>
+      <div class="th">${vbFn ? thumb({ [k]: id }, vbFn(id)) : ''}</div>
+      <div><b>${o.name}</b><span class="s">${o.sub}${dis ? ' · ' + extra.why : ''}</span></div><span class="pr">${delta(o.price)}</span></button>`;
+  }).join('')}</div>`;
+
+  V.arm = () => optList('arm', S.ARMS, () => '352 318 140 190');
+  V.base = () => optList('base', S.BASES, () => '110 540 380 150') + `<div class="note gray"><span>◦</span><span>Aluminium bases are die-cast in-house tooling at our partner foundry 18 km away; polishing and coating are done on our line.</span></div>`;
+  V.caster = () => optList('caster', S.CASTERS, () => '262 628 76 66') + (st.caster === 'C4' ? `<div class="note gray"><span>◦</span><span>Glides lower the seat by about 35 mm. Recommended for conference rooms with hard floors.</span></div>` : '');
+
+  V.logo = () => {
+    const m = M();
+    const placeBack = m.back === 'mesh' ? 'Lumbar pad' : 'Back panel';
+    const cur = st.logo
+      ? `<div class="logo-cur"><div class="pv"><img src="${st.logo}" alt="Uploaded logo"></div><div><b>${st.logoName || 'logo'}</b><span>Previewing on the chair</span></div><button class="linkbtn" id="logo-rm">Remove</button></div>`
+      : `<label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2C5641" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <b>Drop your logo here, or browse</b><span>PNG, SVG or JPG · transparent PNG works best · stays on your device</span></label>
+         <div style="margin-top:10px;font-size:13px;color:var(--muted)">No file handy? <button class="linkbtn" id="sample-logo">Use a sample logo</button></div>`;
+    const pos = [['back', placeBack, true], ['head', 'Headrest', m.head], ['carton', 'Carton & manual only', true]];
+    const meth = Object.entries(S.LOGO_METHODS);
+    return `<div class="glabel">Logo file</div>${cur}
+      <div class="glabel">Placement</div><div class="pills">${pos.map(([v, t, ok]) => `<button data-k="logoPos" data-v="${v}" class="${st.logoPos === v ? 'on' : ''}" ${ok ? '' : 'disabled title="Not available on this model"'}>${t}</button>`).join('')}</div>
+      <div class="glabel">Method</div><div class="opts">${meth.map(([k, o]) => {
+        const dis = k === 'E' && !embroideryOK();
+        return `<button class="opt ${st.logoMethod === k ? 'on' : ''}" data-k="logoMethod" data-v="${k}" ${dis ? 'disabled' : ''} style="grid-template-columns:1fr auto"><div><b>${o.name}</b><span class="s">${o.sub}${dis ? ' — not available on mesh or plastic parts' : ''}${k === 'B' ? ' · MOQ 200' : ''}</span></div><span class="pr">+$${o.price.toFixed(2)}</span></button>`;
+      }).join('')}</div>
+      ${st.logoMethod === 'P' ? `<div class="glabel">Print colour</div><div class="pills">${[['orig', 'As uploaded'], ['white', 'White'], ['black', 'Black']].map(([v, t]) => `<button data-k="logoTone" data-v="${v}" class="${st.logoTone === v ? 'on' : ''}">${t}</button>`).join('')}</div>` : ''}
+      <div class="note gray"><span>◦</span><span>Logo is optional. Skip this step and we'll ship unbranded, or brand only the carton.</span></div>`;
+  };
+
+  V.qty = () => {
+    const c = S.calc(st), m = M();
+    const regions = {};
+    S.PORTS.forEach(p => (regions[p.region] = regions[p.region] || []).push(p));
+    const boxes = c.boxes.length
+      ? c.boxes.slice(0, 14).map(b => `<span class="box" title="${b.t}" style="${b.t === '20GP' ? 'width:46px' : ''}"><i style="width:${Math.round(b.f * 100)}%"></i></span>`).join('')
+      : `<span class="box" style="width:46px;border-style:dashed"><i style="width:${Math.round(c.fill / 0.35 * 100)}%"></i></span>`;
+    return `<div class="glabel">Quantity<span>MOQ ${c.moq} for this spec</span></div>
+      <div class="qty ${c.valid ? '' : 'bad'}"><button data-q="-50" aria-label="Decrease">−</button><input id="qty" inputmode="numeric" value="${st.qty}"><button data-q="50" aria-label="Increase">+</button></div>
+      <input type="range" id="qr" min="100" max="5000" step="50" value="${Math.min(5000, Math.max(100, st.qty))}"><div class="rng-l"><span>100</span><span>1,000</span><span>2,500</span><span>5,000</span></div>
+      <div class="pills" style="margin-top:12px">${[100, 300, 500, 1000, 2000].map(v => `<button data-qv="${v}" class="${+st.qty === v ? 'on' : ''}">${v.toLocaleString('en-US')}</button>`).join('')}</div>
+      ${c.valid ? '' : `<div class="note"><span>!</span><span>Below the MOQ of ${c.moq} for this spec. ${c.notes.join('. ')}.</span></div>`}
+      <div class="ctr"><div class="row"><span>Container plan · ${m.per40} pcs per 40HQ (KD)</span><b>${c.container}</b></div><div class="boxes">${boxes}</div></div>
+      <div class="glabel">Destination port</div>
+      <select class="sel" id="port">${Object.entries(regions).map(([r, ps]) => `<optgroup label="${r}">${ps.map(p => `<option value="${p.id}" ${st.port === p.id ? 'selected' : ''}>${p.name}, ${p.c} · ~${p.t} days at sea</option>`).join('')}</optgroup>`).join('')}</select>
+      <div class="pills" style="margin-top:10px">${['FOB', 'CIF', 'DDP'].map(v => `<button data-k="inc" data-v="${v}" class="${st.inc === v ? 'on' : ''}">${v === 'FOB' ? 'FOB Ningbo' : v}</button>`).join('')}</div>
+      <div class="glabel">Estimated dates<span>if you confirm today</span></div>
+      <div class="tline">
+        <div><span>Samples ship (express)</span><b>${S.fmtShort(c.sample)}</b></div>
+        <div><span>Sample sign-off, bulk starts</span><b>${S.fmtShort(c.bulkStart)}</b></div>
+        <div><span>Bulk complete · ${c.lead[0]}–${c.lead[1]} days</span><b>${S.fmtShort(c.bulkEnd)}</b></div>
+        <div><span>ETD Ningbo</span><b>${S.fmtShort(c.etd)}</b></div>
+        <div class="k"><span>ETA ${c.port.name}</span><b>${S.fmtDate(c.eta)}</b></div>
+      </div>
+      ${c.holiday ? `<div class="note"><span>!</span><span><b>Spring Festival.</b> Our factory closes 30 Jan – 20 Feb 2027. Dates above already include the 22-day shutdown — confirm before 10 Jan to load before the holiday on smaller orders.</span></div>` : ''}`;
+  };
+
+  V.sum = () => {
+    const c = S.calc(st), m = M();
+    const logoTxt = st.logo ? S.LOGO_METHODS[st.logoMethod].name + ' · ' + ({ back: m.back === 'mesh' ? 'lumbar pad' : 'back panel', head: 'headrest', carton: 'carton only' })[st.logoPos] : 'No logo';
+    const rows = [
+      ['Model', m.name + ' · ' + m.series, 0], ['Back', S.color(st.mesh).name + ' ' + (m.back === 'mesh' ? 'mesh ' : 'fabric ') + st.mesh, 1], ['Seat', S.color(st.seat).name + ' fabric ' + st.seat.replace('M', 'F'), 1],
+      ['Frame', S.FRAMES[st.frame].name, 1], ['Armrests', S.ARMS[st.arm].name, 2], ['Base', S.BASES[st.base].name, 3], ['Casters', S.CASTERS[st.caster].name, 4], ['Logo', logoTxt, 5],
+      ['Quantity', (+st.qty).toLocaleString('en-US') + ' chairs · ' + c.container, 6], ['Port', st.inc + ' · ' + c.port.name, 6]
+    ];
+    const certs = ['BIFMA X5.1', 'EN 1335', 'FSC', 'ISO 9001', '3rd-party inspection'];
+    return `<div class="sum">${rows.map(r => `<div class="r"><span>${r[0]}</span><b>${r[1]}</b><button data-go="${r[2]}">Edit</button></div>`).join('')}</div>
+      <div class="bigcode"><small>Spec code</small><div>${S.code(st)}</div></div>
+      <div class="kpis"><div><small>MOQ</small><b>${c.moq}</b></div><div><small>Bulk lead</small><b>${c.lead[0]}–${c.lead[1]} d</b></div><div><small>FOB / chair</small><b>${money(c.price[0])}–${c.price[1]}</b></div></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Indicative price for planning only. Your firm quote includes freight options and test report references.</p>
+      <div class="meter"><div class="t"><span>Brief completeness</span><span id="mt-v">0%</span></div><div class="bar"><i id="mt-b"></i></div><p id="mt-p"></p></div>
+      <form id="inq" novalidate>
+        <div class="frow"><div class="fld"><label>Full name <i>*</i></label><input name="name" autocomplete="name" value="${form.name}"></div><div class="fld"><label>Company <i>*</i></label><input name="company" autocomplete="organization" value="${form.company}"></div></div>
+        <div class="frow"><div class="fld"><label>Work email <i>*</i></label><input name="email" type="email" autocomplete="email" value="${form.email}"></div>
+          <div class="fld"><label>You are a… <i>*</i></label><select name="type">${['', 'Distributor / dealer', 'Furniture brand', 'Fit-out contractor', 'E-commerce seller', 'Corporate end user'].map(o => `<option ${form.type === o ? 'selected' : ''} value="${o}">${o || 'Select…'}</option>`).join('')}</select></div></div>
+        <div class="frow"><div class="fld"><label>Target price (USD / chair)</label><input name="price" inputmode="decimal" placeholder="e.g. 85" value="${form.price}"></div><div class="fld"><label>Needed at port by</label><input name="date" type="date" value="${form.date}"></div></div>
+        <div class="fld"><label>Certification documents needed</label><div class="pills" id="certs">${certs.map(x => `<button type="button" class="${form.certs.includes(x) ? 'on' : ''}">${x}</button>`).join('')}</div></div>
+        <div class="fld"><label>Notes</label><textarea name="notes" placeholder="Packaging, labels, tender requirements…">${form.notes}</textarea></div>
+      </form>`;
+  };
+
+  function completeness() {
+    const c = S.calc(st);
+    const items = [
+      [true, 'spec'], [c.valid, 'quantity at MOQ'], [!!st.port, 'port'],
+      [form.name.trim().length > 1, 'name'], [form.company.trim().length > 1, 'company'], [/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(form.email), 'work email'], [!!form.type, 'business type'],
+      [!!form.price.trim(), 'target price'], [!!form.date, 'delivery date'], [form.certs.length > 0, 'certificates']
+    ];
+    const done = items.filter(i => i[0]).length, pct = Math.round(done / items.length * 100);
+    const miss = items.filter(i => !i[0]).map(i => i[1]);
+    return { pct, miss, required: c.valid && items.slice(3, 7).every(i => i[0]) };
+  }
+  function renderMeter() {
+    const el = $('#mt-v'); if (!el) return;
+    const r = completeness();
+    el.textContent = r.pct + '%'; $('#mt-b').style.width = r.pct + '%';
+    $('#mt-p').textContent = r.pct === 100 ? 'Complete. We can send a firm quote without a single follow-up email.' : 'Add ' + r.miss.slice(0, 3).join(', ') + (r.miss.length > 3 ? '…' : '') + ' to get a firm quote instead of a range.';
+    $('#next').textContent = 'Submit inquiry';
+  }
+
+  /* ---------- render panel ---------- */
+  function renderStepper() {
+    $('#stepper').innerHTML = STEPS.map((s, i) => `<button class="${i === step ? 'on' : (visited.has(i) ? 'done' : '')}" data-go="${i}"><span>0${i + 1}</span>${s.t}</button>`).join('');
+  }
+  function renderPanel(keepScroll) {
+    const s = STEPS[step];
+    const y = $('#pbody').scrollTop;
+    $('#pbody').innerHTML = `<div class="ptitle"><h2>${s.h}</h2><small>Step ${step + 1} of ${STEPS.length}</small></div><p class="pdesc">${s.d}</p>` + V[s.id]();
+    if (keepScroll) $('#pbody').scrollTop = y; else $('#pbody').scrollTop = 0;
+    $('#back').disabled = step === 0;
+    $('#next').innerHTML = step === STEPS.length - 1 ? 'Submit inquiry' : 'Next: ' + STEPS[step + 1].h + ' <span class="arr">→</span>';
+    renderStepper();
+    bindStep();
+    if (s.id === 'sum') renderMeter();
+  }
+  function go(i) {
+    step = Math.max(0, Math.min(STEPS.length - 1, i));
+    visited.add(step);
+    renderPanel();
+    drawChair('logo');
+    if (isMobile()) scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const NAMES = { mesh: v => 'Back → ' + S.color(v).name, seat: v => 'Seat → ' + S.color(v).name, frame: v => 'Frame → ' + S.FRAMES[v].name, arm: v => 'Armrests → ' + S.ARMS[v].name, base: v => 'Base → ' + S.BASES[v].name, caster: v => (v === 'C4' ? 'Glides' : 'Casters → ' + S.CASTERS[v].name), model: v => 'Model → ' + S.MODELS[v].name, logoMethod: v => 'Logo → ' + S.LOGO_METHODS[v].name };
+  function set(k, v) {
+    if (st[k] === v) return;
+    if (k === 'model') { Object.assign(st, S.MODELS[v].d, { model: v }); st.match = 0; }
+    else st[k] = v;
+    sanitize();
+    drawChair(k);
+    renderStage();
+    renderPanel(true);
+    if (NAMES[k]) toast('<b>Updated</b> · ' + NAMES[k](v));
+    persist();
+  }
+
+  function bindStep() {
+    const m = $('#match');
+    if (m) m.onchange = () => { st.match = m.checked ? 1 : 0; if (m.checked) st.seat = st.mesh; drawChair('seat'); renderStage(); renderPanel(true); };
+    const qi = $('#qty'), qr = $('#qr');
+    const setQty = (v, rerender) => { st.qty = Math.max(0, Math.round(+v || 0)); renderStage(); if (rerender) renderPanel(true); persist(); };
+    if (qi) {
+      qi.oninput = () => { qi.value = qi.value.replace(/[^\d]/g, ''); };
+      qi.onchange = () => setQty(qi.value, true);
+      qr.oninput = () => { qi.value = qr.value; st.qty = +qr.value; renderStage(); };
+      qr.onchange = () => setQty(qr.value, true);
+      $('#port').onchange = e => { st.port = e.target.value; renderPanel(true); persist(); };
+    }
+    const file = $('#file'), drop = $('#drop');
+    if (file) {
+      file.onchange = () => file.files[0] && readLogo(file.files[0]);
+      ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+      ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+      drop.addEventListener('drop', e => e.dataTransfer.files[0] && readLogo(e.dataTransfer.files[0]));
+      $('#sample-logo').onclick = e => { e.preventDefault(); setLogo(SAMPLE, 'ostra-wordmark.svg'); };
+    }
+    const rm = $('#logo-rm'); if (rm) rm.onclick = () => { st.logo = null; st.logoName = ''; drawChair('logo'); renderStage(); renderPanel(true); persist(); };
+    const inq = $('#inq');
+    if (inq) {
+      inq.addEventListener('input', e => { if (e.target.name) { form[e.target.name] = e.target.value; e.target.closest('.fld').classList.remove('err'); renderMeter(); } });
+      inq.addEventListener('change', e => { if (e.target.name) { form[e.target.name] = e.target.value; renderMeter(); } });
+      $$('#certs button').forEach(b => b.onclick = () => { b.classList.toggle('on'); const t = b.textContent; form.certs = b.classList.contains('on') ? form.certs.concat(t) : form.certs.filter(x => x !== t); renderMeter(); });
+    }
+  }
+
+  const SAMPLE = S.SAMPLE_LOGO;
+  function setLogo(url, name) { st.logo = url; st.logoName = name; if (st.logoPos === 'carton') st.logoPos = 'back'; drawChair('logo'); renderStage(); renderPanel(true); toast('<b>Logo placed</b> · ' + name); persist(); }
+  function readLogo(f) {
+    if (!/^image\//.test(f.type)) { toast('Please choose an image file'); return; }
+    if (f.size > 4 * 1024 * 1024) { toast('Max file size is 4 MB'); return; }
+    const r = new FileReader(); r.onload = () => setLogo(r.result, f.name); r.readAsDataURL(f);
+  }
+
+  /* panel delegation */
+  $('#pbody').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (b && !b.disabled) { e.preventDefault(); set(b.dataset.k, b.dataset.v); return; }
+    const g = e.target.closest('[data-go]'); if (g) { go(+g.dataset.go); return; }
+    const qb = e.target.closest('[data-q]'); if (qb) { st.qty = Math.max(0, (+st.qty || 0) + +qb.dataset.q); renderStage(); renderPanel(true); persist(); return; }
+    const qv = e.target.closest('[data-qv]'); if (qv) { st.qty = +qv.dataset.qv; renderStage(); renderPanel(true); persist(); }
+  });
+  $('#stepper').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+  $('#back').onclick = () => go(step - 1);
+  $('#jump-sum').onclick = () => go(STEPS.length - 1);
+  $('#next').onclick = () => {
+    if (step < STEPS.length - 1) return go(step + 1);
+    submit();
+  };
+
+  function persist() {
+    history.replaceState(null, '', location.pathname + location.search + '#' + S.encode(Object.assign({}, st, { logoName: '' })));
+  }
+
+  /* ---------- submit ---------- */
+  function submit() {
+    const inq = $('#inq'); const c = S.calc(st);
+    const need = { name: v => v.trim().length > 1, company: v => v.trim().length > 1, email: v => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v), type: v => !!v };
+    let bad = null;
+    Object.keys(need).forEach(n => { const el = inq.elements[n]; const ok = need[n](el.value); el.closest('.fld').classList.toggle('err', !ok); if (!ok && !bad) bad = el; });
+    if (!c.valid) { toast('Quantity is below the MOQ of ' + c.moq); go(6); return; }
+    if (bad) { bad.focus(); bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast('Please complete the required fields'); return; }
+    const now = new Date(), anji = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000), h = anji.getHours();
+    const ref = 'SC' + anji.toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+    const record = { cfg: Object.assign({}, st), form: Object.assign({}, form), ref, at: now.toISOString() };
+    try { localStorage.setItem('sitco-spec', JSON.stringify(record)); } catch (err) { record.cfg.logo = null; try { localStorage.setItem('sitco-spec', JSON.stringify(record)); } catch (e2) {} }
+    const night = h < 8 || h >= 20;
+    $('#m-p').innerHTML = night
+      ? `It's <b>${anji.toTimeString().slice(0, 5)}</b> in Anji, so our team is offline — but your spec sheet has already been emailed to <b>${form.email}</b>. A firm quote will follow after 08:00 Anji time.`
+      : `Our export desk is online now (Anji ${anji.toTimeString().slice(0, 5)}). Your spec sheet has been emailed to <b>${form.email}</b>; expect a firm quote within a few hours.`;
+    $('#m-subj').textContent = `[${ref}] Spec sheet ${S.code(st)} · ${(+st.qty).toLocaleString('en-US')} pcs`;
+    $('#m-body').textContent = `Hi ${form.name.split(' ')[0]}, thanks for configuring the ${M().name}. Attached is your spec sheet with MOQ ${c.moq}, bulk lead time ${c.lead[0]}–${c.lead[1]} days and ETA ${c.port.name} around ${S.fmtDate(c.eta)}.`;
+    $('#m-att').textContent = `SITCO_${S.code(st)}.pdf`;
+    $('#m-spec').href = 'spec.html#' + S.encode(st) + '&ref=' + ref;
+    $('#modal').classList.add('on');
+  }
+  $('#m-close').onclick = () => { $('#modal').classList.remove('on'); go(0); };
+
+  /* share */
+  function copy(text, msg) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(msg), () => toast(msg)); }
+  $('#share').onclick = () => copy(location.href, '<b>Link copied</b> · send it to your team');
+  $('#copy-code').onclick = () => copy(S.code(st), '<b>Copied</b> · ' + S.code(st));
+
+  /* init */
+  sanitize();
+  drawChair();
+  renderStage();
+  renderPanel();
+  persist();
+  // intro sway
+  setTimeout(() => { rig.rotate(2, -14); setTimeout(() => rig.rotate(0, 0), 900); }, 200);
+
+  // demo hooks for screenshots / video
+  window.__cfg = { set, go, setExplode, setLogo: () => setLogo(SAMPLE, 'ostra-wordmark.svg'), st, form, renderPanel, rig };
+})();
+</script>
+</body>
+</html>

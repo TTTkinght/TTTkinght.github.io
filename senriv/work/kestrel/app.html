@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel EMS 老板端 · 衡峰能源</title>
+<link rel="stylesheet" href="assets/kestrel.css">
+<style>
+.top { background: var(--ink); color: #fff; padding: 80px 0 0; overflow: hidden; position: relative; }
+.top::before { content: ""; position: absolute; left: 50%; top: 320px; width: 1500px; height: 900px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,154,31,.14), rgba(83,97,255,.06) 55%, transparent); pointer-events: none; }
+.top .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; position: relative; }
+.top h1 { font-size: 52px; line-height: 1.15; font-weight: 700; margin-top: 18px; letter-spacing: -.01em; }
+.top h1 em { font-style: normal; color: var(--amber); }
+.top .sub { color: rgba(255,255,255,.62); font-size: 17px; max-width: 520px; }
+.top .meta { display: flex; gap: 26px; margin-top: 20px; font-size: 13px; color: rgba(255,255,255,.5); flex-wrap: wrap; }
+.top .meta b { color: #fff; font-family: var(--fd); font-weight: 500; margin-right: 6px; }
+
+.rail { display: flex; gap: 20px; justify-content: center; padding: 64px 0 70px; position: relative; }
+.shot { flex: none; display: flex; flex-direction: column; align-items: center; }
+.cap { width: 272px; margin-top: 22px; }
+.cap .n { font-family: var(--fd); font-size: 12px; color: var(--amber); letter-spacing: .1em; }
+.cap b { display: block; font-size: 16px; margin-top: 4px; }
+.cap p { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 4px; line-height: 1.55; }
+
+/* phone */
+.phone { width: 272px; height: 580px; border-radius: 46px; background: #07080A; padding: 9px; box-shadow: 0 0 0 1.5px #2B3038, 0 40px 80px -30px rgba(0,0,0,.9); position: relative; flex: none; }
+.scr { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #F4F3EF; color: var(--text); position: relative; font-size: 12px; line-height: 1.45; display: flex; flex-direction: column; }
+.sb { height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 26px; font-family: var(--fd); font-weight: 600; font-size: 12.5px; position: relative; }
+.sb::after { content: ""; position: absolute; left: 50%; top: 9px; width: 78px; height: 22px; border-radius: 12px; background: #07080A; transform: translateX(-50%); }
+.sb .ic { display: flex; gap: 4px; align-items: center; }
+.sb .ic i { display: block; background: currentColor; border-radius: 1px; }
+.sb .bat { width: 20px; height: 10px; border: 1.2px solid currentColor; border-radius: 3px; position: relative; opacity: .9; }
+.sb .bat::after { content: ""; position: absolute; inset: 1.5px 4px 1.5px 1.5px; background: currentColor; border-radius: 1px; }
+.body { flex: 1; overflow: hidden; padding: 4px 14px 0; }
+.tabs { height: 58px; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E3E1DA; background: rgba(250,249,246,.96); padding-bottom: 8px; }
+.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 9.5px; color: #9A9CA0; }
+.tabs a svg { width: 19px; height: 19px; }
+.tabs a.on { color: var(--text); font-weight: 600; }
+.tabs a.on svg { color: var(--amber-d); }
+.hd { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.hd h3 { font-size: 19px; font-weight: 700; }
+.hd .sm { font-size: 11px; color: var(--muted); }
+.site { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.site::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.c { background: #fff; border-radius: 16px; padding: 12px 13px; margin-top: 10px; }
+.c.dk { background: var(--ink); color: #fff; }
+.lb { font-size: 11px; color: var(--muted); }
+.c.dk .lb { color: rgba(255,255,255,.55); }
+.big { font-family: var(--fd); font-weight: 600; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin-top: 2px; }
+.big small { font-size: 18px; margin-right: 1px; }
+.up { font-size: 10.5px; color: var(--ok); font-weight: 600; }
+.c.dk .up { color: #7EE2B4; }
+.split { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
+.split > div + div { padding-left: 12px; border-left: 1px solid rgba(255,255,255,.1); }
+.split .v { font-family: var(--fd); font-size: 17px; font-weight: 600; }
+.bars7 { display: flex; gap: 7px; align-items: flex-end; height: 58px; margin-top: 10px; }
+.bars7 div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.bars7 i { width: 100%; background: #E4E1DA; border-radius: 4px; display: block; }
+.bars7 .on i { background: var(--amber); }
+.bars7 span { font-size: 9px; color: #9A9CA0; font-family: var(--fd); }
+.bars7 .on span { color: var(--text); font-weight: 600; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tl { position: relative; height: 18px; border-radius: 6px; background: #ECEAE4; margin-top: 8px; overflow: hidden; }
+.tl i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.tl i.c1 { background: var(--indigo); } .tl i.d1 { background: var(--amber); }
+.tl .now { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); border-radius: 1px; }
+.tlx { display: flex; justify-content: space-between; font-size: 8.5px; color: #9A9CA0; font-family: var(--fd); margin-top: 3px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+.pill.ok { background: #E3F4EC; color: #1C7A53; }
+.pill.am { background: var(--amber-soft); color: var(--amber-d); }
+.pill.in { background: var(--indigo-soft); color: var(--indigo-d); }
+.pill.gr { background: #EEECE7; color: #6a6c70; }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); background: #E9E7E1; border-radius: 9px; padding: 2px; margin-top: 10px; }
+.seg3 span { text-align: center; font-size: 11px; padding: 4px 0; border-radius: 7px; color: var(--muted); }
+.seg3 span.on { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.ring { width: 92px; height: 92px; position: relative; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .t { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring .t b { font-family: var(--fd); font-size: 22px; font-weight: 600; display: block; line-height: 1; }
+.ring .t span { font-size: 9.5px; color: var(--muted); }
+.li { display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #EFEDE8; }
+.li:first-child { border-top: 0; }
+.li .dot { width: 8px; height: 8px; border-radius: 2px; }
+.li b { font-size: 11.5px; display: block; font-weight: 600; }
+.li span { font-size: 10px; color: var(--muted); }
+.li .r { text-align: right; font-family: var(--fd); font-size: 12px; font-weight: 600; }
+.li .r small { display: block; font-size: 9.5px; color: var(--muted); font-weight: 400; font-family: var(--fb); }
+.banner { display: flex; gap: 8px; align-items: center; background: #E3F4EC; color: #155E40; border-radius: 12px; padding: 9px 11px; margin-top: 10px; font-size: 11.5px; font-weight: 600; }
+.banner::before { content: "✓"; width: 18px; height: 18px; border-radius: 50%; background: #2A9D6E; color: #fff; display: grid; place-items: center; font-size: 10px; flex: none; }
+.alert { border-left: 3px solid var(--amber); }
+.alert h4 { font-size: 13.5px; margin-top: 6px; }
+.alert .q { font-size: 10px; color: var(--muted); margin-top: 8px; }
+.alert .a { font-size: 11.5px; margin-top: 1px; }
+.btnp { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--ink); color: #fff; margin-top: 10px; }
+.btnp.am { background: var(--amber); color: #1a1206; }
+.btnp.ln { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px #DDDAD3; }
+.cab { display: grid; grid-template-columns: 34px 1fr auto; gap: 9px; align-items: center; padding: 8px 0; border-top: 1px solid #EFEDE8; }
+.cab:first-of-type { border-top: 0; }
+.cab .ico { width: 34px; height: 40px; border-radius: 6px; background: #2A2F37; position: relative; }
+.cab .ico::after { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: var(--amber); border-radius: 2px; }
+.cab b { font-size: 12px; }
+.cab span { font-size: 10px; color: var(--muted); display: block; }
+.prog { height: 6px; border-radius: 3px; background: #E9E7E1; overflow: hidden; margin-top: 6px; }
+.prog i { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+.chk { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 0; border-top: 1px solid #EFEDE8; }
+.chk:first-child { border-top: 0; }
+.chk span:last-child { color: var(--ok); font-weight: 600; }
+.chk span.w { color: var(--amber-d) !important; }
+.sharebar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 10px; }
+.sharebar i:first-child { background: var(--amber); width: 20%; }
+.sharebar i:last-child { background: #3A404A; flex: 1; }
+
+/* compare */
+.cmp { padding: 110px 0 100px; }
+.cmp h2 { font-size: 44px; line-height: 1.2; margin-top: 16px; font-weight: 700; letter-spacing: -.01em; }
+.cmp .lede { color: var(--muted); font-size: 17px; max-width: 640px; margin-top: 14px; }
+.cgrid { display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 40px; align-items: center; margin-top: 56px; }
+.side { display: flex; flex-direction: column; align-items: center; }
+.side .who { font-size: 13px; color: var(--muted); margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+.side .who b { color: var(--text); font-size: 15px; }
+.mapl { list-style: none; display: grid; gap: 10px; }
+.mapl li { display: grid; grid-template-columns: 30px 1fr 22px 1fr; gap: 12px; align-items: center; background: var(--card); border-radius: 14px; padding: 14px 16px; cursor: pointer; border: 1px solid transparent; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.mapl li:hover, .mapl li.on { border-color: var(--ink); box-shadow: 0 14px 30px -20px rgba(0,0,0,.35); transform: translateX(2px); }
+.mapl .no { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--fd); font-size: 12px; display: grid; place-items: center; font-weight: 600; }
+.mapl .en { font-family: var(--fd); font-size: 12px; color: #4b4e54; line-height: 1.5; }
+.mapl .ar { color: var(--amber-d); font-family: var(--fd); text-align: center; }
+.mapl .bo { font-size: 14px; font-weight: 600; line-height: 1.45; }
+.mapl .why { grid-column: 2 / -1; font-size: 12px; color: var(--muted); display: none; padding-top: 2px; }
+.mapl li.on .why { display: block; }
+.mk { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--fd); font-size: 10.5px; font-weight: 600; display: grid; place-items: center; z-index: 5; box-shadow: 0 0 0 2px #fff; transition: transform .2s, background .2s; }
+.eng .mk { background: #fff; color: var(--ink); box-shadow: 0 0 0 2px #0F1318; }
+.mk.on { background: var(--amber); color: #1a1206; transform: scale(1.35); }
+.hl { position: absolute; border-radius: 10px; border: 2px solid var(--amber); pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 4; }
+.hl.on { opacity: 1; }
+
+/* engineer phone */
+.eng .scr { background: #0F1318; color: #C5CDD6; font-family: var(--fd); }
+.eng .sb { color: #fff; }
+.eng .body { padding: 2px 12px 0; }
+.etabs { display: flex; gap: 12px; font-size: 11px; color: #6F7A86; border-bottom: 1px solid #222832; padding-bottom: 6px; margin-top: 6px; }
+.etabs b { color: #fff; font-weight: 600; border-bottom: 2px solid #5361FF; padding-bottom: 5px; margin-bottom: -7px; }
+.eg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #222832; border: 1px solid #222832; border-radius: 6px; overflow: hidden; margin-top: 8px; }
+.eg div { background: #141920; padding: 5px 6px; }
+.eg span { display: block; font-size: 8.5px; color: #6F7A86; }
+.eg b { font-size: 11.5px; color: #E6EBF0; font-weight: 500; }
+.echart { background: #141920; border: 1px solid #222832; border-radius: 6px; margin-top: 8px; padding: 6px; }
+.echart .t { display: flex; justify-content: space-between; font-size: 8.5px; color: #6F7A86; }
+.elog { margin-top: 8px; font-size: 9px; line-height: 1.7; color: #8A96A3; background: #141920; border: 1px solid #222832; border-radius: 6px; padding: 6px 7px; }
+.elog .w { color: #FFB54D; }
+table.et { width: 100%; border-collapse: collapse; font-size: 8.5px; margin-top: 8px; table-layout: fixed; }
+.et th { color: #6F7A86; font-weight: 500; text-align: right; padding: 3px 2px; border-bottom: 1px solid #222832; }
+.et td { text-align: right; padding: 3px 2px; color: #C5CDD6; border-bottom: 1px solid #1A2028; }
+.et th:first-child, .et td:first-child { text-align: left; }
+
+.princ { background: var(--paper-2); padding: 90px 0 100px; }
+.pgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.pc { background: var(--card); border-radius: 20px; padding: 28px 28px 26px; }
+.pc .n { font-family: var(--fd); font-size: 13px; color: var(--amber-d); font-weight: 600; }
+.pc h3 { font-size: 21px; margin-top: 10px; line-height: 1.35; }
+.pc p { font-size: 14.5px; color: var(--muted); margin-top: 10px; }
+.pc .ex { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; display: grid; gap: 6px; }
+.pc .ex s { color: #9a9ca0; }
+.pc .ex b { font-weight: 600; }
+
+footer { background: var(--ink); color: rgba(255,255,255,.55); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 30px; padding-bottom: 30px; font-size: 13px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 22px; }
+
+@media (max-width: 1560px) { .rail .shot { zoom: .9; } }
+@media (max-width: 1300px) {
+  .rail { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-left: 32px; padding-right: 32px; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .shot { scroll-snap-align: center; }
+}
+@media (max-width: 1100px) {
+  .cgrid { grid-template-columns: 1fr 1fr; }
+  .mapl { grid-column: 1 / -1; order: 3; }
+}
+@media (max-width: 900px) {
+  .top { padding-top: 40px; }
+  .top .intro { grid-template-columns: 1fr; gap: 18px; }
+  .top h1 { font-size: 30px; }
+  .top .sub { font-size: 15px; }
+  .rail { padding: 40px 20px 50px; gap: 14px; }
+  .cmp { padding: 64px 0; }
+  .cmp h2 { font-size: 30px; }
+  .cmp .lede { font-size: 15px; }
+  .cgrid { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
+  .mapl { order: 0; }
+  .mapl li { grid-template-columns: 26px 1fr; gap: 6px 10px; }
+  .mapl .ar { display: none; }
+  .mapl .bo { grid-column: 2; }
+  .mapl .why { grid-column: 2; }
+  .princ { padding: 60px 0; }
+  .pgrid3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="wm" href="index.html" aria-label="衡峰能源 Kestrel">
+      <svg class="mk0" viewBox="0 0 32 32" style="width:28px;height:28px"><rect width="32" height="32" rx="8" fill="#20252D"/><path d="M17 15.2h9.6l-2.7-7h-4.2z" fill="#FF9A1F"/><path d="M5.4 16.8H15l-2.7 7H8.1z" fill="#5361FF"/><rect x="4" y="15.2" width="24" height="1.6" rx=".8" fill="#fff"/></svg>
+      <span class="wt">KESTREL</span><span class="wc">衡峰能源</span>
+    </a>
+    <nav class="links">
+      <a href="index.html#products">产品</a><a href="index.html#industries">行业方案</a><a href="index.html#modes">合同能源管理</a><a href="index.html#safety">认证与安全</a><a href="index.html#cases">案例</a><a href="app.html" class="on">EMS 老板端</a>
+    </nav>
+    <div class="right">
+      <span class="lang"><b>中</b> / EN</span>
+      <a class="btn amber sm" href="calculator.html">算算我家工厂</a>
+    </div>
+  </div>
+</header>
+
+<section class="top dark">
+  <div class="wrap intro">
+    <div>
+      <div class="eyebrow">Kestrel Cloud EMS · 老板端</div>
+      <h1>老板不看电压电流，<br>他只想知道<em>今天赚了多少</em></h1>
+    </div>
+    <div>
+      <p class="sub">同一套 EMS 数据，给运维工程师的是曲线和告警码，给工厂老板的是五个问题的答案：省了多少、什么时候在干活、要不要我管、设备还好吗、这个月分多少。</p>
+      <div class="meta"><span><b>小程序 + App</b>双端</span><span><b>15</b>页</span><span><b>5</b>个核心屏</span></div>
+    </div>
+  </div>
+
+  <div class="rail" id="rail">
+    <!-- 01 收益日报 -->
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="row" style="margin-top:2px"><span class="site">昆山精工五金 · 4 台 C261</span><span class="sm" style="font-size:11px;color:var(--muted)">12月20日 ›</span></div>
+          <div class="hd" style="margin-top:2px"><h3>早上好，陈总</h3></div>
+          <div class="c dk">
+            <div class="lb">昨天储能柜帮你省了</div>
+            <div class="big num"><small>¥</small>1,046</div>
+            <div class="up">比上周同日多省 ¥38</div>
+            <div class="split">
+              <div><div class="lb">你的分成 20%</div><div class="v">¥209</div></div>
+              <div><div class="lb">本月已省</div><div class="v">¥19,284</div></div>
+            </div>
+          </div>
+          <div class="c">
+            <div class="row"><b style="font-size:12.5px">最近 7 天</b><span class="lb">单位：元</span></div>
+            <div class="bars7">
+              <div><i style="height:82%"></i><span>14</span></div><div><i style="height:96%"></i><span>15</span></div><div><i style="height:94%"></i><span>16</span></div><div><i style="height:97%"></i><span>17</span></div><div><i style="height:95%"></i><span>18</span></div><div><i style="height:62%"></i><span>19</span></div><div class="on"><i style="height:98%"></i><span>20</span></div>
+            </div>
+          </div>
+          <div class="c">
+            <div class="row"><b style="font-size:12.5px">今天的计划</b><span class="pill in">两充两放</span></div>
+            <div class="tl"><i class="c1" style="left:0;width:16.7%"></i><i class="d1" style="left:33.3%;width:8.3%"></i><i class="c1" style="left:45.8%;width:25%"></i><i class="d1" style="left:70.8%;width:8.3%"></i><span class="now" style="left:40.4%"></span></div>
+            <div class="tlx"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+            <div class="lb" style="margin-top:6px">预计再省 <b style="color:var(--text)">¥1,050</b>，不需要任何操作</div>
+          </div>
+        </div>
+        <div class="tabs">
+          <a class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-5 7 5v8H3z"/></svg>收益</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>充放电</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M10 6v8"/></svg>设备</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M8 7h4M8 10h4"/></svg>账单</a>
+        </div>
+      </div></div>
+      <div class="cap"><div class="n">01</div><b>收益日报</b><p>打开第一屏就是钱。昨天省了多少、你分多少、本月累计，今天的计划一行说清。</p></div>
+    </div>
+
+    <!-- 02 充放电一览 -->
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>14:26</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><h3>充放电</h3><span class="site">实时</span></div>
+          <div class="seg3"><span class="on">今天</span><span>昨天</span><span>本月</span></div>
+          <div class="c" style="display:flex;gap:12px;align-items:center;padding:10px 12px">
+            <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#ECEAE4" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#5361FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="62.3 100.5"/></svg><div class="t"><div><b>62%</b><span>当前电量</span></div></div></div>
+            <div>
+              <span class="pill in">正在充电</span>
+              <div style="font-size:12px;font-weight:600;margin-top:6px;line-height:1.45">平段 0.64 元/度<br>17:00 开始放电</div>
+              <div class="lb" style="margin-top:3px">预计 16:40 充满</div>
+            </div>
+          </div>
+          <div class="c">
+            <div class="row"><b style="font-size:12.5px">今天 24 小时</b><span class="lb">苏州电价时段</span></div>
+            <div style="display:grid;grid-template-columns:repeat(24,1fr);gap:1.5px;margin-top:8px">
+              <i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-v" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-p" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i><i class="pd-f" style="height:5px;border-radius:2px"></i>
+            </div>
+            <div class="tl" style="height:22px"><i class="c1" style="left:0;width:16.7%;opacity:.45"></i><i class="d1" style="left:33.3%;width:8.3%;opacity:.45"></i><i class="c1" style="left:45.8%;width:14.6%"></i><i class="c1" style="left:60.4%;width:10.4%;opacity:.25"></i><i class="d1" style="left:70.8%;width:8.3%;opacity:.25"></i><span class="now" style="left:60.2%"></span></div>
+            <div class="tlx"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+          </div>
+          <div class="c" style="padding-top:6px;padding-bottom:6px">
+            <div class="li"><i class="dot" style="background:var(--indigo)"></i><div><b>低谷充电</b><span>00:00–04:00 · 0.29 元</span></div><div class="r">1,068<small>kWh · 花 ¥305</small></div></div>
+            <div class="li"><i class="dot" style="background:var(--amber)"></i><div><b>高峰放电</b><span>08:00–10:00 · 1.08 元</span></div><div class="r">940<small>kWh · 抵 ¥1,018</small></div></div>
+            <div class="li"><i class="dot" style="background:var(--indigo)"></i><div><b>平段充电 · 进行中</b><span>11:00–17:00 · 0.64 元</span></div><div class="r">706<small>/ 1,068 kWh</small></div></div>
+          </div>
+        </div>
+        <div class="tabs">
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-5 7 5v8H3z"/></svg>收益</a>
+          <a class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>充放电</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M10 6v8"/></svg>设备</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M8 7h4M8 10h4"/></svg>账单</a>
+        </div>
+      </div></div>
+      <div class="cap"><div class="n">02</div><b>充放电一览</b><p>不画功率曲线，只画"什么时候充、什么时候放"。每一段都标上电价和花了/省了多少。</p></div>
+    </div>
+
+    <!-- 03 告警 -->
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><h3>提醒</h3><span class="lb">全部 · 需处理 · 已解决</span></div>
+          <div class="banner">设备运行正常，不影响今天收益</div>
+          <div class="c alert">
+            <div class="row"><span class="pill am">提醒 · 不紧急</span><span class="lb">今天 07:12</span></div>
+            <h4>2 号柜的液冷滤网该清洁了</h4>
+            <div class="q">影响多大？</div>
+            <div class="a">暂时没有影响，散热效率略降，一周内处理即可。</div>
+            <div class="q">我需要做什么？</div>
+            <div class="a"><b>不用处理。</b>衡峰运维已派单，王工明天 10:00 上门，约 30 分钟，不停机。</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="btnp ln">联系王工</span><span class="btnp">知道了</span></div>
+          </div>
+          <div class="lb" style="margin-top:14px">最近 30 天</div>
+          <div class="c" style="padding-top:4px;padding-bottom:4px">
+            <div class="li"><i class="dot" style="background:var(--ok)"></i><div><b>电网电压波动，已自动恢复</b><span>12月14日 · 停机 6 分钟 · 少省约 ¥12</span></div><div class="r"><span class="pill gr">已解决</span></div></div>
+            <div class="li"><i class="dot" style="background:var(--ok)"></i><div><b>月度巡检完成</b><span>12月02日 · 消防与绝缘检测通过</span></div><div class="r"><span class="pill gr">已完成</span></div></div>
+            <div class="li"><i class="dot" style="background:var(--indigo)"></i><div><b>充放电策略已更新</b><span>11月27日 · 跟随苏州 12 月电价调整</span></div><div class="r"><span class="pill gr">已生效</span></div></div>
+          </div>
+        </div>
+        <div class="tabs">
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-5 7 5v8H3z"/></svg>收益</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>充放电</a>
+          <a class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M10 6v8"/></svg>设备</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M8 7h4M8 10h4"/></svg>账单</a>
+        </div>
+      </div></div>
+      <div class="cap"><div class="n">03</div><b>告警</b><p>每条告警只回答两件事：影响多大、我要不要管。告警码留给工程师，老板看到的是人话和处理人。</p></div>
+    </div>
+
+    <!-- 04 设备健康 -->
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><h3>设备健康</h3><span class="lb">4 台 · 1,044 kWh</span></div>
+          <div class="c dk">
+            <div class="lb">电池剩余容量</div>
+            <div class="row" style="align-items:flex-end">
+              <div class="big num">98.6<small style="font-size:16px">%</small></div>
+              <span class="pill ok" style="margin-bottom:6px">很健康</span>
+            </div>
+            <div style="font-size:11.5px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.5">按现在的使用强度，10 年后约剩 <b style="color:#fff">82%</b>，高于合同约定的 70%。</div>
+            <div class="prog" style="background:#2A2F37"><i style="width:10.2%;background:var(--amber)"></i></div>
+            <div class="row" style="margin-top:5px"><span class="lb">已循环 812 次</span><span class="lb">设计 8,000 次</span></div>
+          </div>
+          <div class="c" style="padding-top:6px;padding-bottom:6px">
+            <div class="cab"><span class="ico"></span><div><b>1 号柜</b><span>温度 26℃ · 容量 98.7%</span></div><span class="pill ok">正常</span></div>
+            <div class="cab"><span class="ico"></span><div><b>2 号柜</b><span>滤网待清洁 · 容量 98.4%</span></div><span class="pill am">提醒</span></div>
+            <div class="cab"><span class="ico"></span><div><b>3 号柜</b><span>温度 25℃ · 容量 98.8%</span></div><span class="pill ok">正常</span></div>
+            <div class="cab"><span class="ico"></span><div><b>4 号柜</b><span>温度 26℃ · 容量 98.6%</span></div><span class="pill ok">正常</span></div>
+          </div>
+          <div class="c" style="padding-top:6px;padding-bottom:6px">
+            <div class="chk"><span>消防系统自检</span><span>通过 · 今天 03:00</span></div>
+            <div class="chk"><span>可燃气体探测</span><span>正常</span></div>
+            <div class="chk"><span>液冷系统</span><span class="w">2 号柜待清洁</span></div>
+          </div>
+        </div>
+        <div class="tabs">
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-5 7 5v8H3z"/></svg>收益</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>充放电</a>
+          <a class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M10 6v8"/></svg>设备</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M8 7h4M8 10h4"/></svg>账单</a>
+        </div>
+      </div></div>
+      <div class="cap"><div class="n">04</div><b>设备健康</b><p>把 SOH、循环次数翻译成"还能用多久"；每台柜一行，红黄绿一眼看完，安全自检结果每天推送。</p></div>
+    </div>
+
+    <!-- 05 分成账单 -->
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><h3>分成账单</h3><span class="lb">2026 年 11 月 ›</span></div>
+          <div class="c">
+            <div class="row"><span class="lb">本月节省电费</span><span class="pill am">待你确认 · 12/25 前</span></div>
+            <div class="big num" style="font-size:34px"><small>¥</small>24,569</div>
+            <div class="sharebar"><i></i><i></i></div>
+            <div class="row" style="margin-top:8px">
+              <div><div class="lb">你的分成 20%</div><div class="num" style="font-size:17px;font-weight:600;color:var(--amber-d)">¥4,914</div></div>
+              <div style="text-align:right"><div class="lb">衡峰 80%</div><div class="num" style="font-size:17px;font-weight:600">¥19,655</div></div>
+            </div>
+          </div>
+          <div class="c" style="padding-top:8px;padding-bottom:8px">
+            <div class="chk" style="color:var(--text)"><span>高峰放电抵扣</span><span class="num" style="color:var(--text)">¥47,782</span></div>
+            <div class="chk"><span>充电电费</span><span class="num" style="color:var(--text)">−¥23,213</span></div>
+            <div class="chk"><span>电表 vs EMS 计量差</span><span>0.3% · 在 ±1% 内</span></div>
+          </div>
+          <div class="btnp am" style="height:38px">确认账单</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="btnp ln">查看电表数据</span><span class="btnp ln">有疑问</span></div>
+          <div class="c" style="padding-top:4px;padding-bottom:4px">
+            <div class="li"><i class="dot" style="background:var(--ok)"></i><div><b>10 月 · ¥5,102</b><span>11月08日到账</span></div><div class="r"><span class="pill gr">已到账</span></div></div>
+            <div class="li"><i class="dot" style="background:var(--ok)"></i><div><b>9 月 · ¥4,876</b><span>10月09日到账</span></div><div class="r"><span class="pill gr">已到账</span></div></div>
+          </div>
+        </div>
+        <div class="tabs">
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-5 7 5v8H3z"/></svg>收益</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>充放电</a>
+          <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M10 6v8"/></svg>设备</a>
+          <a class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M8 7h4M8 10h4"/></svg>账单</a>
+        </div>
+      </div></div>
+      <div class="cap"><div class="n">05</div><b>分成账单</b><p>合同能源管理客户每月一张账单：省了多少、怎么分、电表和 EMS 对得上吗，确认后自动开票。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cmp" id="compare">
+  <div class="wrap">
+    <div class="eyebrow">同一组数据，两种看法</div>
+    <h2>工程师视图 vs 老板视图</h2>
+    <p class="lede">下面两块屏幕用的是同一台设备、同一天（12 月 20 日）的数据。左边是原来的 EMS App，右边是改版后的老板端。点中间任意一行，看同一个数据在两边分别长什么样。</p>
+
+    <div class="cgrid" id="cgrid">
+      <div class="side">
+        <div class="who"><b>工程师视图</b>原 EMS App · 运维用</div>
+        <div class="phone eng" id="engP"><div class="scr">
+          <div class="sb"><span>9:41</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+          <div class="body">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#6F7A86"><span>SITE KS-0417 · 4×C261</span><span>2026-12-20</span></div>
+            <div class="etabs"><b>Overview</b><span>BMS</span><span>PCS</span><span>FSS</span><span>TMS</span></div>
+            <div class="echart" data-m="1">
+              <div class="t"><span>P (kW) / SOC (%)</span><span>00–24h</span></div>
+              <svg viewBox="0 0 230 74" style="width:100%;display:block;margin-top:2px">
+                <line x1="0" y1="37" x2="230" y2="37" stroke="#2A313B" stroke-dasharray="2 2"/>
+                <polyline fill="none" stroke="#5361FF" stroke-width="1.3" points="0,37 1,22 38,22 39,37 76,37 77,58 95,58 96,37 105,37 106,28 162,28 163,37 163,58 182,58 183,37 230,37"/>
+                <polyline fill="none" stroke="#FF9A1F" stroke-width="1.3" points="0,66 38,12 76,12 95,62 105,62 162,12 182,62 230,62"/>
+              </svg>
+            </div>
+            <div class="eg" data-m="2">
+              <div><span>E_chg</span><b>2,136 kWh</b></div><div><span>E_dis</span><b>1,880 kWh</b></div><div><span>η_RTE</span><b>88.0%</b></div>
+            </div>
+            <div class="eg" data-m="4">
+              <div><span>SOH avg</span><b>98.6%</b></div><div><span>Cycles</span><b>812</b></div><div><span>R_iso</span><b>6.2 MΩ</b></div>
+            </div>
+            <table class="et" data-m="5">
+              <tr><th>CAB</th><th>U(V)</th><th>I(A)</th><th>Tmax</th><th>Tmin</th><th>ΔV</th></tr>
+              <tr><td>01</td><td>832.4</td><td>0.0</td><td>27.9</td><td>25.6</td><td>16</td></tr>
+              <tr><td>02</td><td>831.8</td><td>0.0</td><td>28.4</td><td>25.9</td><td>18</td></tr>
+              <tr><td>03</td><td>832.9</td><td>0.0</td><td>27.6</td><td>25.4</td><td>15</td></tr>
+              <tr><td>04</td><td>832.1</td><td>0.0</td><td>27.8</td><td>25.7</td><td>17</td></tr>
+            </table>
+            <div class="elog" data-m="3">
+              <div class="w">07:12 CAB02 ALM E-217 TMS FLT ΔP HIGH 38kPa</div>
+              <div>03:00 FSS SELF-TEST PASS</div>
+              <div>00:00 PCS MODE→CHG P_SET 500kW</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <ol class="mapl" id="mapl">
+        <li data-m="1"><span class="no">1</span><span class="en">P (kW) / SOC (%) 双轴曲线</span><span class="ar">→</span><span class="bo">时间轴上的"充 / 放"色块</span><span class="why">老板不需要知道功率是多少 kW，只需要知道它在便宜的时候充、贵的时候放。</span></li>
+        <li data-m="2"><span class="no">2</span><span class="en">E_chg 2,136 · E_dis 1,880 kWh · η 88.0%</span><span class="ar">→</span><span class="bo">昨天省了 ¥1,046，你分 ¥209</span><span class="why">放电量 × 当时电价 − 充电量 × 当时电价，再按合同比例拆分。电量换成钱，才是老板的语言。</span></li>
+        <li data-m="3"><span class="no">3</span><span class="en">ALM E-217 TMS FLT ΔP HIGH</span><span class="ar">→</span><span class="bo">2 号柜要清洁滤网，已派人，不影响收益</span><span class="why">告警分三级：要停机的立刻电话通知；影响收益的推送；不影响的只在列表里，并告诉他谁在处理。</span></li>
+        <li data-m="4"><span class="no">4</span><span class="en">SOH 98.6% · Cycles 812</span><span class="ar">→</span><span class="bo">电池很健康，10 年后约剩 82%</span><span class="why">把当前衰减速度外推到合同期末，和合同约定的 70% 比较，回答"会不会提前坏"。</span></li>
+        <li data-m="5"><span class="no">5</span><span class="en">Tmax 28.4 / Tmin 25.4 ℃ · ΔV 18 mV</span><span class="ar">→</span><span class="bo">4 台柜全部正常（绿）</span><span class="why">电芯温度和压差只在越限时才浮到老板端，平时折叠成一个状态色。</span></li>
+      </ol>
+
+      <div class="side">
+        <div class="who"><b>老板视图</b>新老板端 · 首页</div>
+        <div class="phone" id="bossP"><div class="scr">
+          <div class="sb"><span>9:41</span><span class="ic"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.3" y="4" width="3" height="6" rx=".6" fill="currentColor"/><rect x="8.6" y="2" width="3" height="8" rx=".6" fill="currentColor"/><rect x="12.9" y="0" width="3" height="10" rx=".6" fill="currentColor"/></svg><span class="bat"></span></span></div>
+          <div class="body">
+            <div class="row"><span class="site">昆山精工五金</span><span style="font-size:11px;color:var(--muted)">12月20日</span></div>
+            <div class="c dk" data-m="2">
+              <div class="lb">昨天储能柜帮你省了</div>
+              <div class="big num"><small>¥</small>1,046</div>
+              <div class="split"><div><div class="lb">你的分成 20%</div><div class="v">¥209</div></div><div><div class="lb">本月已省</div><div class="v">¥19,284</div></div></div>
+            </div>
+            <div class="c" data-m="1">
+              <div class="row"><b style="font-size:12.5px">昨天怎么省的</b><span class="pill in">两充两放</span></div>
+              <div class="tl"><i class="c1" style="left:0;width:16.7%"></i><i class="d1" style="left:33.3%;width:8.3%"></i><i class="c1" style="left:45.8%;width:25%"></i><i class="d1" style="left:70.8%;width:8.3%"></i></div>
+              <div class="tlx"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+            </div>
+            <div class="c alert" data-m="3" style="padding-top:10px;padding-bottom:10px">
+              <div class="row"><span class="pill am">提醒</span><span class="lb">已派单</span></div>
+              <div style="font-size:12px;font-weight:600;margin-top:5px">2 号柜要清洁滤网，不影响收益</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="c" data-m="4"><div class="lb">电池健康</div><div class="num" style="font-size:20px;font-weight:600">98.6%</div><div class="lb">10 年后约 82%</div></div>
+              <div class="c" data-m="5"><div class="lb">设备状态</div><div style="display:flex;gap:4px;margin:6px 0 4px"><i style="width:14px;height:14px;border-radius:4px;background:var(--ok)"></i><i style="width:14px;height:14px;border-radius:4px;background:var(--ok)"></i><i style="width:14px;height:14px;border-radius:4px;background:var(--ok)"></i><i style="width:14px;height:14px;border-radius:4px;background:var(--ok)"></i></div><div class="lb">4 台全部正常</div></div>
+            </div>
+          </div>
+          <div class="tabs">
+            <a class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-5 7 5v8H3z"/></svg>收益</a>
+            <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2L4 11h5l-1 7 7-9h-5z"/></svg>充放电</a>
+            <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M10 6v8"/></svg>设备</a>
+            <a><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M8 7h4M8 10h4"/></svg>账单</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="princ">
+  <div class="wrap">
+    <div class="eyebrow">老板端的三条设计原则</div>
+    <div class="pgrid3">
+      <div class="pc"><div class="n">01</div><h3>先说钱，再说电</h3><p>每一屏的第一个数字都是人民币。电量、功率、效率退到第二层，点进去才看得到。</p><div class="ex"><s>今日放电 1,880 kWh</s><b>今天省了 ¥1,046</b></div></div>
+      <div class="pc"><div class="n">02</div><h3>告警只回答"要不要我管"</h3><p>按对收益和安全的影响分三级推送，每条都写清楚谁在处理、什么时候处理完。</p><div class="ex"><s>CAB02 ALM E-217 TMS FLT ΔP HIGH</s><b>2 号柜要清洁滤网，王工明天 10:00 上门</b></div></div>
+      <div class="pc"><div class="n">03</div><h3>每个数字都能对上电表</h3><p>分成账单同时列出电网计量和 EMS 计量，差异在合同允许范围内才进入确认，减少对账扯皮。</p><div class="ex"><s>收益 ¥24,569（来源未说明）</s><b>电表 44,120 kWh vs EMS 44,251 kWh，差 0.3%</b></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="wm" href="index.html" style="color:#fff">
+      <svg viewBox="0 0 32 32" style="width:28px;height:28px"><rect width="32" height="32" rx="8" fill="#20252D"/><path d="M17 15.2h9.6l-2.7-7h-4.2z" fill="#FF9A1F"/><path d="M5.4 16.8H15l-2.7 7H8.1z" fill="#5361FF"/><rect x="4" y="15.2" width="24" height="1.6" rx=".8" fill="#fff"/></svg>
+      <span class="wt">KESTREL</span><span class="wc">衡峰能源</span>
+    </a>
+    <nav><a href="index.html">官网首页</a><a href="calculator.html">收益计算器</a><a href="app.html">EMS 老板端</a></nav>
+    <span>© 2026 苏州衡峰能源科技有限公司</span>
+  </div>
+</footer>
+<div class="concept on-dark">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</div>
+
+<script>
+(function () {
+  const grid = document.getElementById('cgrid');
+  const phones = [document.getElementById('engP'), document.getElementById('bossP')];
+  // 在两部手机上为每个 data-m 区块放置编号标记和高亮框
+  function place() {
+    phones.forEach(ph => {
+      ph.querySelectorAll('.mk, .hl').forEach(e => e.remove());
+      const pr = ph.getBoundingClientRect();
+      ph.querySelectorAll('[data-m]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        const z = ph.offsetWidth / pr.width || 1;
+        const mk = document.createElement('span');
+        mk.className = 'mk'; mk.textContent = el.dataset.m; mk.dataset.m = el.dataset.m;
+        mk.style.left = ((r.right - pr.left) * z - 12) + 'px';
+        mk.style.top = ((r.top - pr.top) * z - 8) + 'px';
+        const hl = document.createElement('span');
+        hl.className = 'hl'; hl.dataset.m = el.dataset.m;
+        hl.style.left = ((r.left - pr.left) * z - 3) + 'px'; hl.style.top = ((r.top - pr.top) * z - 3) + 'px';
+        hl.style.width = (r.width * z + 6) + 'px'; hl.style.height = (r.height * z + 6) + 'px';
+        ph.append(hl, mk);
+      });
+    });
+  }
+  function select(m) {
+    grid.querySelectorAll('[data-m]').forEach(e => {
+      if (e.matches('.mk, .hl, li')) e.classList.toggle('on', e.dataset.m === m);
+    });
+  }
+  place();
+  window.addEventListener('resize', place);
+  document.querySelectorAll('#mapl li').forEach(li => {
+    li.addEventListener('mouseenter', () => select(li.dataset.m));
+    li.addEventListener('click', () => select(li.dataset.m));
+  });
+  grid.addEventListener('click', e => { const t = e.target.closest('.phone [data-m], .mk'); if (t) select(t.dataset.m); });
+  select('2');
+})();
+</script>
+</body>
+</html>

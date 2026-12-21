@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡峰能源 Kestrel ESS · 工商业储能 —— 先算清几年回本</title>
+<link rel="stylesheet" href="assets/kestrel.css">
+<style>
+/* hero */
+.hero { position: relative; background: var(--ink); color: #fff; overflow: hidden; }
+.hero .bg { position: absolute; inset: 0; background: url(img/hero.jpg) 72% 60% / cover no-repeat; }
+.hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,17,21,.97) 0%, rgba(14,17,21,.9) 34%, rgba(14,17,21,.35) 64%, rgba(14,17,21,.1) 100%), linear-gradient(0deg, rgba(14,17,21,.95) 0%, rgba(14,17,21,0) 34%); }
+.hero .wrap { position: relative; padding-top: 84px; padding-bottom: 72px; }
+.hero h1 { font-size: 64px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin-top: 22px; max-width: 640px; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero .sub { font-size: 18px; color: rgba(255,255,255,.72); margin-top: 20px; max-width: 520px; }
+.mini { margin-top: 38px; width: 600px; max-width: 100%; background: rgba(22,26,32,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 22px 22px 20px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.mini .row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: end; }
+.mini label { display: block; font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 8px; letter-spacing: .04em; }
+.mini select { width: 100%; height: 42px; background: var(--ink-3); border: 1px solid var(--ink-line); color: #fff; border-radius: 10px; padding: 0 12px; outline: none; }
+.mini .mval { font-family: var(--fd); font-size: 15px; color: #fff; float: right; margin-top: -2px; }
+.rng { -webkit-appearance: none; appearance: none; width: 100%; height: 42px; background: transparent; cursor: pointer; }
+.rng::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--amber) var(--p, 40%), #343a44 var(--p, 40%)); }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; margin-top: -9px; box-shadow: 0 0 0 5px rgba(255,154,31,.25); }
+.rng::-moz-range-track { height: 4px; border-radius: 4px; background: #343a44; }
+.rng::-moz-range-progress { height: 4px; background: var(--amber); }
+.rng::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
+.seg { display: flex; background: var(--ink-3); border: 1px solid var(--ink-line); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; height: 34px; border: 0; background: transparent; color: rgba(255,255,255,.6); border-radius: 7px; cursor: pointer; font-size: 14px; }
+.seg button.on { background: #fff; color: var(--ink); font-weight: 600; }
+.mini .out { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0; margin-top: 18px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; }
+.mini .out > div + div { border-left: 1px solid rgba(255,255,255,.08); padding-left: 18px; }
+.mini .k { font-size: 12px; color: rgba(255,255,255,.5); }
+.mini .v { font-family: var(--fd); font-size: 40px; font-weight: 600; line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.mini .v small { font-size: 15px; font-weight: 500; margin-left: 4px; color: rgba(255,255,255,.7); font-family: var(--fb); }
+.mini .v.a { color: var(--amber); }
+.mini .v.m { font-size: 26px; margin-top: 10px; }
+.mini .acts { display: flex; gap: 10px; margin-top: 20px; align-items: center; flex-wrap: wrap; }
+.mini .note { font-size: 11.5px; color: rgba(255,255,255,.42); margin-left: auto; }
+.hero .badges { display: flex; gap: 22px; margin-top: 34px; font-size: 12.5px; color: rgba(255,255,255,.5); flex-wrap: wrap; }
+.hero .badges span { display: inline-flex; gap: 8px; align-items: center; }
+.hero .badges span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+
+/* stats */
+.stats { background: var(--ink); color: #fff; border-top: 1px solid rgba(255,255,255,.06); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stats .it { padding: 30px 0 34px; border-left: 1px solid rgba(255,255,255,.07); padding-left: 28px; }
+.stats .it:first-child { border-left: 0; padding-left: 0; }
+.stats .v { font-family: var(--fd); font-size: 40px; font-weight: 500; line-height: 1.1; }
+.stats .v small { font-size: 16px; margin-left: 4px; color: rgba(255,255,255,.6); }
+.stats .k { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 6px; }
+
+section.s { padding: 110px 0; }
+.s h2 { font-size: 44px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin-top: 16px; }
+.s .lede { font-size: 17px; color: var(--muted); margin-top: 16px; max-width: 620px; }
+.s .head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 52px; }
+
+/* how */
+.how { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+.how ol { list-style: none; margin-top: 36px; }
+.how li { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
+.how li .i { font-family: var(--fd); font-size: 13px; color: var(--muted); padding-top: 3px; }
+.how li b { font-size: 18px; }
+.how li p { grid-column: 2; color: var(--muted); font-size: 15px; }
+.daycard { background: var(--card); border-radius: 20px; padding: 26px 26px 18px; box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 24px 60px -30px rgba(20,18,12,.25); }
+.daycard .t { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.daycard .t b { font-size: 16px; }
+.daycard .t span { font-size: 12px; color: var(--muted); }
+.daycard .chart { margin-top: 14px; }
+.daycard .sum { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; border-top: 1px solid var(--line); }
+.daycard .sum > div { padding: 14px 0 6px; }
+.daycard .sum > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.daycard .sum .k { font-size: 12px; color: var(--muted); }
+.daycard .sum .v { font-family: var(--fd); font-size: 24px; font-weight: 600; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* products */
+.prod { background: var(--paper-2); }
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pcard { background: var(--card); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+.pcard .img { aspect-ratio: 4 / 3; background: #ECEAE5; overflow: hidden; }
+.pcard .img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+.pcard .body { padding: 26px 28px 28px; }
+.pcard .name { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pcard .name h3 { font-family: var(--fd); font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+.pcard .name span { font-size: 13px; color: var(--muted); }
+.pcard .fit { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.spec { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 22px; border-top: 1px solid var(--line); }
+.spec > div { padding: 14px 0 0; }
+.spec > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.spec .v { font-family: var(--fd); font-size: 26px; font-weight: 600; line-height: 1.1; }
+.spec .v small { font-size: 13px; color: var(--muted); margin-left: 3px; font-weight: 500; }
+.spec .k { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.ems { grid-column: 1 / -1; background: var(--ink); color: #fff; border-radius: 22px; display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; }
+.ems .txt { padding: 44px 44px 40px; }
+.ems h3 { font-family: var(--fd); font-size: 30px; font-weight: 600; margin-top: 14px; }
+.ems p { color: rgba(255,255,255,.65); margin-top: 12px; font-size: 15.5px; max-width: 440px; }
+.ems ul { list-style: none; margin-top: 22px; display: grid; gap: 10px; font-size: 14.5px; color: rgba(255,255,255,.82); }
+.ems li { display: flex; gap: 10px; }
+.ems li::before { content: ""; width: 14px; height: 2px; background: var(--amber); margin-top: 11px; flex: none; }
+.ems .viz { position: relative; padding: 36px 36px 0; display: flex; gap: 18px; justify-content: center; align-items: flex-end; background: radial-gradient(120% 80% at 70% 100%, #232a36 0%, var(--ink) 70%); }
+.mph { width: 230px; border-radius: 34px 34px 0 0; background: #0a0c0f; padding: 10px 10px 0; box-shadow: 0 0 0 1px #2a3038, 0 30px 60px -20px #000; }
+.mph .scr { border-radius: 26px 26px 0 0; background: var(--paper); color: var(--text); padding: 22px 16px 18px; height: 300px; overflow: hidden; }
+.mph .scr .d { font-size: 11px; color: var(--muted); }
+.mph .scr .big { font-family: var(--fd); font-size: 34px; font-weight: 600; margin-top: 2px; }
+.mph .scr .big small { font-size: 14px; }
+.mph .scr .bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; margin-top: 16px; }
+.mph .scr .bars i { flex: 1; background: #D7D4CC; border-radius: 3px; }
+.mph .scr .bars i.on { background: var(--amber); }
+.mph .scr .row { display: flex; justify-content: space-between; font-size: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.mph.eng .scr { background: #0F1318; color: #C9D1DA; font-family: var(--fd); }
+.mph.eng { transform: translateY(40px); opacity: .9; width: 210px; }
+.mph.eng .scr { height: 280px; font-size: 10px; }
+
+/* modes */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mode { border-radius: 22px; padding: 36px 36px 32px; background: var(--card); position: relative; }
+.mode.emc { background: var(--ink); color: #fff; }
+.mode .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--paper-2); color: var(--muted); }
+.mode.emc .tag { background: var(--amber); color: #1a1206; }
+.mode h3 { font-size: 28px; margin-top: 18px; }
+.mode .d { color: var(--muted); margin-top: 8px; font-size: 15.5px; }
+.mode.emc .d { color: rgba(255,255,255,.62); }
+.mode dl { display: grid; grid-template-columns: 110px 1fr; margin-top: 26px; font-size: 15px; }
+.mode dt, .mode dd { padding: 12px 0; border-top: 1px solid var(--line); }
+.mode.emc dt, .mode.emc dd { border-color: rgba(255,255,255,.1); }
+.mode dt { color: var(--muted); }
+.mode.emc dt { color: rgba(255,255,255,.5); }
+.mode dd b { font-family: var(--fd); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 40px; counter-reset: st; }
+.steps div { padding: 22px 20px 0 0; border-top: 2px solid var(--line); position: relative; }
+.steps div::before { counter-increment: st; content: "0" counter(st); font-family: var(--fd); font-size: 13px; color: var(--amber-d); font-weight: 600; }
+.steps div::after { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--amber); }
+.steps b { display: block; margin-top: 6px; font-size: 16px; }
+.steps span { font-size: 13.5px; color: var(--muted); display: block; margin-top: 4px; }
+
+/* industries */
+.ind { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.icard { background: var(--card); border-radius: 18px; padding: 22px 20px 20px; display: flex; flex-direction: column; cursor: default; transition: transform .2s, box-shadow .2s; }
+.icard:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(0,0,0,.3); }
+.icard svg { width: 100%; height: 64px; margin-bottom: 14px; }
+.icard b { font-size: 17px; }
+.icard p { font-size: 13.5px; color: var(--muted); margin-top: 6px; flex: 1; }
+.icard .fitv { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; display: flex; justify-content: space-between; }
+.icard .fitv b { font-family: var(--fd); font-size: 13px; color: var(--amber-d); }
+
+/* safety */
+.safe { background: var(--ink); color: #fff; }
+.safe .s h2, .safe h2 { color: #fff; }
+.safe .lede { color: rgba(255,255,255,.6); }
+.sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.layers { list-style: none; }
+.layers li { display: grid; grid-template-columns: 88px 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.layers .lv { font-family: var(--fd); font-size: 12px; letter-spacing: .14em; color: var(--amber); text-transform: uppercase; padding-top: 4px; }
+.layers b { font-size: 17px; }
+.layers p { font-size: 14px; color: rgba(255,255,255,.58); margin-top: 4px; }
+.simg { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
+.simg img { width: 100%; height: 100%; object-fit: cover; }
+.simg .cap { position: absolute; left: 16px; bottom: 14px; font-size: 12px; color: rgba(255,255,255,.75); background: rgba(14,17,21,.6); padding: 4px 10px; border-radius: 99px; backdrop-filter: blur(6px); }
+.certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.cert { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 14px 14px 12px; }
+.cert b { font-family: var(--fd); font-size: 15px; font-weight: 600; display: block; }
+.cert span { font-size: 11.5px; color: rgba(255,255,255,.5); display: block; margin-top: 3px; line-height: 1.4; }
+
+/* cases */
+.cases { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.case { background: var(--card); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.case .img { aspect-ratio: 4 / 3; overflow: hidden; }
+.case:first-child .img { aspect-ratio: 16 / 10.5; }
+.case .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.case:hover .img img { transform: scale(1.04); }
+.case .body { padding: 22px 24px 24px; }
+.case .loc { font-size: 12.5px; color: var(--muted); }
+.case h3 { font-size: 19px; margin-top: 4px; line-height: 1.4; }
+.case .kv { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; border-top: 1px solid var(--line); }
+.case .kv > div { padding-top: 12px; }
+.case .kv .v { font-family: var(--fd); font-size: 20px; font-weight: 600; }
+.case .kv .k { font-size: 11.5px; color: var(--muted); }
+
+/* contact */
+.contact { background: var(--ink); color: #fff; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.contact h2 { color: #fff; }
+.contact .lede { color: rgba(255,255,255,.6); }
+.contact .lines { margin-top: 36px; display: grid; gap: 18px; }
+.contact .lines div { display: grid; grid-template-columns: 90px 1fr; font-size: 15px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.contact .lines span { color: rgba(255,255,255,.5); }
+.contact .lines b { font-family: var(--fd); font-weight: 500; }
+.cform { background: var(--card); color: var(--text); border-radius: 22px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cform .full { grid-column: 1 / -1; }
+.cform h3 { font-size: 20px; }
+.cform .ok { display: none; grid-column: 1 / -1; text-align: center; padding: 40px 10px; }
+.cform.done > *:not(.ok) { display: none; }
+.cform.done .ok { display: block; }
+.ok .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-d); display: grid; place-items: center; margin: 0 auto 16px; font-size: 26px; font-family: var(--fd); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { height: 36px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 13.5px; }
+.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+footer { background: var(--ink); color: rgba(255,255,255,.55); border-top: 1px solid rgba(255,255,255,.06); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 30px; padding-bottom: 30px; font-size: 13px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .ind { grid-template-columns: repeat(3, 1fr); }
+  .cases { grid-template-columns: 1fr 1fr; }
+  .case:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .hero .wrap { padding-top: 40px; padding-bottom: 40px; }
+  .hero .bg { background-position: 78% 50%; height: 300px; bottom: auto; }
+  .hero .bg::after { background: linear-gradient(0deg, rgba(14,17,21,1) 0%, rgba(14,17,21,.55) 50%, rgba(14,17,21,.25) 100%); }
+  .hero h1 { font-size: 38px; margin-top: 150px; }
+  .hero .sub { font-size: 15.5px; }
+  .mini { padding: 18px 16px 16px; margin-top: 28px; }
+  .mini .row { grid-template-columns: 1fr; gap: 14px; }
+  .mini .out { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .mini .out > div:first-child { grid-column: 1 / -1; }
+  .mini .out > div:nth-child(2) { border-left: 0; padding-left: 0; }
+  .mini .v { font-size: 34px; }
+  .mini .v.m { font-size: 22px; margin-top: 4px; }
+  .mini .note { margin-left: 0; width: 100%; }
+  .mini .acts .btn { flex: 1; }
+  .stats .wrap { grid-template-columns: 1fr 1fr; }
+  .stats .it { padding: 20px 0 22px 18px; }
+  .stats .it:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stats .it:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.07); }
+  .stats .v { font-size: 30px; }
+  section.s { padding: 64px 0; }
+  .s h2 { font-size: 30px; }
+  .s .lede { font-size: 15.5px; }
+  .s .head { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 32px; }
+  .how, .sgrid, .cgrid { grid-template-columns: 1fr; gap: 36px; }
+  .daycard { padding: 18px 16px 12px; }
+  .daycard .sum .v { font-size: 16px; white-space: nowrap; }
+  .daycard .sum > div + div { padding-left: 10px; }
+  .pgrid, .modes { grid-template-columns: 1fr; }
+  .ems { grid-template-columns: minmax(0, 1fr); }
+  .ems .txt { padding: 30px 24px; }
+  .ems .viz { padding: 24px 12px 0; gap: 10px; overflow: hidden; }
+  .mph { width: 180px; } .mph.eng { width: 140px; } .mph .scr { height: 250px; padding: 18px 12px; }
+  .mph.eng .scr { font-size: 9px; }
+  .pcard .body { padding: 20px; }
+  .spec .v { font-size: 21px; }
+  .mode { padding: 26px 22px; }
+  .mode dl { grid-template-columns: 92px 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .steps div { border-top: 0; border-left: 2px solid var(--line); padding: 0 0 22px 22px; }
+  .steps div::after { top: 2px; left: -6px; }
+  .ind { grid-template-columns: 1fr 1fr; }
+  .ind .icard:last-child { grid-column: 1 / -1; }
+  .certs { grid-template-columns: 1fr 1fr; }
+  .cases { grid-template-columns: 1fr; }
+  .cform { grid-template-columns: 1fr; padding: 22px; }
+  .layers li { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="wm" href="index.html" aria-label="衡峰能源 Kestrel">
+      <svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#20252D"/><path d="M17 15.2h9.6l-2.7-7h-4.2z" fill="#FF9A1F"/><path d="M5.4 16.8H15l-2.7 7H8.1z" fill="#5361FF"/><rect x="4" y="15.2" width="24" height="1.6" rx=".8" fill="#fff"/></svg>
+      <span class="wt">KESTREL</span><span class="wc">衡峰能源</span>
+    </a>
+    <nav class="links">
+      <a href="#products">产品</a><a href="#industries">行业方案</a><a href="#modes">合同能源管理</a><a href="#safety">认证与安全</a><a href="#cases">案例</a><a href="app.html">EMS 老板端</a>
+    </nav>
+    <div class="right">
+      <span class="lang"><b>中</b> / EN</span>
+      <a class="btn amber sm" href="calculator.html">算算我家工厂</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero dark">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">工商业液冷储能 · 峰谷套利 · 合同能源管理</div>
+    <h1>装一套储能柜，<br><em>几年</em>能回本？</h1>
+    <p class="sub">告诉我们工厂在哪、每月用多少电，30 秒算出推荐容量、年收益和回本周期。不用等销售回去做 Excel。</p>
+
+    <div class="mini" id="mini">
+      <div class="row">
+        <div>
+          <label for="mRegion">工厂所在地</label>
+          <select id="mRegion"></select>
+        </div>
+        <div>
+          <label for="mMonthly">月用电量 <span class="mval"><span id="mMonthlyV">20</span> 万 kWh</span></label>
+          <input class="rng" id="mMonthly" type="range" min="0" max="100" value="45">
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label>生产班次</label>
+        <div class="seg" id="mShift"><button data-v="s1">单班 8–17 点</button><button data-v="s2" class="on">两班 8–24 点</button><button data-v="s3">三班 24 小时</button></div>
+      </div>
+      <div class="out">
+        <div><div class="k">预计回本</div><div class="v a"><span id="mPb">4.1</span><small>年</small></div></div>
+        <div><div class="k">首年净收益</div><div class="v m">¥<span id="mY1">30.1</span><small>万</small></div></div>
+        <div><div class="k">推荐配置</div><div class="v m" id="mCfg">4 × C261</div></div>
+      </div>
+      <div class="acts">
+        <a class="btn amber arrow" id="mGo" href="calculator.html">查看完整测算与 10 年现金流</a>
+        <span class="note">示例电价，以当地实际为准 · 按一次性购买测算</span>
+      </div>
+    </div>
+
+    <div class="badges"><span>IEC 62619 / UL 9540A 测试</span><span>10 年质保</span><span>0 投入合同能源管理可选</span></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="it"><div class="v">380<small>MWh</small></div><div class="k">国内累计装机</div></div>
+    <div class="it"><div class="v">1,600<small>台+</small></div><div class="k">在运储能柜</div></div>
+    <div class="it"><div class="v">17<small>省市</small></div><div class="k">项目覆盖</div></div>
+    <div class="it"><div class="v">7×24<small>h</small></div><div class="k">云端值守与远程运维</div></div>
+  </div>
+</section>
+
+<section class="s" id="how">
+  <div class="wrap how">
+    <div>
+      <div class="eyebrow">钱从哪来</div>
+      <h2>夜里 0.29 元充电，<br>白天 1.08 元的时候用</h2>
+      <p class="lede">储能柜不发电，它做的是"搬运"：把便宜时段的电存起来，在最贵的时段替工厂顶上，电费单上的差价就是收益。</p>
+      <ol>
+        <li><span class="i">01</span><b>峰谷套利</b><p>每天一充一放或两充两放，EMS 按当地电价时段自动调度，不需要工厂派人值守。</p></li>
+        <li><span class="i">02</span><b>压降需量电费</b><p>在用电冲高时补位放电，削掉月度最大需量，两部制电价的工厂额外受益（测算中未计入，作为额外空间）。</p></li>
+        <li><span class="i">03</span><b>停电应急备电</b><p>关键产线和冷库可配置离网切换，电网波动时保住在制品和库存。</p></li>
+      </ol>
+    </div>
+    <div class="daycard">
+      <div class="t"><b>一台工厂储能系统的典型一天</b><span>苏州 · 两班 · 4 × C261 · 示例电价</span></div>
+      <div class="chart" id="dayChart"></div>
+      <div class="legend"><span><i class="pd-v"></i>低谷</span><span><i class="pd-f"></i>平段</span><span><i class="pd-p"></i>高峰</span><span><i style="background:#FF9A1F"></i>放电</span><span><i style="background:#5361FF"></i>充电</span></div>
+      <div class="sum">
+        <div><div class="k">当日充电</div><div class="v num" id="dIn">—</div></div>
+        <div><div class="k">当日放电</div><div class="v num" id="dOut">—</div></div>
+        <div><div class="k">当日省下电费</div><div class="v num" id="dRev" style="color:var(--amber-d)">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s prod" id="products">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">产品</div>
+        <h2>两种柜型，一套云端大脑</h2>
+      </div>
+      <p class="lede" style="max-width:460px">液冷温控把电芯温差控制在 2.5℃ 以内，循环寿命更长；整柜出厂预装预调试，到现场接上电缆就能并网。</p>
+    </div>
+    <div class="pgrid">
+      <article class="pcard">
+        <div class="img"><img src="img/c215.jpg" alt="Kestrel C215 液冷储能柜"></div>
+        <div class="body">
+          <div class="name"><h3>Kestrel C215</h3><span>LFP 280Ah · 0.5C</span></div>
+          <p class="fit">适合月用电 5–50 万 kWh 的中小工厂，1.5 ㎡ 占地，可放在厂房边角。</p>
+          <div class="spec">
+            <div><div class="v">215<small>kWh</small></div><div class="k">额定容量</div></div>
+            <div><div class="v">100<small>kW</small></div><div class="k">额定功率</div></div>
+            <div><div class="v">IP55</div><div class="k">防护 · C4H 防腐</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="img"><img src="img/c261.jpg" alt="Kestrel C261 液冷储能柜"></div>
+        <div class="body">
+          <div class="name"><h3>Kestrel C261</h3><span>LFP 314Ah · 0.5C</span></div>
+          <p class="fit">适合中大型工厂与园区，多柜并联至 5 MWh，单位造价更低。</p>
+          <div class="spec">
+            <div><div class="v">261<small>kWh</small></div><div class="k">额定容量</div></div>
+            <div><div class="v">125<small>kW</small></div><div class="k">额定功率</div></div>
+            <div><div class="v">8,000<small>次</small></div><div class="k">循环寿命 @70% SOH</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="ems">
+        <div class="txt">
+          <div class="eyebrow">Kestrel Cloud EMS</div>
+          <h3>工程师看曲线，老板看收益</h3>
+          <p>同一套数据，两种界面。运维工程师在 Web 端看电芯和 PCS，工厂老板在手机上只看三件事：今天省了多少、设备好不好、这个月分多少。</p>
+          <ul>
+            <li>按当地电价自动生成充放电策略，电价调整后 24 小时内更新</li>
+            <li>电芯级温度与电压监测，异常 3 秒内上报，运维工单自动派发</li>
+            <li>合同能源管理项目按月出分成账单，与电网计量自动对账</li>
+          </ul>
+          <a class="btn ghost sm arrow" href="app.html" style="margin-top:26px;color:#fff">看 EMS 老板端</a>
+        </div>
+        <div class="viz">
+          <div class="mph eng"><div class="scr">
+            <div style="color:#6F7A86">BMS · CLUSTER 02</div>
+            <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px">
+              <span>U 832.4 V</span><span>I −148.2 A</span><span>SOC 61.3%</span><span>SOH 98.6%</span><span>Tmax 31.2℃</span><span>ΔV 18 mV</span>
+            </div>
+            <svg viewBox="0 0 180 80" style="margin-top:14px;width:100%"><polyline fill="none" stroke="#5361FF" stroke-width="1.4" points="0,70 20,62 40,40 55,22 70,20 85,48 100,62 115,60 130,30 145,16 160,30 180,66"/><polyline fill="none" stroke="#FF9A1F" stroke-width="1.4" points="0,40 20,30 40,34 55,52 70,58 85,30 100,22 115,34 130,58 145,64 160,44 180,24"/></svg>
+            <div style="margin-top:8px;color:#6F7A86">ALM E-217 FLT ΔP HIGH</div>
+          </div></div>
+          <div class="mph"><div class="scr">
+            <div class="d">昨天 · 12 月 20 日</div>
+            <div style="font-size:13px;margin-top:8px">储能柜帮你省了</div>
+            <div class="big">¥1,046</div>
+            <div class="bars"><i style="height:62%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:75%"></i><i style="height:66%"></i><i style="height:40%"></i><i class="on" style="height:72%"></i></div>
+            <div class="row" style="margin-top:12px"><span>本月累计</span><b class="num">¥19,284</b></div>
+            <div class="row"><span>设备状态</span><b style="color:var(--ok)">全部正常</b></div>
+          </div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="modes">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">两种合作方式</div>
+        <h2>不想一次拿出几百万？<br>可以 0 投入先用起来</h2>
+      </div>
+      <p class="lede" style="max-width:460px">合同能源管理（EMC）：衡峰出设备、负责安装和运维，工厂提供场地，双方按每月实际省下的电费分成。</p>
+    </div>
+    <div class="modes">
+      <div class="mode">
+        <span class="tag">一次性购买</span>
+        <h3>收益全归工厂</h3>
+        <p class="d">适合现金流充裕、希望收益最大化的企业。</p>
+        <dl>
+          <dt>前期投入</dt><dd>设备 + 安装，约 <b>1.15–1.25</b> 元/Wh</dd>
+          <dt>收益归属</dt><dd>100% 归工厂</dd>
+          <dt>运维</dt><dd>前 2 年免费，之后按年签运维服务</dd>
+          <dt>典型回本</dt><dd><b>3.5–6</b> 年（视电价与班次）</dd>
+        </dl>
+      </div>
+      <div class="mode emc">
+        <span class="tag">合同能源管理 · 推荐</span>
+        <h3>0 投入，按月分成</h3>
+        <p class="d">适合不想占用资金、希望从第一个月就有收益的企业。</p>
+        <dl>
+          <dt>前期投入</dt><dd><b>0</b> 元</dd>
+          <dt>收益分成</dt><dd>工厂 <b>15–25%</b>，衡峰 75–85%（按项目约定）</dd>
+          <dt>合同期</dt><dd><b>10</b> 年，期满设备无偿移交工厂</dd>
+          <dt>运维</dt><dd>合同期内衡峰全包，含保险</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="steps">
+      <div><b>免费勘察</b><span>上传电费单，3 个工作日内上门看场地与配电房</span></div>
+      <div><b>方案与签约</b><span>出具方案书与收益测算，确认合作模式</span></div>
+      <div><b>安装并网</b><span>整柜到场吊装，约 30 天完成报装与并网</span></div>
+      <div><b>每月对账</b><span>EMS 自动出账单，与电网计量交叉核对</span></div>
+      <div><b>期满移交</b><span>EMC 项目 10 年期满，设备归工厂所有</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="industries" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">行业方案</div>
+        <h2>用电曲线不同，配法就不同</h2>
+      </div>
+      <p class="lede" style="max-width:460px">储能能放多少电，取决于高峰时段工厂自己能用掉多少。下方曲线是各行业典型的 24 小时负荷形状。</p>
+    </div>
+    <div class="ind" id="ind"></div>
+  </div>
+</section>
+
+<section class="safe s" id="safety">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">认证与安全</div>
+        <h2>四层防护，<br>把风险关在电芯里</h2>
+      </div>
+      <p class="lede" style="max-width:460px">工厂最担心的是起火。我们从电芯、电池簇、整柜到云端各设一道防线，任何一层报警都会触发下一层预备动作。</p>
+    </div>
+    <div class="sgrid">
+      <div>
+        <ul class="layers">
+          <li><span class="lv">Cell</span><div><b>电芯级</b><p>车规级 LFP 电芯，每颗电芯独立采集电压与温度，热失控前兆提前识别。</p></div></li>
+          <li><span class="lv">Pack</span><div><b>电池簇级</b><p>簇级可燃气体与烟雾探测，全氟己酮定向喷放，簇间防火隔断。</p></div></li>
+          <li><span class="lv">Cabinet</span><div><b>整柜级</b><p>气溶胶二次灭火 + 泄爆排气设计，柜体通过 UL 9540A 热蔓延测试。</p></div></li>
+          <li><span class="lv">Cloud</span><div><b>云端级</b><p>7×24 小时值守中心，异常 3 秒内上报，自动停机并通知工厂负责人。</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="simg"><img src="img/inside.jpg" alt="液冷储能柜内部"><span class="cap">C261 柜内 · 液冷管路与电池模组</span></div>
+        <div class="certs">
+          <div class="cert"><b>IEC 62619</b><span>工业用锂电池安全</span></div>
+          <div class="cert"><b>UL 9540A</b><span>热失控蔓延测试</span></div>
+          <div class="cert"><b>CE</b><span>LVD / EMC 指令</span></div>
+          <div class="cert"><b>IEC 62477-1</b><span>电力电子变换器安全</span></div>
+          <div class="cert"><b>GB/T 36276</b><span>电力储能用锂电池</span></div>
+          <div class="cert"><b>GB/T 34131</b><span>电池管理系统</span></div>
+          <div class="cert"><b>UN 38.3</b><span>运输安全</span></div>
+          <div class="cert"><b>IEC 61000-6</b><span>电磁兼容</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">项目案例</div>
+        <h2>已经在运行的工厂</h2>
+      </div>
+      <a class="btn line arrow" href="calculator.html">用你的数据算一遍</a>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="img"><img src="img/case-hardware.jpg" alt="昆山精密五金厂储能项目"></div>
+        <div class="body">
+          <div class="loc">江苏 · 昆山 · 精密五金 · 两班</div>
+          <h3>4 台 C261 贴着厂房外墙放，配电房一侧低压并网</h3>
+          <div class="kv">
+            <div><div class="v">1,044<small style="font-size:12px"> kWh</small></div><div class="k">装机容量</div></div>
+            <div><div class="v">两充两放</div><div class="k">运行策略</div></div>
+            <div><div class="v">2025.09</div><div class="k">投运</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="img"><img src="img/case-coldchain.jpg" alt="嘉兴冷链仓储储能项目"></div>
+        <div class="body">
+          <div class="loc">浙江 · 嘉兴 · 冷链仓储 · 24 小时</div>
+          <h3>冷库削峰 + 停电备电，合同能源管理</h3>
+          <div class="kv">
+            <div><div class="v">522</div><div class="k">kWh</div></div>
+            <div><div class="v">EMC</div><div class="k">合作模式</div></div>
+            <div><div class="v">2026.03</div><div class="k">投运</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="img"><img src="img/case-textile.jpg" alt="绍兴纺织印染储能项目"></div>
+        <div class="body">
+          <div class="loc">浙江 · 绍兴 · 纺织印染 · 三班</div>
+          <h3>织机连续运行，储能顶掉两个尖峰时段</h3>
+          <div class="kv">
+            <div><div class="v">1,566</div><div class="k">kWh</div></div>
+            <div><div class="v">购买</div><div class="k">合作模式</div></div>
+            <div><div class="v">2026.06</div><div class="k">投运</div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact s" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <div class="eyebrow">联系我们</div>
+      <h2>把最近 12 个月的电费单<br>发给我们</h2>
+      <p class="lede">工程师用真实用电曲线复核测算，1 个工作日内给你一份带报价的初步方案书。勘察免费，不满意不收任何费用。</p>
+      <div class="lines">
+        <div><span>销售热线</span><b>400-826-0261</b></div>
+        <div><span>海外业务</span><b>global@kestrel-ess.example</b></div>
+        <div><span>总部</span><b>苏州工业园区 · 研发与制造基地</b></div>
+      </div>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <h3 class="full">预约免费勘察</h3>
+      <div class="field"><label>您的称呼</label><input name="name" placeholder="例如：王总"><span class="hint">请填写称呼</span></div>
+      <div class="field"><label>手机号</label><input name="phone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"><span class="hint">请填写正确的手机号</span></div>
+      <div class="field full"><label>公司名称</label><input name="co" placeholder="例如：昆山某某精密五金有限公司"><span class="hint">请填写公司名称</span></div>
+      <div class="field full"><label>每月电费大约</label>
+        <div class="chips" id="billChips"><button type="button" class="chip">10 万以下</button><button type="button" class="chip on">10–50 万</button><button type="button" class="chip">50–100 万</button><button type="button" class="chip">100 万以上</button></div>
+      </div>
+      <button class="btn dark full" type="submit" style="height:50px">提交，等工程师联系我</button>
+      <p class="full" style="font-size:12px;color:var(--muted)">提交即表示同意衡峰能源就本次咨询与您联系。我们不会将信息提供给第三方。</p>
+      <div class="ok"><div class="tick">✓</div><h3>已收到，谢谢</h3><p style="color:var(--muted);margin-top:8px;font-size:15px">华东区域工程师会在 1 个工作日内致电。<br>想先自己看看？<a href="calculator.html" style="color:var(--amber-d);font-weight:600">打开收益计算器 →</a></p></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="wm" href="index.html" style="color:#fff">
+      <svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#20252D"/><path d="M17 15.2h9.6l-2.7-7h-4.2z" fill="#FF9A1F"/><path d="M5.4 16.8H15l-2.7 7H8.1z" fill="#5361FF"/><rect x="4" y="15.2" width="24" height="1.6" rx=".8" fill="#fff"/></svg>
+      <span class="wt">KESTREL</span><span class="wc">衡峰能源</span>
+    </a>
+    <nav><a href="#products">产品</a><a href="calculator.html">收益计算器</a><a href="#modes">合同能源管理</a><a href="#safety">认证与安全</a><a href="app.html">EMS</a></nav>
+    <span>© 2026 苏州衡峰能源科技有限公司</span>
+  </div>
+</footer>
+<div class="concept on-dark">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</div>
+
+<script src="assets/kestrel.js"></script>
+<script>
+(function () {
+  const K = Kestrel;
+  const $ = s => document.querySelector(s);
+  const sel = $('#mRegion');
+  K.REGIONS.forEach(r => sel.insertAdjacentHTML('beforeend', `<option value="${r.id}">${r.prov === r.city ? r.city : r.prov + ' · ' + r.city}</option>`));
+  const rng = $('#mMonthly');
+  // 对数刻度：3 万 – 150 万 kWh
+  const toMonthly = p => Math.round(3e4 * Math.pow(50, p / 100) / 5000) * 5000;
+  let shift = 's2';
+  $('#mShift').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    shift = b.dataset.v;
+    $('#mShift').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    calc();
+  });
+  function calc() {
+    const monthly = toMonthly(+rng.value);
+    rng.style.setProperty('--p', rng.value + '%');
+    $('#mMonthlyV').textContent = (monthly / 1e4).toFixed(monthly < 1e5 ? 1 : 0);
+    const inp = { region: sel.value, monthly, shift, kva: K.autoKva(monthly, shift) };
+    const rec = K.recommend(inp);
+    const f = K.finance(inp, rec.model, rec.n);
+    K.animateNum($('#mPb'), f.buy.payback == null ? 10 : f.buy.payback, { format: v => f.buy.payback == null ? '> 10' : v.toFixed(1) });
+    K.animateNum($('#mY1'), f.buy.year1 / 1e4, { format: v => v.toFixed(1) });
+    $('#mCfg').textContent = `${rec.n} × ${rec.model}`;
+    $('#mGo').href = `calculator.html?r=${inp.region}&m=${monthly}&s=${shift}&k=${inp.kva}`;
+  }
+  sel.addEventListener('change', calc);
+  rng.addEventListener('input', calc);
+  calc();
+
+  // 典型一天
+  const r = K.region('suzhou');
+  const sim = K.simulateDay({ region: 'suzhou', monthly: 200000, shift: 's2', kva: 800 }, 'C261', 4);
+  const drawD = () => { const w = Math.round($('#dayChart').clientWidth) || 640; $('#dayChart').innerHTML = K.dayChart(sim, r, { w, h: w < 420 ? 220 : 250 }); };
+  drawD(); window.addEventListener('resize', drawD);
+  $('#dIn').textContent = K.fmt.int(sim.eIn) + ' kWh';
+  $('#dOut').textContent = K.fmt.int(sim.eOut) + ' kWh';
+  $('#dRev').textContent = K.fmt.yuan(sim.rev);
+
+  // 行业
+  const IND = [
+    { n: '电子制造', d: '洁净车间 + SMT 线，两班到三班，白天负荷平稳偏高。', fit: '两充两放', c: [50,48,47,47,48,50,62,80,92,95,96,94,88,92,95,96,95,93,90,88,86,80,64,55] },
+    { n: '注塑与机加工', d: '设备启停频繁，月度最大需量高，适合同时做削峰。', fit: '套利 + 需量', c: [20,18,18,18,18,22,40,85,98,90,95,70,60,92,100,94,90,82,60,55,50,40,25,22] },
+    { n: '纺织印染', d: '三班连续生产，夜间负荷不低，配置时要看谷段余量。', fit: '两充两放', c: [82,80,80,80,80,82,85,92,96,98,97,95,93,96,98,97,96,95,94,92,90,88,86,84] },
+    { n: '冷链仓储', d: '压缩机 24 小时运行，午后冲高；储能兼做停电备电。', fit: '套利 + 备电', c: [60,58,56,55,55,56,60,68,75,80,86,92,96,100,98,94,88,80,74,70,68,66,64,62] },
+    { n: '工业园区', d: '多家企业共用配电，储能放在总配电侧统一调度。', fit: '园区级', c: [35,32,30,30,32,38,55,78,90,94,92,86,80,88,92,94,90,84,78,72,64,55,45,38] },
+  ];
+  $('#ind').innerHTML = IND.map(i => {
+    const pts = i.c.map((v, h) => `${(h / 23 * 200).toFixed(1)},${(60 - v * 0.55).toFixed(1)}`).join(' ');
+    const bands = [...r.tou].map((p, h) => `<rect x="${(h / 24 * 200).toFixed(1)}" y="0" width="${(200 / 24 + .2).toFixed(1)}" height="62" fill="${p === 'v' ? 'rgba(83,97,255,.08)' : p === 'p' ? 'rgba(255,154,31,.12)' : 'transparent'}"/>`).join('');
+    return `<div class="icard"><svg viewBox="0 0 200 62" preserveAspectRatio="none">${bands}<polyline points="0,62 ${pts} 200,62" fill="rgba(14,17,21,.06)" stroke="none"/><polyline points="${pts}" fill="none" stroke="#0E1115" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><b>${i.n}</b><p>${i.d}</p><div class="fitv"><span>推荐策略</span><b>${i.fit}</b></div></div>`;
+  }).join('');
+
+  // 表单
+  document.querySelectorAll('#billChips .chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('#billChips .chip').forEach(x => x.classList.toggle('on', x === c));
+  }));
+  $('#cform').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target; let ok = true;
+    const chk = (n, test) => { const el = f[n].closest('.field'); const good = test(f[n].value.trim()); el.classList.toggle('err', !good); ok = ok && good; };
+    chk('name', v => v.length > 0); chk('phone', v => /^1\d{10}$/.test(v)); chk('co', v => v.length > 1);
+    if (ok) f.classList.add('done');
+  });
+})();
+</script>
+</body>
+</html>
