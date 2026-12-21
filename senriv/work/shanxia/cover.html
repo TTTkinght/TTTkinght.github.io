@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>山下烘焙 · 封面 / 细节卡 · SENRIV 思洄</title>
+<style>
+@font-face { font-family: 'SX Fraunces'; src: url('fonts/Fraunces-sub.ttf') format('truetype'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; color: #3A2A20; -webkit-font-smoothing: antialiased; background: #ddd; }
+.art { width: 1080px; height: 1440px; position: relative; overflow: hidden; background: #F7F1E6; }
+.art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 600px at 80% 0%, rgba(241,207,119,.35), transparent 60%), repeating-linear-gradient(90deg, rgba(160,110,60,.03) 0 2px, transparent 2px 9px); }
+.tag { position: absolute; left: 64px; top: 56px; font-size: 22px; font-weight: 600; color: #7A685A; letter-spacing: .06em; z-index: 5; }
+.cv-t { position: absolute; left: 64px; top: 128px; z-index: 5; }
+.cv-t h1 { font-size: 92px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; margin-top: 34px; }
+.cv-t h1 em { font-style: normal; color: #A8532B; }
+.cv-t p { font-size: 34px; color: #5E4E42; margin-top: 22px; font-weight: 500; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 700px; background: linear-gradient(180deg, #E9D5B5, #D9B98C); }
+.band::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(120,70,30,.06) 0 2px, transparent 2px 8px), repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 37px); }
+.ph { position: absolute; width: 414px; height: 868px; border-radius: 60px; background: #2B211B; padding: 12px; box-shadow: 0 60px 90px -40px rgba(60,30,10,.65), inset 0 0 0 2px #4A3B31; z-index: 3; }
+.ph .sc { width: 390px; height: 844px; border-radius: 48px; overflow: hidden; position: relative; background: #F7F1E6; }
+.ph .sc::before { content: ""; position: absolute; top: 11px; left: 50%; width: 122px; height: 35px; margin-left: -61px; border-radius: 20px; background: #000; z-index: 3; }
+.ph iframe { width: 390px; height: 844px; border: 0; display: block; }
+.pills { position: absolute; left: 64px; bottom: 56px; display: flex; gap: 12px; z-index: 6; }
+.pills span { background: rgba(255,252,246,.94); border-radius: 99px; padding: 12px 22px; font-size: 24px; font-weight: 700; box-shadow: 0 10px 24px -12px rgba(60,30,10,.5); }
+.pills span b { color: #A8532B; font-family: 'SX Fraunces', Georgia, serif; }
+.foot { position: absolute; right: 64px; bottom: 66px; font-size: 18px; color: rgba(58,42,32,.65); z-index: 6; }
+/* detail card */
+.dt-h { position: absolute; left: 72px; right: 72px; top: 64px; z-index: 5; }
+.dt-h .k { font-size: 22px; color: #A8532B; font-weight: 700; letter-spacing: .12em; }
+.dt-h h2 { font-size: 64px; line-height: 1.2; font-weight: 800; margin-top: 18px; letter-spacing: -.01em; }
+.dt-h p { font-size: 28px; color: #5E4E42; margin-top: 14px; line-height: 1.5; }
+.crop { position: absolute; left: 50%; overflow: hidden; border-radius: 40px; background: #F7F1E6; box-shadow: 0 50px 90px -40px rgba(60,30,10,.55), 0 0 0 1px rgba(90,60,30,.08); z-index: 3; }
+.crop iframe { position: absolute; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; }
+.crop img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.small-mark { position: absolute; left: 72px; bottom: 50px; z-index: 6; font-size: 19px; color: #7A685A; display: flex; align-items: center; gap: 12px; }
+</style>
+</head>
+<body>
+<script src="assets/brand.js"></script>
+<div class="art" id="art"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), d = q.get('d');
+  var art = document.getElementById('art');
+  var lk = SX.lockup({ h: 52 });
+  var mark = '<div class="small-mark">' + SX.mark({ size: 34 }) + '<span>山下烘焙 会员小程序 · 概念项目 · SENRIV 思洄 · 虚构客户</span></div>';
+  if (!d) {
+    art.innerHTML = '<div class="tag">概念项目 · SENRIV 思洄</div>' +
+      '<div class="cv-t">' + lk + '<h1>山下烘焙<br><em>会员小程序</em></h1><p>排队的 10 秒里，3 步带走刚出炉的面包</p></div>' +
+      '<div class="band"></div>' +
+      '<div class="ph" style="left:40px;top:640px;transform:rotate(-7deg)"><div class="sc"><iframe src="index.html?embed=1&login=1&demo=cake#cake" scrolling="no"></iframe></div></div>' +
+      '<div class="ph" style="left:626px;top:640px;transform:rotate(7deg)"><div class="sc"><iframe src="index.html?embed=1&demo=ai#ai" scrolling="no"></iframe></div></div>' +
+      '<div class="ph" style="left:333px;top:560px;z-index:4"><div class="sc"><iframe src="index.html?embed=1#home" scrolling="no"></iframe></div></div>' +
+      '<div class="pills"><span>点单 <b>7 → 3</b> 步</span><span>蛋糕预订</span><span>AI 蛋糕顾问</span></div>';
+    return;
+  }
+  var D = {
+    plaque: ['02 · 蛋糕预订', '祝福语，实时写在<br>巧克力牌上', '选尺寸时蛋糕跟着变大变小，按人数选，不用记“寸”。', 'index.html?embed=1&login=1&demo=cake#cake', 84, 650, 2.2],
+    ai: ['03 · AI 蛋糕顾问', '“给 6 岁女儿过生日、<br>8 个人”', '一句话给出尺寸和款式，推荐卡一键带入预订单。', 'index.html?embed=1&demo=ai#ai', 150, 790, 1.9],
+    member: ['04 · 会员中心', '离下一级还差多少，<br>一眼看懂', '等级进度、储值余额、积分和生日倒计时放在第一屏。', 'index.html?embed=1&login=1#member', 88, 560, 2.2],
+    pickup: ['01 · 3 步点单', '付完款，<br>到柜台报一个码', '大字号取餐码和备货进度，装好后推送服务通知。', 'index.html?embed=1&login=1#home', 88, 620, 2.1],
+    home: ['00 · 首页', '打开就能逛，<br>不先要手机号', '自动选好最近的门店；15:30 这炉海盐卷，可以先订一份。', 'index.html?embed=1#home', 88, 660, 2.0]
+  }[d];
+  var y0 = D[4], y1 = D[5], sc = Math.min(D[6], 900 / (y1 - y0)), w = 390 * sc, h = (y1 - y0) * sc;
+  art.innerHTML = '<div class="dt-h"><div class="k">' + D[0] + '</div><h2>' + D[1] + '</h2><p>' + D[2] + '</p></div>' +
+    '<div class="crop" style="width:' + w + 'px;height:' + h + 'px;margin-left:' + (-w / 2) + 'px;top:' + (430 + (900 - h) / 2) + 'px"><iframe id="fr" src="' + D[3] + '" scrolling="no" style="top:' + (-y0 * sc) + 'px;transform:scale(' + sc + ')"></iframe></div>' + mark;
+  if (d === 'pickup') {
+    var f = document.getElementById('fr');
+    f.addEventListener('load', function () {
+      var t = setInterval(function () {
+        var w2 = f.contentWindow; if (!w2.SXAPP) return; clearInterval(t);
+        w2.SXAPP.S.orders.unshift({ kind: 'bread', active: true, code: 'A27', eta: '15:20', items: { salt: 2, croissant: 1, latte: 1 }, paid: 45.4, store: '麓山南路店', stage: 2, opts: '取餐时加热' });
+        w2.SXAPP.go('pickup');
+      }, 50);
+    });
+  }
+})();
+</script>
+</body>
+</html>

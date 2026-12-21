@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Tessel</title>
+<meta name="description" content="Tessel plans from $19/month. Use the calculator to find the right plan for your catalog and see your real cost per image.">
+<link rel="stylesheet" href="tessel.css">
+<style>
+.p-hero { padding: 72px 0 56px; text-align: center; }
+.p-hero h1 { font-size: clamp(38px, 4.6vw, 64px); max-width: 940px; margin: 18px auto 0; text-wrap: balance; }
+.p-hero h1 .serif { color: var(--green); font-size: 1.08em; }
+.p-hero .lede { margin: 20px auto 0; max-width: 620px; }
+.p-hero .eyebrow { justify-content: center; }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.plan { background: #fff; border-radius: 22px; padding: 30px 28px 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; transition: box-shadow .25s, transform .25s; }
+.plan.pop { background: var(--green-2); color: #E9EEE6; }
+.plan.rec { box-shadow: 0 0 0 2.5px var(--lime), var(--shadow); transform: translateY(-4px); }
+.plan .badge { position: absolute; top: 24px; right: 24px; }
+.plan h3 { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -.02em; }
+.plan .for { font-size: 14.5px; color: var(--muted); margin-top: 4px; min-height: 44px; }
+.plan.pop .for { color: #A9B8AE; }
+.price { display: flex; align-items: baseline; gap: 6px; margin-top: 20px; }
+.price b { font-family: var(--display); font-weight: 600; font-size: 56px; letter-spacing: -.05em; line-height: 1; }
+.price span { font-size: 15px; color: var(--muted); font-weight: 600; }
+.plan.pop .price span { color: #A9B8AE; }
+.quota { display: flex; justify-content: space-between; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--paper); font-size: 14px; font-weight: 700; }
+.quota span:last-child { color: var(--green); }
+.plan.pop .quota { background: rgba(255,255,255,.07); }
+.plan.pop .quota span:last-child { color: var(--lime); }
+.plan .btn { margin-top: 22px; width: 100%; }
+.plan.pop .btn-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+.plan ul { list-style: none; margin-top: 24px; display: grid; gap: 11px; font-size: 14.5px; }
+.plan ul li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }
+.plan ul li .chk { margin-top: 2px; }
+.plan ul li.hd { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.plan.pop ul li.hd { color: #8FA196; }
+.free { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 18px; padding: 22px 28px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.free b { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
+.free p { color: var(--ink-2); font-size: 15px; }
+.topup { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 22px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.topup span b { color: var(--ink); }
+
+/* calculator */
+.calc-sec { padding: 110px 0 100px; }
+.calc-head { text-align: center; margin-bottom: 44px; }
+.calc-head .eyebrow { justify-content: center; }
+.calc-head .lede { margin: 14px auto 0; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: #fff; border-radius: 28px; box-shadow: var(--shadow), 0 0 0 1px rgba(20,20,18,.05); overflow: hidden; }
+.calc-in { padding: 40px 40px 36px; }
+.field + .field { margin-top: 30px; }
+.field label, .field .lb { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: 15.5px; }
+.field .help { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.num { display: inline-flex; align-items: center; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); background: var(--paper); padding: 0 4px 0 12px; transition: box-shadow .2s; }
+.num:focus-within { box-shadow: inset 0 0 0 2px var(--green); background: #fff; }
+.num input { width: 70px; border: 0; background: transparent; font-family: var(--display); font-weight: 600; font-size: 18px; text-align: right; outline: none; letter-spacing: -.02em; -moz-appearance: textfield; }
+.num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.num small { font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 0 8px 0 6px; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin-top: 10px; cursor: pointer; --v: 30%; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--green) var(--v), #E7E2D8 var(--v)); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--green) var(--v), #E7E2D8 var(--v)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; margin-top: -9px; box-shadow: 0 0 0 2px var(--green), 0 4px 10px rgba(0,0,0,.18); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--green); }
+.ticks-row { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.seg { display: grid; gap: 6px; margin-top: 12px; }
+.seg.n9 { grid-template-columns: repeat(8, 1fr); }
+.seg.n4 { grid-template-columns: repeat(4, 1fr); }
+.seg button { height: 42px; border-radius: 10px; font-weight: 700; font-size: 14.5px; background: var(--paper); color: var(--ink-2); transition: all .15s; }
+.seg button:hover { background: var(--paper-2); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 30px; padding-top: 22px; border-top: 1px dashed var(--line); font-size: 13px; font-weight: 600; color: var(--muted); align-items: center; }
+.presets button { height: 32px; padding: 0 12px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.presets button:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+.calc-out { background: var(--green-2); color: #E9EEE6; padding: 40px 40px 34px; display: flex; flex-direction: column; }
+.need { font-size: 15px; color: #A9B8AE; font-weight: 600; }
+.need b { display: block; font-family: var(--display); font-size: 46px; font-weight: 600; color: #fff; letter-spacing: -.045em; line-height: 1.1; margin-top: 4px; }
+.need b small { font-size: 18px; color: #A9B8AE; letter-spacing: -.01em; font-weight: 500; margin-left: 6px; }
+.math { margin-top: 14px; display: grid; gap: 6px; font-size: 14px; color: #C3CEC6; }
+.math div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.05); }
+.math div span:last-child { font-weight: 700; color: #fff; white-space: nowrap; }
+.reco { margin-top: 22px; background: #fff; color: var(--ink); border-radius: 18px; padding: 22px 22px 20px; }
+.reco .top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.reco .lbl { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.reco h4 { font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -.04em; line-height: 1.1; margin-top: 4px; }
+.reco h4 small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
+.reco .per { text-align: right; }
+.reco .per b { display: block; font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -.04em; line-height: 1.1; color: var(--green); }
+.reco .per span { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.reco .why { font-size: 14px; color: var(--ink-2); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.reco .btn { width: 100%; margin-top: 14px; height: 48px; }
+.cmp3 { margin-top: 18px; display: grid; gap: 8px; }
+.cmp3 .r { display: grid; grid-template-columns: 70px 1fr 74px 70px; gap: 12px; align-items: center; font-size: 13.5px; }
+.cmp3 .r .n { font-weight: 700; color: #fff; }
+.cmp3 .r .bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); position: relative; overflow: hidden; }
+.cmp3 .r .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: rgba(255,255,255,.35); transition: width .35s ease; }
+.cmp3 .r.best .bar i { background: var(--lime); }
+.cmp3 .r .t { text-align: right; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.cmp3 .r .u { text-align: right; color: #A9B8AE; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.cmp3 .r.best .n, .cmp3 .r.best .t { color: var(--lime); }
+.cmp3 .sub { font-size: 12px; color: #8FA196; display: block; font-weight: 500; }
+.cmp3-h { display: grid; grid-template-columns: 70px 1fr 74px 70px; gap: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8FA196; margin-top: 22px; }
+.cmp3-h span:nth-child(3), .cmp3-h span:nth-child(4) { text-align: right; }
+.foot-note { margin-top: auto; padding-top: 18px; font-size: 12.5px; color: #8FA196; line-height: 1.55; }
+.volume { display: none; margin-top: 12px; font-size: 13.5px; color: var(--lime); font-weight: 600; }
+.volume.on { display: block; }
+
+/* table */
+.tbl-wrap { background: #fff; border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 15px 22px; text-align: left; border-bottom: 1px solid #EFEBE4; }
+thead th { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -.02em; background: #FBFAF7; }
+thead th small { display: block; font-family: var(--body); font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+td:not(:first-child), th:not(:first-child) { text-align: center; width: 20%; }
+tbody tr.grp td { background: var(--paper); font-weight: 800; font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 10px 22px; }
+td .y { display: inline-grid; } td .no { color: #C3BDB2; }
+tbody tr:last-child td { border-bottom: 0; }
+td.pro, th.pro { background: rgba(207,234,94,.12); }
+
+.p-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; }
+
+@media (max-width: 1100px) {
+  .calc { grid-template-columns: 1fr; }
+  .p-faq { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 980px) {
+  .plans { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .plan .for { min-height: 0; }
+  .free { flex-direction: column; align-items: start; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .tbl-scroll { overflow-x: auto; }
+  table { min-width: 640px; }
+}
+@media (max-width: 560px) {
+  .p-hero { padding: 40px 0 36px; }
+  .p-hero h1 { font-size: 36px; }
+  .calc-sec { padding: 72px 0; }
+  .calc { border-radius: 22px; margin: 0 -6px; }
+  .calc-in, .calc-out { padding: 26px 20px; }
+  .seg.n9 { grid-template-columns: repeat(4, 1fr); }
+  .seg.n4 { grid-template-columns: repeat(2, 1fr); }
+  .need b { font-size: 38px; }
+  .reco h4, .reco .per b { font-size: 26px; }
+  .cmp3 .r, .cmp3-h { grid-template-columns: 56px 1fr 62px 56px; gap: 8px; }
+  .plan { padding: 26px 22px; }
+  .price b { font-size: 48px; }
+  th, td { padding: 12px 14px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tk" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#17453A"/><rect x="5" y="5" width="6.2" height="6.2" rx="1.5" fill="#F6F3ED"/><rect x="12.8" y="5" width="6.2" height="6.2" rx="3.1" fill="#CFEA5E"/><rect x="5" y="12.8" width="6.2" height="6.2" rx="1.5" fill="#F6F3ED"/><rect x="12.8" y="12.8" width="6.2" height="6.2" rx="1.5" fill="#F6F3ED"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="w nav-in">
+    <a class="logo" href="index.html" aria-label="Tessel home"><svg><use href="#mark"/></svg>tessel</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#sku-lock">SKU Lock</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="index.html#shopify">Shopify</a>
+      <a href="pricing.html" class="on">Pricing</a>
+      <a href="index.html#security">Security</a>
+    </nav>
+    <div class="nav-r">
+      <a class="login" href="onboarding.html">Log in</a>
+      <a class="btn btn-primary btn-sm" href="onboarding.html">Try free</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="p-hero">
+  <div class="w">
+    <span class="eyebrow">Pricing</span>
+    <h1 class="display">Pay for the photos you keep. <span class="serif">Know your cost per image</span> before you buy.</h1>
+    <p class="lede">Every plan includes SKU Lock, 4K exports and full commercial rights. You’re only charged for images you download or publish — previews and retries are free.</p>
+    <p style="margin-top:18px"><a href="#calculator" style="font-weight:700;color:var(--green);border-bottom:1.5px solid var(--lime);padding-bottom:2px">Not sure which plan? Use the calculator ↓</a></p>
+  </div>
+</section>
+
+<section class="w">
+  <div class="plans" id="plans">
+    <article class="plan" data-plan="starter">
+      <h3>Starter</h3>
+      <p class="for">For new stores and small catalogs.</p>
+      <div class="price"><b>$19</b><span>/ month</span></div>
+      <div class="quota"><span>100 images / mo</span><span>$0.19 each</span></div>
+      <a class="btn btn-ghost" href="onboarding.html">Start with Starter</a>
+      <ul>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>SKU Lock on every image</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>4K export, 4 variants per run</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>60+ scene presets and custom prompts</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Shopify app for 1 store</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Amazon, TikTok Shop, Shopee and Lazada presets</li>
+      </ul>
+    </article>
+    <article class="plan pop" data-plan="pro">
+      <span class="badge chip lime">Most popular</span>
+      <h3>Pro</h3>
+      <p class="for">For growing catalogs that list new products every month.</p>
+      <div class="price"><b>$49</b><span>/ month</span></div>
+      <div class="quota"><span>400 images / mo</span><span>$0.12 each</span></div>
+      <a class="btn btn-lime" href="onboarding.html">Start with Pro</a>
+      <ul>
+        <li class="hd">Everything in Starter, plus</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Hand and model shots</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>6-second product videos (5 images each)</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Brand scenes from 5 of your own reference photos</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Shopify app for 3 stores</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Priority queue</li>
+      </ul>
+    </article>
+    <article class="plan" data-plan="studio">
+      <h3>Studio</h3>
+      <p class="for">For brands and agencies with large catalogs.</p>
+      <div class="price"><b>$129</b><span>/ month</span></div>
+      <div class="quota"><span>1,500 images / mo</span><span>$0.09 each</span></div>
+      <a class="btn btn-ghost" href="onboarding.html">Start with Studio</a>
+      <ul>
+        <li class="hd">Everything in Pro, plus</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Batch mode: up to 500 SKUs per run</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>API and webhooks</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>5 team seats, unlimited stores</li>
+        <li><span class="chk"><svg><use href="#tk"/></svg></span>Shared Slack or WhatsApp support channel</li>
+      </ul>
+    </article>
+  </div>
+  <div class="free">
+    <div><b>Not ready to pick a plan?</b><p>Make 1 image free without signing up. Create a free account and get 10 more — no card required.</p></div>
+    <a class="btn btn-primary" href="onboarding.html">Try 1 image free — no signup</a>
+  </div>
+  <div class="topup"><span>Need more in a busy month? <b>50 extra images for $12</b> on any plan</span><span>Unused images <b>roll over for one month</b></span><span>Pay yearly, <b>get 2 months free</b></span></div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-sec" id="calculator">
+  <div class="w">
+    <div class="calc-head">
+      <span class="eyebrow">Plan calculator</span>
+      <h2 class="h2">How many images do you <span class="serif">actually</span> need?</h2>
+      <p class="lede">Tell us about your catalog. We’ll recommend the cheapest way to cover it and show what each image really costs you.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-in">
+        <div class="field">
+          <label for="sku">Products in your catalog<span class="num"><input id="skuN" type="number" min="0" max="5000" inputmode="numeric" aria-label="Products in catalog"><small>SKUs</small></span></label>
+          <p class="help">Products that already have listings.</p>
+          <input id="sku" type="range" min="0" max="2000" step="10" aria-label="Products in your catalog">
+          <div class="ticks-row"><span>0</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000+</span></div>
+        </div>
+        <div class="field">
+          <label for="newp">New products per month<span class="num"><input id="newN" type="number" min="0" max="1000" inputmode="numeric" aria-label="New products per month"><small>/ mo</small></span></label>
+          <p class="help">Products you list for the first time each month.</p>
+          <input id="newp" type="range" min="0" max="200" step="1" aria-label="New products per month">
+          <div class="ticks-row"><span>0</span><span>50</span><span>100</span><span>150</span><span>200+</span></div>
+        </div>
+        <div class="field">
+          <div class="lb">Images per product</div>
+          <p class="help">Most listings use 4–6 lifestyle images next to the white main image.</p>
+          <div class="seg n9" id="ipp"></div>
+        </div>
+        <div class="field">
+          <div class="lb">Refresh existing catalog photos</div>
+          <p class="help">Seasonal or campaign updates for products already listed.</p>
+          <div class="seg n4" id="refresh">
+            <button data-m="3" aria-pressed="false">Every 3 mo</button>
+            <button data-m="6" aria-pressed="true">Every 6 mo</button>
+            <button data-m="12" aria-pressed="false">Once a year</button>
+            <button data-m="0" aria-pressed="false">No refresh</button>
+          </div>
+        </div>
+        <div class="presets"><span>Try:</span>
+          <button data-p="40,8,4,0">Just starting</button>
+          <button data-p="300,20,4,6">300 SKUs</button>
+          <button data-p="1200,60,5,6">Growing brand</button>
+          <button data-p="3000,150,6,3">Agency</button>
+        </div>
+      </div>
+
+      <div class="calc-out" aria-live="polite">
+        <div class="need">You need about<b id="needV">280<small>images / month</small></b></div>
+        <div class="math" id="math"></div>
+        <div class="reco">
+          <div class="top">
+            <div><div class="lbl">Recommended</div><h4 id="recoName">Pro <small>$49 / mo</small></h4></div>
+            <div class="per"><b id="perV">$0.18</b><span>your cost per image</span></div>
+          </div>
+          <p class="why" id="why"></p>
+          <a class="btn btn-primary" id="recoBtn" href="onboarding.html">Start with Pro</a>
+        </div>
+        <div class="volume" id="volume">Over 3,000 images a month? Talk to us about volume pricing — we’ll beat these numbers.</div>
+        <div class="cmp3-h"><span>Plan</span><span>Cost at your volume</span><span>Monthly</span><span>Per image</span></div>
+        <div class="cmp3" id="cmp3"></div>
+        <p class="foot-note">Monthly need = new products × images per product + catalog × images per product ÷ refresh interval (rounded up). Plans are topped up with packs of 50 images at $12. Cost per image = monthly total ÷ images you need. Prices in USD, before tax.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="w" style="padding-bottom:110px">
+  <div style="margin-bottom:32px">
+    <span class="eyebrow">Compare plans</span>
+    <h2 class="h2">Everything that’s included.</h2>
+  </div>
+  <div class="tbl-wrap"><div class="tbl-scroll">
+    <table>
+      <thead><tr><th>&nbsp;</th><th>Starter<small>$19 / mo</small></th><th class="pro">Pro<small>$49 / mo</small></th><th>Studio<small>$129 / mo</small></th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="4">Images</td></tr>
+        <tr><td>Images per month</td><td>100</td><td class="pro">400</td><td>1,500</td></tr>
+        <tr><td>Plan price per image</td><td>$0.19</td><td class="pro">$0.12</td><td>$0.09</td></tr>
+        <tr><td>Extra images</td><td>$12 / 50</td><td class="pro">$12 / 50</td><td>$12 / 50</td></tr>
+        <tr><td>Resolution</td><td>Up to 4K</td><td class="pro">Up to 4K</td><td>Up to 4K</td></tr>
+        <tr><td>SKU Lock with automatic check</td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td><td class="pro"><span class="chk y"><svg><use href="#tk"/></svg></span></td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td></tr>
+        <tr class="grp"><td colspan="4">Creative</td></tr>
+        <tr><td>Scene presets and custom prompts</td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td><td class="pro"><span class="chk y"><svg><use href="#tk"/></svg></span></td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td></tr>
+        <tr><td>Hand and model shots</td><td><span class="no">—</span></td><td class="pro"><span class="chk y"><svg><use href="#tk"/></svg></span></td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td></tr>
+        <tr><td>6-second product videos</td><td><span class="no">—</span></td><td class="pro">5 images each</td><td>5 images each</td></tr>
+        <tr><td>Brand scenes from your photos</td><td><span class="no">—</span></td><td class="pro">1 brand</td><td>10 brands</td></tr>
+        <tr class="grp"><td colspan="4">Workflow</td></tr>
+        <tr><td>Shopify stores</td><td>1</td><td class="pro">3</td><td>Unlimited</td></tr>
+        <tr><td>Batch mode</td><td><span class="no">—</span></td><td class="pro"><span class="no">—</span></td><td>500 SKUs per run</td></tr>
+        <tr><td>API and webhooks</td><td><span class="no">—</span></td><td class="pro"><span class="no">—</span></td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td></tr>
+        <tr><td>Team seats</td><td>1</td><td class="pro">2</td><td>5</td></tr>
+        <tr class="grp"><td colspan="4">Privacy &amp; support</td></tr>
+        <tr><td>Never used for model training</td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td><td class="pro"><span class="chk y"><svg><use href="#tk"/></svg></span></td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td></tr>
+        <tr><td>Data Processing Agreement</td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td><td class="pro"><span class="chk y"><svg><use href="#tk"/></svg></span></td><td><span class="chk y"><svg><use href="#tk"/></svg></span></td></tr>
+        <tr><td>Support</td><td>Email</td><td class="pro">Email, priority</td><td>Shared channel</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+</section>
+
+<section class="w" style="padding-bottom:120px">
+  <div class="p-faq">
+    <div>
+      <span class="eyebrow">Billing FAQ</span>
+      <h2 class="h2">The fine print, <span class="serif">in plain English.</span></h2>
+    </div>
+    <div class="faq">
+      <details open><summary>What counts as one image?<span class="pm"></span></summary><div class="a"><p>One image is one full-resolution image you download or publish. Previews, variants you don’t keep and SKU Lock retries are free. A 6-second video counts as 5 images.</p></div></details>
+      <details><summary>Do unused images roll over?<span class="pm"></span></summary><div class="a"><p>Yes, for one month. If you use 250 of your 400 Pro images in March, you start April with 550.</p></div></details>
+      <details><summary>Can I switch plans later?<span class="pm"></span></summary><div class="a"><p>Anytime. Upgrades apply immediately and we prorate the difference; downgrades take effect at your next billing date.</p></div></details>
+      <details><summary>Is there a yearly discount?<span class="pm"></span></summary><div class="a"><p>Pay yearly and get 2 months free: Starter $190, Pro $490, Studio $1,290 per year.</p></div></details>
+      <details><summary>What if I’m not happy?<span class="pm"></span></summary><div class="a"><p>If you cancel within 14 days of your first payment and have kept fewer than 20 images, we’ll refund you in full. No form, just reply to your receipt.</p></div></details>
+      <details><summary>How can I pay?<span class="pm"></span></summary><div class="a"><p>Visa, Mastercard, Amex and PayPal. Studio can also pay by invoice. Prices are in USD; local sales tax or GST is added at checkout where required.</p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="w">
+    <div class="foot-grid">
+      <div><a class="logo" href="index.html"><svg><use href="#mark"/></svg>tessel</a><p class="blurb">Studio-quality product photos from one white-background shot. Built in Shenzhen and Singapore for sellers everywhere.</p></div>
+      <div><h5>Product</h5><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#sku-lock">SKU Lock</a></li><li><a href="index.html#examples">Examples</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div><h5>Integrations</h5><ul><li><a href="index.html#shopify">Shopify app</a></li><li><a href="index.html#shopify">Amazon export</a></li><li><a href="pricing.html">API (Studio)</a></li></ul></div>
+      <div><h5>Trust</h5><ul><li><a href="index.html#security">Security</a></li><li><a href="index.html#security">Privacy policy</a></li><li><a href="index.html#security">DPA</a></li><li><a href="index.html#security">Terms</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="index.html#faq">Help center</a></li><li><a href="index.html#faq">Blog</a></li><li><a href="index.html#faq">Contact</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Tessel Labs Pte. Ltd. · Singapore</span><span class="concept">Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</span></div>
+  </div>
+</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+const PLANS = [
+  { id: 'starter', name: 'Starter', cents: 1900, quota: 100 },
+  { id: 'pro', name: 'Pro', cents: 4900, quota: 400 },
+  { id: 'studio', name: 'Studio', cents: 12900, quota: 1500 }
+];
+const PACK = { size: 50, cents: 1200 };
+
+const st = { sku: 300, newp: 20, ipp: 4, months: 6 };
+const fmtN = n => n.toLocaleString('en-US');
+const fmtUSD = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+const fmtPer = c => '$' + (c / 100).toFixed(2);
+
+function monthlyNeed({ sku, newp, ipp, months }) {
+  const fresh = newp * ipp;
+  const refresh = months ? Math.ceil(sku * ipp / months) : 0;
+  return { fresh, refresh, total: fresh + refresh };
+}
+function planCost(plan, need) {
+  const extra = Math.max(0, need - plan.quota);
+  const packs = Math.ceil(extra / PACK.size);
+  return { plan, packs, cents: plan.cents + packs * PACK.cents, cap: plan.quota + packs * PACK.size };
+}
+function recommend(need) {
+  const opts = PLANS.map(p => planCost(p, need));
+  // cheapest total; on a tie prefer the bigger plan (more headroom, more features)
+  return { opts, best: opts.reduce((b, o) => (o.cents < b.cents || (o.cents === b.cents && o.plan.quota > b.plan.quota)) ? o : b) };
+}
+
+const ippBox = $('#ipp');
+ippBox.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button data-n="${n}" aria-pressed="${n === st.ipp}">${n}</button>`).join('');
+
+function paintRange(r) { r.style.setProperty('--v', (Math.min(+r.max, +r.value) - r.min) / (r.max - r.min) * 100 + '%'); }
+function syncInputs() {
+  $('#sku').value = Math.min(st.sku, 2000); $('#skuN').value = st.sku;
+  $('#newp').value = Math.min(st.newp, 200); $('#newN').value = st.newp;
+  paintRange($('#sku')); paintRange($('#newp'));
+  $$('#ipp button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === st.ipp));
+  $$('#refresh button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === st.months));
+}
+
+function render() {
+  const n = monthlyNeed(st);
+  $('#needV').innerHTML = `${fmtN(n.total)}<small>images / month</small>`;
+  const refreshTxt = st.months ? `${fmtN(st.sku)} products × ${st.ipp} ÷ ${st.months} months` : 'No catalog refresh';
+  $('#math').innerHTML = `<div><span>New listings · ${fmtN(st.newp)} products × ${st.ipp} images</span><span>${fmtN(n.fresh)}</span></div>
+    <div><span>Catalog refresh · ${refreshTxt}</span><span>${fmtN(n.refresh)}</span></div>`;
+
+  const { opts, best } = recommend(n.total);
+  const per = n.total ? Math.round(best.cents / n.total) : null;
+  $('#recoName').innerHTML = `${best.plan.name}${best.packs ? ` + ${best.packs} top-up${best.packs > 1 ? 's' : ''}` : ''} <small>${fmtUSD(best.cents)} / mo</small>`;
+  $('#perV').textContent = per === null ? '—' : fmtPer(per);
+  const spare = best.cap - n.total;
+  let why;
+  if (!n.total) why = 'Add your catalog size or monthly new products to see what you need. Starter is plenty to get going.';
+  else if (best.packs) why = `${best.plan.name} includes ${fmtN(best.plan.quota)} images; ${best.packs} pack${best.packs > 1 ? 's' : ''} of 50 ($${best.packs * 12}) cover${best.packs > 1 ? '' : 's'} the rest, with ${fmtN(spare)} to spare. Still cheaper than the next plan up.`;
+  else why = `${best.plan.name} includes ${fmtN(best.plan.quota)} images a month — ${fmtN(spare)} more than you need, and unused images roll over for a month. Plan rate: ${fmtPer(Math.round(best.plan.cents / best.plan.quota))} per image.`;
+  $('#why').textContent = why;
+  $('#recoBtn').textContent = `Start with ${best.plan.name}`;
+  $('#volume').classList.toggle('on', n.total > 3000);
+
+  const max = Math.max(...opts.map(o => o.cents));
+  $('#cmp3').innerHTML = opts.map(o => {
+    const p = n.total ? fmtPer(Math.round(o.cents / n.total)) : '—';
+    const sub = o.packs ? `+ ${o.packs} pack${o.packs > 1 ? 's' : ''}` : `${fmtN(o.plan.quota)} incl.`;
+    return `<div class="r${o === best ? ' best' : ''}"><span class="n">${o.plan.name}<span class="sub">${sub}</span></span><span class="bar"><i style="width:${o.cents / max * 100}%"></i></span><span class="t">${fmtUSD(o.cents)}</span><span class="u">${p}</span></div>`;
+  }).join('');
+
+  $$('#plans .plan').forEach(el => el.classList.toggle('rec', el.dataset.plan === best.plan.id && n.total > 0));
+}
+
+const clampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
+$('#sku').addEventListener('input', e => { st.sku = +e.target.value; syncInputs(); render(); });
+$('#newp').addEventListener('input', e => { st.newp = +e.target.value; syncInputs(); render(); });
+$('#skuN').addEventListener('input', e => { st.sku = clampInt(e.target.value, 0, 5000); $('#sku').value = Math.min(st.sku, 2000); paintRange($('#sku')); render(); });
+$('#newN').addEventListener('input', e => { st.newp = clampInt(e.target.value, 0, 1000); $('#newp').value = Math.min(st.newp, 200); paintRange($('#newp')); render(); });
+$$('#skuN, #newN').forEach(i => i.addEventListener('blur', syncInputs));
+ippBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.ipp = +b.dataset.n; syncInputs(); render(); });
+$('#refresh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.months = +b.dataset.m; syncInputs(); render(); });
+$$('.presets button').forEach(b => b.addEventListener('click', () => { const [s, n, i, m] = b.dataset.p.split(',').map(Number); Object.assign(st, { sku: s, newp: n, ipp: i, months: m }); syncInputs(); render(); }));
+
+const q = new URLSearchParams(location.search);
+['sku', 'newp', 'ipp', 'months'].forEach(k => { if (q.has(k)) st[k] = +q.get(k); });
+syncInputs(); render();
+</script>
+</body>
+</html>
