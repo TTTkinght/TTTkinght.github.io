@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Talonix</title><meta name="description" content="Book a demo in Hannover, a call or a site survey.">
+<link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="zh/contact.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w">
+<a class="logo" href="index.html" aria-label="Talonix home"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#1F5A4C" fill-rule="evenodd" d="M20 1a19 19 0 1 1 0 38 19 19 0 0 1 0-38ZM10 12.4v5h7.4V31h5.2V17.4H30v-5Z"/><g fill="#EEF1F0"><circle cx="20" cy="5" r="1.5"/><circle cx="30.6" cy="9.4" r="1.5"/><circle cx="35" cy="20" r="1.5"/><circle cx="30.6" cy="30.6" r="1.5"/><circle cx="20" cy="35" r="1.5"/><circle cx="9.4" cy="30.6" r="1.5"/><circle cx="5" cy="20" r="1.5"/><circle cx="9.4" cy="9.4" r="1.5"/></g></svg><span>TALONIX</span></a>
+<button class="burger" aria-expanded="false" aria-controls="nav"><i></i>Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="tx-4.html">TX-4 robot</a>
+<div class="has"><a href="solutions-chemical.html">Solutions</a><div class="sub"><a href="solutions-chemical.html">Chemical parks</a><a href="solutions-power.html">Power plants</a><a href="solutions-tunnels.html">Utility tunnels</a></div></div>
+<a href="safety.html">Safety and certification</a>
+<a href="talon-cloud.html">Talon Cloud</a>
+<a href="cases.html">Cases</a>
+<a href="about.html">About</a>
+<a class="lang" href="zh/contact.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+<a class="btn on" href="contact.html">Book a demo</a>
+</nav></div></header>
+<main id="main">
+<div class="w pagehead"><h1>Bring your zone drawing</h1><p class="lead">Twenty minutes is enough to see <span class="nb">TX-4</span> walk and to mark up a round on your own site.</p></div>
+<section class="w" style="padding-top:52px"><div class="split"><div class="c7">
+<form id="book" class="form" novalidate><fieldset style="border:0" class="f"><legend style="font-weight:600;margin-bottom:10px">What would you like?</legend><div style="display:grid;gap:2px"><label style="display:flex;gap:14px;align-items:center;background:var(--paper);padding:13px 16px;margin:0;font-weight:400;cursor:pointer"><input type="radio" name="kind" value="fair" data-l="Hannover demo" checked style="width:20px;height:20px;accent-color:#1F5A4C"><span><b style="font-weight:600">Hannover demo</b><br>20 minutes at Hall 17, Stand C28</span></label><label style="display:flex;gap:14px;align-items:center;background:var(--paper);padding:13px 16px;margin:0;font-weight:400;cursor:pointer"><input type="radio" name="kind" value="video" data-l="Video call"  style="width:20px;height:20px;accent-color:#1F5A4C"><span><b style="font-weight:600">Video call</b><br>30 minutes, English or Chinese</span></label><label style="display:flex;gap:14px;align-items:center;background:var(--paper);padding:13px 16px;margin:0;font-weight:400;cursor:pointer"><input type="radio" name="kind" value="site" data-l="Site survey"  style="width:20px;height:20px;accent-color:#1F5A4C"><span><b style="font-weight:600">Site survey</b><br>In China, two days on site</span></label></div></fieldset>
+<div id="fair" class="f"><p style="font-weight:600;margin-bottom:8px">Day</p><div class="slots" id="days"></div><p style="font-weight:600;margin:16px 0 8px">Time in Hannover</p><div class="slots num" id="slots"></div><p class="err" id="slotErr" hidden>Choose a time that is still free.</p></div>
+<div class="two"><div class="f"><label for="name">Name</label><input type="text" id="name" name="name" data-req autocomplete="name"><p class="err" hidden>Enter your name.</p></div><div class="f"><label for="company">Company</label><input type="text" id="company" name="company" data-req autocomplete="organization"><p class="err" hidden>Enter your company.</p></div></div><div class="f"><label for="email">Work email</label><input type="email" id="email" name="email" data-req autocomplete="email"><p class="err" hidden>Enter an address like name@company.com.</p></div>
+<div class="f" style="margin-bottom:26px"><label for="msg">Anything we should prepare? (optional)</label><textarea id="msg" name="msg" rows="3"></textarea></div>
+<button class="btn" type="submit">Request this appointment</button><p class="note" style="margin-top:14px">Prototype: nothing you type leaves this page.</p></form>
+<div id="done" class="form" hidden><h2 tabindex="-1" style="outline:0">Your request is ready</h2><p style="margin:14px 0 22px">In the live site He Wei's team would confirm by email within one working day.</p><div id="doneBody"></div><button class="btn line" id="again" style="margin-top:24px">Make another request</button></div></div>
+<aside class="c5"><h2>Will it be allowed on your site?</h2><p style="margin:16px 0 22px">Check before you travel. If the answer is no, we would rather tell you now.</p><div class="form" data-check style="padding:24px"><div class="f"><label for="g">Main substance</label><select name="gas" id="g" data-gas></select></div><div class="two"><div class="f"><label for="z">Zone</label><select name="zone" id="z"><option value="1">Zone 1</option><option value="2">Zone 2</option><option value="0">Zone 0</option><option value="none">Not classified</option></select></div><div class="f"><label for="r">Location</label><select name="region" id="r"><option value="eu">European Union</option><option value="cn">China</option><option value="other">Other IECEx market</option><option value="na">North America</option></select></div></div><div class="verdict" aria-live="polite"></div></div></aside></div></section>
+<section class="sec"><div class="w split"><h2 class="c5">At the stand</h2><dl class="defs c7"><div><dt>When</dt><dd>Monday 5 to Thursday 8 April 2027, 09:00 to 18:00</dd></div><div><dt>Where</dt><dd>Deutsche Messe, Hannover. Hall 17, Stand C28</dd></div><div><dt>The sign beside the robot</dt><dd>ATEX rules allow us to show <span class="nb">TX-4</span> only with a visible notice that it does not yet comply and is not for sale until it does. You will see that notice.</dd></div></dl></div></section>
+</main>
+<footer class="foot"><div class="w">
+<div class="tb">
+<div class="cell"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#1F5A4C" fill-rule="evenodd" d="M20 1a19 19 0 1 1 0 38 19 19 0 0 1 0-38ZM10 12.4v5h7.4V31h5.2V17.4H30v-5Z"/><g fill="#EEF1F0"><circle cx="20" cy="5" r="1.5"/><circle cx="30.6" cy="9.4" r="1.5"/><circle cx="35" cy="20" r="1.5"/><circle cx="30.6" cy="30.6" r="1.5"/><circle cx="20" cy="35" r="1.5"/><circle cx="9.4" cy="30.6" r="1.5"/><circle cx="5" cy="20" r="1.5"/><circle cx="9.4" cy="9.4" r="1.5"/></g></svg><span>TALONIX</span></div>
+<p style="margin-top:16px">Chengdu Talonix Intelligent Technology Co., Ltd.<br>Chengdu, China</p>
+<p>Hannover Messe, 5 to 8 April 2027<br>Hall 17, Stand C28</p></div>
+<nav class="cell idx" aria-label="Sheet index"><a href="index.html"><span class="num">01</span><span>Home</span></a><a href="tx-4.html"><span class="num">02</span><span>TX-4 robot</span></a><a href="solutions-chemical.html"><span class="num">03</span><span>Chemical parks</span></a><a href="solutions-power.html"><span class="num">04</span><span>Power plants</span></a><a href="solutions-tunnels.html"><span class="num">05</span><span>Utility tunnels</span></a><a href="safety.html"><span class="num">06</span><span>Safety and certification</span></a><a href="cases.html"><span class="num">07</span><span>Cases</span></a><a href="talon-cloud.html"><span class="num">08</span><span>Talon Cloud</span></a><a href="about.html"><span class="num">09</span><span>About and careers</span></a><a href="contact.html" class="on" aria-current="page"><span class="num">10</span><span>Contact</span></a></nav>
+<div class="cell meta">
+<div><span>Sheet</span><b>Contact</b></div>
+<div><span>Sheet no.</span><b class="num">TLX-10 / 10</b></div>
+<div><span>Revision</span><b>C, 2026-12-22</b></div>
+<div><span>Certificate</span><b>China Ex. ATEX and IECEx not yet issued</b></div>
+</div></div>
+<div class="end"><span>© 2026 Talonix 岩隼智能</span><span>Concept project by SENRIV 思洄 · 虚构客户，仅作作品展示</span></div>
+</div></footer>
+<script src="js/draw.js"></script><script src="js/site.js"></script>
+</body></html>

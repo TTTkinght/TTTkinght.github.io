@@ -1,0 +1,6 @@
+(function(){const {$,$$,img}=T;let ch='s';const O=['kitchen','desk','hand','v2','v4'];let L=[...O];
+const go=()=>{const a=ch==='a',A=a?['white',...L]:['kitchen','white',...L.filter(x=>x!=='kitchen')];
+$('#sl').innerHTML=A.map((s,i)=>`<div class="s"><img src="${img('tove',s)}" alt="Tove, ${s==='white'?'white background':T.sname(s)}"><span>${a?(i?'PT0'+i:'MAIN'):i+1}${s==='white'?(a?'. Your white photo':' White'):' '+T.sname(s)}</span></div>`).join('')+`<div class="s" style="background:var(--soft);display:grid;place-content:center;text-align:center;padding:12px"><p style="font-weight:600">${a?'PT06':'7'}<br>Empty</p><a class="lnk" href="app-edit.html?p=tove">Add a scene</a></div>`;
+$('#slt').textContent=a?'Amazon’s main image must show the product alone on pure white, filling about 85% of the frame. Tessel keeps your own photo there and names the rest PT01, PT02 and so on.':'Shopify has no white-background rule, so a scene can lead. Your existing photos are kept and moved down, never replaced.';
+$$('#chs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===ch))};
+$('#chs').onclick=e=>{const b=e.target.closest('button');if(b){ch=b.dataset.ch;go()}};go()})();
